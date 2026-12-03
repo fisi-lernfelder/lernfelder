@@ -719,6 +719,57 @@ html[data-tone="light"] .nt-i.soon span{color:#a14f05}
   .cust{top:auto;bottom:max(12px,env(safe-area-inset-bottom));left:12px;right:12px;width:auto;max-height:78vh;border-radius:26px}
   .sw-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+
+/* ---------- Spickzettel ---------- */
+.spk{display:none;position:fixed;z-index:1;top:18px;bottom:18px;width:300px;padding:16px 16px 18px;border-radius:24px;overflow:auto;scrollbar-width:thin}
+#sheet-l{left:22px}#sheet-r{right:22px}
+html.sheets-on .spk{display:block}
+.sh-head{display:flex;align-items:center;gap:8px;margin-bottom:4px}
+.sh-k{font:600 11px/1 var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-faint)}
+.sh-lf{margin-left:auto;font:700 12px/1 var(--f-display);color:var(--accent);border:1px solid rgba(var(--glow),.45);border-radius:10px;padding:5px 8px;background:rgba(var(--lo),.2)}
+.spk h4,.sheet-card h4{margin:16px 0 7px;font:600 13.5px/1.2 var(--f-display);color:var(--ink);letter-spacing:.01em}
+.sh-body>h4:first-child{margin-top:8px}
+.sh-t{width:100%;border-collapse:collapse;font-size:12px;line-height:1.35}
+.sh-t th{text-align:left;font-weight:600;color:var(--ink-faint);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;padding:4px 6px;border-bottom:1px solid rgba(var(--hl),.14)}
+.sh-t td{padding:5px 6px;border-bottom:1px solid rgba(var(--hl),.07);color:var(--ink-dim);vertical-align:top}
+.sh-t td:first-child{color:var(--ink);font-weight:600}
+.sh-t tr:last-child td{border-bottom:0}
+.sh-hint{font-size:11.5px;color:var(--ink-faint);margin:7px 0 0;line-height:1.45}
+.sh-ol{margin:0;padding-left:18px;font-size:12px;color:var(--ink-dim);line-height:1.4}.sh-ol li{margin:3px 0}
+.mono{font-family:ui-monospace,"Cascadia Code",Consolas,monospace}
+.osi{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.osi li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:9px;align-items:center;padding:7px 9px 7px 7px;border-radius:13px;background:linear-gradient(90deg,rgba(var(--glow),var(--o)),rgba(var(--glow),calc(var(--o) * .3)));border:1px solid rgba(var(--glow),.2)}
+.osi-n{width:28px;height:28px;display:grid;place-items:center;border-radius:9px;font:700 13px/1 var(--f-display);color:var(--on-accent);background:var(--accent);box-shadow:0 0 12px -2px rgba(var(--glow),.7)}
+.osi-b{display:grid;gap:1px;min-width:0}.osi-b b{font-size:12.5px;color:var(--ink)}.osi-b small{font-size:10.5px;color:var(--ink-faint)}.osi-b span{font-size:11px;color:var(--ink-dim)}
+
+/* ---------- Quiz-Erklärung ---------- */
+.qx{margin-top:12px;padding:14px 16px 12px;border-radius:18px;background:rgba(var(--hl),.05);border:1px solid rgba(var(--hl),.12);border-left:3px solid var(--crit)}
+.qx-h{display:block;font:700 12px/1 var(--f-display);letter-spacing:.1em;text-transform:uppercase;color:var(--crit);margin-bottom:8px}
+.qx p{margin:4px 0;font-size:14px;line-height:1.45;color:var(--ink-dim)}
+.qx-no{color:var(--crit);font-weight:600}.qx-ok{color:var(--accent);font-weight:600}
+.qx-txt{color:var(--ink)!important}
+.qx-src{display:block;margin-top:10px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-faint)}
+.qx-src span{text-transform:none;letter-spacing:0;color:var(--ink-dim)}
+.qx-pts{margin:6px 0 10px;padding-left:18px;font-size:13.5px;line-height:1.5;color:var(--ink)}.qx-pts li{margin:3px 0}
+.qx .qx-note{font-size:12px;color:var(--ink-faint);margin-top:8px}
+.qx .btn{margin-top:6px}
+.sheet-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px}
+.sheet-card{padding:16px 16px 18px;border-radius:22px}
+.sheet-card .sh-t{font-size:13px}.sheet-card .osi-b b{font-size:13.5px}
+.sheet-tip{margin-top:12px}
+@media (max-width:640px){
+  .sheet-card{padding:13px 12px 14px;border-radius:18px}
+  .sheet-card .sh-t{font-size:12.5px}.sheet-card .sh-t td,.sheet-card .sh-t th{padding:5px 4px}
+  .sheet-tip{display:none}
+  .qx{padding:12px 13px 10px}.qx p{font-size:13.5px}
+  .qx .btn{width:100%;justify-content:center}
+}
+#lf-tabs{overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+#lf-tabs::-webkit-scrollbar{display:none}
+#lf-tabs>button{flex:0 0 auto}
+.spk,.sheet-card{background:linear-gradient(140deg,rgba(var(--hl),.13),rgba(var(--hl),.035) 38%,rgba(var(--hl),.07)),color-mix(in srgb,var(--bg) 55%,transparent)}
+html[data-tone="light"] .spk,html[data-tone="light"] .sheet-card{background:linear-gradient(140deg,rgb(255 255 255 / .84),rgb(255 255 255 / .62))}
+.sh-t td:first-child{white-space:nowrap}
 small.abbr{display:block;margin:4px 0 2px;font-size:12px;line-height:1.45;color:var(--ink-faint)}
 small.abbr b{color:var(--accent);font-weight:600}
 p.core+small.abbr{margin:-4px 0 10px}
@@ -755,6 +806,7 @@ p.core+small.abbr{margin:-4px 0 10px}
         <div class="stats four" id="lf-stats"></div>
         <div class="seg" role="tablist" aria-label="Bereich" id="lf-tabs">
           <button type="button" role="tab" data-ltab="stoff" aria-selected="true">Lernstoff</button>
+          <button type="button" role="tab" data-ltab="sheet" aria-selected="false">Spickzettel</button>
           <button type="button" role="tab" data-ltab="karten" aria-selected="false">Karteikarten</button>
           <button type="button" role="tab" data-ltab="quiz" aria-selected="false">Quiz</button>
           <button type="button" role="tab" data-ltab="rechnen" aria-selected="false">Rechnen</button>
@@ -764,7 +816,7 @@ p.core+small.abbr{margin:-4px 0 10px}
         <div class="lf-body" id="lf-body" role="tabpanel"></div>
       </section>
     </div>
-  <p class="app-foot">Lernhilfe von Schülern für Schüler · Inhalte ohne Gewähr · Podcasts mit KI-Stimmen · funktioniert nach dem ersten Öffnen auch offline · <span id="app-ver">Version 2026.12.03-3</span></p>
+  <p class="app-foot">Lernhilfe von Schülern für Schüler · Inhalte ohne Gewähr · Podcasts mit KI-Stimmen · funktioniert nach dem ersten Öffnen auch offline · <span id="app-ver">Version 2026.12.03-4</span></p>
 </div>
 <div id="toasts" aria-live="polite"></div>
 <script>
@@ -866,7 +918,7 @@ const I18N_EN = {
   'Prüfen  (Enter)': 'Check  (Enter)', 'Lösung zeigen': 'Show solution', 'Nächste Aufgabe  (Enter)': 'Next task  (Enter)',
   'Aufgabe überspringen, zählt nicht': 'Skip task (doesn’t count)', 'Lösungsweg': 'Solution steps', 'Notizblock': 'Notepad',
   'Notiz hinzufügen': 'Add note', 'Notiz oder Rechnung …': 'Note or calculation …', 'Leeren': 'Clear',
-  'Ergebnis in die Eingabe übernehmen': 'Use result as input', 'Bitte wählen': 'Please choose', 'Spickzettel': 'Cheat sheet',
+  'Ergebnis in die Eingabe übernehmen': 'Use result as input', 'Bitte wählen': 'Please choose', 'Spickzettel': 'Cheat sheet', 'Für dieses Lernfeld gibt es noch keinen Spickzettel.': 'There is no cheat sheet for this learning field yet.', 'Auf breiten Bildschirmen stehen die Spickzettel dauerhaft links und rechts neben dem Fenster.': 'On wide screens the cheat sheets stay pinned to the left and right of the window.',
   'Alles richtig – sauber gerechnet.': 'All correct – nicely done.', 'Leider falsch – schau dir den Lösungsweg an.': 'Not quite – have a look at the solution steps.',
   'Lösung angezeigt – zählt als nicht gelöst.': 'Solution shown – counts as not solved.',
   'Trag zuerst deine Ergebnisse ein – oder nimm „Lösung zeigen“.': 'Enter your results first – or use “Show solution”.',
@@ -876,6 +928,10 @@ const I18N_EN = {
   'Zusätzliche Dateien zu diesem Lernfeld. Antippen zum Öffnen.': 'Additional files for this learning field. Tap to open.',
   'Dokument': 'Document', 'Test': 'Test', 'Test heute': 'Test today', 'Test morgen': 'Test tomorrow', 'heute': 'today', 'morgen': 'tomorrow',
   // Sonstiges
+  'Warum?': 'Why?', 'Deine Antwort': 'Your answer', 'ist nicht richtig.': 'is not correct.', 'Richtig ist': 'The correct answer is',
+  'Aus dem Lernstoff': 'From the material', 'Ganzes Thema im Lernstoff ansehen': 'Open the full topic in the material',
+  'Die Frage liegt jetzt in „Fehler üben“, bis du sie dort richtig beantwortest.': 'This question is now in “Practise mistakes” until you answer it correctly there.',
+  'Spickzettel': 'Cheat sheet', 'Für dieses Lernfeld gibt es noch keinen Spickzettel.': 'There is no cheat sheet for this learning field yet.', 'Auf breiten Bildschirmen stehen die Spickzettel dauerhaft links und rechts neben dem Fenster.': 'On wide screens the cheat sheets stay pinned to the left and right of the window.', 'Leider falsch.': 'Not quite.', 'Richtig.': 'Correct.',
   'Neue Version verfügbar': 'New version available',
   'Lernhilfe von Schülern für Schüler · Inhalte ohne Gewähr · Podcasts mit KI-Stimmen · funktioniert nach dem ersten Öffnen auch offline ·': 'Study aid by students for students · no guarantee of accuracy · podcasts with AI voices (German) · works offline after the first visit ·', 'Neu laden': 'Reload', 'Schließen': 'Close'
 };
@@ -944,7 +1000,13 @@ function setFs(v) {
   document.body.style.zoom = n === 100 ? '' : String(n / 100);
   const cb = document.getElementById('cust'); if (cb) cb.style.zoom = n === 100 ? '' : String(100 / n);
   store.set('la-fs', String(n));
+  if (typeof layoutSheets === 'function' && $('.shell')) layoutSheets();
   $$('#cust [data-fs]').forEach(b => b.setAttribute('aria-pressed', String(Number(b.dataset.fs) === n)));
+}
+function setSheets(v) {
+  store.set('la-sheets', v);
+  $$('#cust [data-sheets]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.sheets === v)));
+  layoutSheets();
 }
 function setLang(v) {
   if (v === LANG) return;
@@ -967,7 +1029,12 @@ function buildCust() {
     h('div', { class: 'cust-seg two' },
       h('button', { type: 'button', 'aria-pressed': String(LANG === 'de'), text: 'Deutsch', onclick: () => setLang('de') }),
       h('button', { type: 'button', 'aria-pressed': String(LANG === 'en'), text: 'English', onclick: () => setLang('en') })),
-    h('p', { class: 'cust-hint', text: T('Die Sprache betrifft die Bedienung. Lerninhalte und Podcasts bleiben deutsch, passend zur IHK-Prüfung.', 'The language setting applies to the interface. Learning content and podcasts stay in German to match the German IHK exam.') }));
+    h('p', { class: 'cust-hint', text: T('Die Sprache betrifft die Bedienung. Lerninhalte und Podcasts bleiben deutsch, passend zur IHK-Prüfung.', 'The language setting applies to the interface. Learning content and podcasts stay in German to match the German IHK exam.') }),
+    h('h3', { text: T('Spickzettel', 'Cheat sheets') }),
+    h('div', { class: 'cust-seg two' },
+      h('button', { type: 'button', 'data-sheets': 'on', 'aria-pressed': String(store.get('la-sheets') !== 'off'), text: T('An', 'On'), onclick: () => setSheets('on') }),
+      h('button', { type: 'button', 'data-sheets': 'off', 'aria-pressed': String(store.get('la-sheets') === 'off'), text: T('Aus', 'Off'), onclick: () => setSheets('off') })),
+    h('p', { class: 'cust-hint', text: T('Nur auf breiten Bildschirmen sichtbar (ab ca. 1.800 px Breite), passend zum gewählten Lernfeld.', 'Only visible on wide screens (from about 1,800 px), matching the selected learning field.') }));
   document.body.append(box);
 }
 function toggleCust(open) {
@@ -1194,7 +1261,7 @@ function viewDocs(lf) {
 }
 function renderLern(force) {
   if (!$('#lf-list')) return;
-  ensureShared(); renderNextTests();
+  ensureShared(); renderNextTests(); renderSheets();
   const withContent = LERN.filter(lfHas);
   $('#lf-total').textContent = `${withContent.length - (withContent.some(x => x.id === 'it') ? 1 : 0)} mit Inhalt`;
   $('#lf-list').replaceChildren(...LERN.map(lf => {
@@ -1220,7 +1287,7 @@ function renderLern(force) {
     tile('Quizrunden', String(st.rounds)),
     tile('Quote', st.rate == null ? '–' : st.rate + ' %'),
     tile('Neue Fragen', lf.quiz.length ? String(st.fresh) : '–'));
-  const avail = { stoff: lf.topics.length > 0, karten: lf.cards.length > 0, quiz: lf.quiz.length > 0, rechnen: !!RK_LF[lf.id], verlauf: lf.quiz.length > 0, docs: docsFor(lf.id).length > 0 };
+  const avail = { stoff: lf.topics.length > 0, karten: lf.cards.length > 0, quiz: lf.quiz.length > 0, rechnen: !!RK_LF[lf.id], sheet: !!SHEETS[lf.id] && !sheetSideOn(), verlauf: lf.quiz.length > 0, docs: docsFor(lf.id).length > 0 };
   if (lfHas(lf) && !avail[L.tab]) L.tab = Object.keys(avail).find(k => avail[k]) || 'stoff';
   $$('#lf-tabs [data-ltab]').forEach(b => { b.hidden = lfHas(lf) && !avail[b.dataset.ltab]; b.setAttribute('aria-selected', String(b.dataset.ltab === L.tab)); });
   $('#lf-tabs').hidden = !lfHas(lf);
@@ -1251,6 +1318,7 @@ function renderLfBody(force) {
   if (L.tab === 'stoff') body.replaceChildren(...viewStoff(lf));
   else if (L.tab === 'karten') body.replaceChildren(...viewKarten(lf));
   else if (L.tab === 'docs') body.replaceChildren(...viewDocs(lf));
+  else if (L.tab === 'sheet') body.replaceChildren(...viewSheetTab(lf));
   else if (L.tab === 'quiz') body.replaceChildren(...viewQuiz(lf));
   else body.replaceChildren(...viewVerlauf(lf));
 }
@@ -1477,6 +1545,174 @@ function abbrNote(text, seen) {
   return h('small', { class: 'abbr', 'data-noi18n': '' }, ...keys.map((k, i) => [i ? ' · ' : '', h('b', { text: k }), ' = ' + ABBR[k]]).flat());
 }
 
+/* ---------- Quiz: Erklärung bei falscher Antwort ---------- */
+const EX_STOP = new Set('aber alle alles also auch auf aus bei beim beide bzw dabei damit dann dass dem den der des die dies diese dieser dient durch eine einem einen einer eines einem für gibt hat hier immer innerhalb ist jede jeder jedes kann kein keine man mehr mit nach nicht noch nur oder ohne sich sie sind so über um und unter vom von vor was welche welcher welches wenn werden wie wird wo zum zur zwei drei'.split(' '));
+const exWords = s => String(s || '').toLowerCase().replace(/[^a-z0-9äöüß/\-.]+/g, ' ').split(/[\s\-/]+/).map(w => w.replace(/^\.+|\.+$/g, '')).filter(w => (w.length >= 3 || /^\d+$/.test(w)) && !EX_STOP.has(w));
+const exHit = (x, set) => { if (set.has(x)) return true; if (x.length < 5 || /^\d/.test(x)) return false; const px = x.slice(0, 5); for (const w of set) if (w.length >= 5 && (w.startsWith(px) || x.startsWith(w.slice(0, 5)))) return true; return false; };
+function exMatches(tp, cur, right) {
+  if (!tp) return [];
+  const rw = new Set(exWords(right)), qw = new Set(exWords(cur.q));
+  const cand = [...(tp.core ? [tp.core] : []), ...tp.points];
+  const hit = cand.map(p => { const w = new Set(exWords(p)); let sc = 0; rw.forEach(x => { if (exHit(x, w)) sc += 2; }); qw.forEach(x => { if (exHit(x, w)) sc += 1; }); return { p, sc }; })
+    .filter(x => x.sc >= 2).sort((a, b) => b.sc - a.sc).slice(0, 2).map(x => x.p);
+  return hit.length ? hit : (tp.core ? [tp.core] : []);
+}
+function quizExplain(lf, cur, a) {
+  const owner = (cur.src && lfById(cur.src)) || lf;
+  const tp = owner.tmap && owner.tmap.get(cur.t);
+  const right = cur.opts.find(o => o.ok);
+  const kids = [h('b', { class: 'qx-h', text: 'Warum?' }),
+    h('p', {}, 'Deine Antwort', ' „', h('span', { class: 'qx-no', 'data-noi18n': '', text: a.text }), '“ ', 'ist nicht richtig.'),
+    h('p', {}, 'Richtig ist', ' „', h('span', { class: 'qx-ok', 'data-noi18n': '', text: right.text }), '“.')];
+  const wrongEx = Array.isArray(cur.w) && a.k > 0 ? cur.w[a.k - 1] : null;
+  if (wrongEx) kids.push(h('p', { class: 'qx-txt', 'data-noi18n': '', text: wrongEx }));
+  if (cur.e) kids.push(h('p', { class: 'qx-txt', 'data-noi18n': '', text: cur.e }));
+  if (!cur.e && !wrongEx) {
+    const m = exMatches(tp, cur, right.text);
+    if (m.length) {
+      kids.push(h('small', { class: 'qx-src' }, 'Aus dem Lernstoff', tp ? ' · ' : '', tp ? h('span', { 'data-noi18n': '', text: tp.title }) : null));
+      kids.push(h('ul', { class: 'qx-pts', 'data-noi18n': '' }, ...m.map(p => h('li', { text: p }))));
+    }
+  }
+  if (tp && owner === lf && lf.topics.length) kids.push(h('button', { class: 'btn small', type: 'button', text: 'Ganzes Thema im Lernstoff ansehen', onclick: () => {
+    L.openTopic = tp.id; setLtab('stoff');
+    requestAnimationFrame(() => { const d = document.querySelector(`details.topic[data-tid="${tp.id}"]`); if (d) { d.open = true; d.scrollIntoView({ block: 'start', behavior: 'smooth' }); } L.openTopic = null; });
+  } }));
+  kids.push(h('p', { class: 'qx-note', text: 'Die Frage liegt jetzt in „Fehler üben“, bis du sie dort richtig beantwortest.' }));
+  return h('div', { class: 'qx' }, ...kids);
+}
+
+/* ---------- Spickzettel neben den Fenstern (nur auf breiten Bildschirmen) ---------- */
+const SHEET_T = (rows, cols) => h('table', { class: 'sh-t' }, cols ? h('thead', {}, h('tr', {}, ...cols.map(c => h('th', { text: c })))) : null,
+  h('tbody', {}, ...rows.map(r => h('tr', {}, ...r.map(c => h('td', { text: c }))))));
+const SHEETS = {
+  lf3: [
+    () => [h('h4', { text: 'OSI-Referenzmodell' }),
+      h('ol', { class: 'osi' }, ...[
+        ['7', 'Anwendung', 'Application', 'HTTP(S), DNS, SMTP, FTP, SSH', 'Daten'],
+        ['6', 'Darstellung', 'Presentation', 'Kodierung, Kompression, Verschlüsselung', 'Daten'],
+        ['5', 'Sitzung', 'Session', 'Sitzungsauf- und -abbau', 'Daten'],
+        ['4', 'Transport', 'Transport', 'TCP, UDP · Ports', 'Segment'],
+        ['3', 'Vermittlung', 'Network', 'IP, ICMP · Router', 'Paket'],
+        ['2', 'Sicherung', 'Data Link', 'Ethernet, MAC, VLAN · Switch', 'Frame'],
+        ['1', 'Bitübertragung', 'Physical', 'Kabel, Funk, Signale · Hub', 'Bit']
+      ].map(([n, de, en, ex, pdu]) => h('li', { style: { '--o': String(0.08 + (8 - Number(n)) * 0.045) } },
+        h('span', { class: 'osi-n', text: n }), h('span', { class: 'osi-b' }, h('b', { text: de }), h('small', { text: `${en} · ${pdu}` }), h('span', { text: ex })))) ),
+      h('p', { class: 'sh-hint', text: 'Merksatz 7 → 1: „Alle Deutschen Schüler Trinken Verschiedene Sorten Bier“' }),
+      h('h4', { text: 'TCP/IP-Modell' }),
+      SHEET_T([['Anwendung', 'OSI 5–7'], ['Transport', 'OSI 4'], ['Internet', 'OSI 3'], ['Netzzugang', 'OSI 1–2']])],
+    () => [h('h4', { text: 'Wichtige Ports' }),
+      SHEET_T([['20/21', 'FTP'], ['22', 'SSH / SFTP'], ['23', 'Telnet'], ['25', 'SMTP'], ['53', 'DNS'], ['67/68', 'DHCP'], ['80', 'HTTP'], ['110', 'POP3'], ['123', 'NTP'], ['143', 'IMAP'], ['161', 'SNMP'], ['389', 'LDAP'], ['443', 'HTTPS'], ['445', 'SMB'], ['993', 'IMAPS'], ['995', 'POP3S'], ['3389', 'RDP']], ['Port', 'Dienst']),
+      h('h4', { text: 'Private IPv4-Bereiche' }),
+      SHEET_T([['10.0.0.0/8', 'Klasse A'], ['172.16.0.0/12', 'Klasse B'], ['192.168.0.0/16', 'Klasse C']]),
+      h('h4', { text: 'Spezielle Adressen' }),
+      SHEET_T([['127.0.0.0/8', 'Loopback'], ['169.254.0.0/16', 'APIPA'], ['::1', 'IPv6-Loopback'], ['fe80::/10', 'Link-Local'], ['fc00::/7', 'Unique Local'], ['2000::/3', 'Global Unicast'], ['ff00::/8', 'Multicast']])]
+  ],
+  lf1: [
+    () => [h('h4', { text: 'Rechtsformen' }),
+      SHEET_T([['Einzelunternehmen', 'unbeschränkt, auch privat', '–'], ['GbR', 'Gesellschafter unbeschränkt', '–'], ['OHG', 'alle unbeschränkt, gesamtschuldnerisch', '–'], ['KG', 'Komplementär unbeschränkt, Kommanditist bis zur Einlage', '–'], ['GmbH', 'nur Gesellschaftsvermögen', '25.000 €'], ['UG (haftungsbeschränkt)', 'nur Gesellschaftsvermögen', 'ab 1 €'], ['AG', 'nur Gesellschaftsvermögen', '50.000 €']], ['Form', 'Haftung', 'Mindestkapital'])],
+    () => [h('h4', { text: 'Geschäftsfähigkeit' }),
+      SHEET_T([['unter 7 Jahre', 'geschäftsunfähig'], ['7 bis 17 Jahre', 'beschränkt geschäftsfähig (Taschengeldparagraf)'], ['ab 18 Jahre', 'voll geschäftsfähig']]),
+      h('p', { class: 'sh-hint', text: 'Rechtsfähig ist jeder Mensch ab der Geburt.' }),
+      h('h4', { text: 'Ökonomisches Prinzip' }),
+      SHEET_T([['Maximalprinzip', 'Einsatz fest → größtmöglicher Ertrag'], ['Minimalprinzip', 'Ziel fest → geringstmöglicher Einsatz'], ['Optimumprinzip', 'Einsatz und Ertrag abwägen']]),
+      h('h4', { text: 'Mängelrechte des Käufers' }),
+      h('ol', { class: 'sh-ol' }, h('li', { text: 'Nacherfüllung (Nachbesserung oder Ersatzlieferung) – hat Vorrang' }), h('li', { text: 'danach: Rücktritt oder Minderung' }), h('li', { text: 'zusätzlich möglich: Schadensersatz' }))]
+  ],
+  lf2: [
+    () => [h('h4', { text: 'EVA-Prinzip' }),
+      SHEET_T([['Eingabe', 'Tastatur, Maus, Scanner'], ['Verarbeitung', 'CPU, RAM'], ['Ausgabe', 'Monitor, Drucker'], ['Speicherung', 'SSD, HDD']]),
+      h('h4', { text: 'Flash-Zellen (SSD)' }),
+      SHEET_T([['SLC', '1 Bit/Zelle', 'sehr langlebig'], ['MLC', '2 Bit/Zelle', ''], ['TLC', '3 Bit/Zelle', 'Standard'], ['QLC', '4 Bit/Zelle', 'günstig, kürzere Lebensdauer']]),
+      h('h4', { text: 'Monitor-Panels' }),
+      SHEET_T([['IPS', 'Farben, Blickwinkel'], ['VA', 'hoher Kontrast'], ['TN', 'schnell, günstig'], ['OLED', 'perfektes Schwarz']])],
+    () => [h('h4', { text: 'Schnittstellen' }),
+      SHEET_T([['USB 2.0', '480 Mbit/s'], ['USB 3.2 Gen 1', '5 Gbit/s'], ['USB 3.2 Gen 2', '10 Gbit/s'], ['USB 3.2 Gen 2x2', '20 Gbit/s'], ['USB4', '40 Gbit/s'], ['Thunderbolt 4', '40 Gbit/s'], ['SATA III', '6 Gbit/s']], ['Anschluss', 'max. Datenrate']),
+      h('h4', { text: 'Lasten- vs. Pflichtenheft' }),
+      SHEET_T([['Lastenheft', 'Auftraggeber · WAS soll erreicht werden?'], ['Pflichtenheft', 'Auftragnehmer · WIE wird es umgesetzt?']]),
+      h('p', { class: 'sh-hint', text: '80 PLUS beim Netzteil: mindestens 80 % Wirkungsgrad.' })]
+  ],
+  lf4: [
+    () => [h('h4', { text: 'Schutzziele' }),
+      SHEET_T([['Vertraulichkeit', 'nur Befugte sehen die Daten'], ['Integrität', 'Daten sind unverändert und korrekt'], ['Verfügbarkeit', 'Systeme und Daten sind nutzbar, wenn nötig']]),
+      h('p', { class: 'sh-hint', text: 'Erweitert: Authentizität (Echtheit) und Verbindlichkeit (Nichtabstreitbarkeit).' }),
+      h('h4', { text: 'Schutzbedarfskategorien' }),
+      SHEET_T([['normal', 'begrenzte, überschaubare Schäden'], ['hoch', 'beträchtliche Schäden'], ['sehr hoch', 'existenzbedrohende Schäden']]),
+      h('h4', { text: 'Vererbung des Schutzbedarfs' }),
+      SHEET_T([['Maximumprinzip', 'höchster Bedarf der Anwendungen gilt'], ['Kumulationseffekt', 'viele kleine Schäden ergeben einen höheren Bedarf'], ['Verteilungseffekt', 'verteilte Systeme senken den Bedarf']])],
+    () => [h('h4', { text: 'IT-Grundschutz-Vorgehen' }),
+      h('ol', { class: 'sh-ol' }, ...['Strukturanalyse', 'Schutzbedarfsfeststellung', 'Modellierung (Bausteine zuordnen)', 'IT-Grundschutz-Check', 'Risikoanalyse (bei hohem Bedarf)', 'Umsetzung der Maßnahmen'].map(x => h('li', { text: x }))),
+      h('h4', { text: 'BSI-Standards' }),
+      SHEET_T([['200-1', 'Managementsysteme für Informationssicherheit (ISMS)'], ['200-2', 'IT-Grundschutz-Methodik'], ['200-3', 'Risikoanalyse'], ['200-4', 'Business Continuity Management']])]
+  ],
+  lf5: [
+    () => [h('h4', { text: 'SQL-Befehlsgruppen' }),
+      SHEET_T([['DDL', 'CREATE, ALTER, DROP'], ['DML', 'INSERT, UPDATE, DELETE'], ['DQL', 'SELECT'], ['DCL', 'GRANT, REVOKE'], ['TCL', 'COMMIT, ROLLBACK']]),
+      h('h4', { text: 'Reihenfolge im SELECT' }),
+      h('ol', { class: 'sh-ol mono' }, ...['SELECT', 'FROM', 'WHERE', 'GROUP BY', 'HAVING', 'ORDER BY'].map(x => h('li', { text: x }))),
+      h('h4', { text: 'Aggregatfunktionen' }),
+      h('p', { class: 'sh-hint mono', text: 'COUNT · SUM · AVG · MIN · MAX' })],
+    () => [h('h4', { text: 'Kardinalitäten' }),
+      SHEET_T([['1:1', 'ein Datensatz zu genau einem'], ['1:n', 'Fremdschlüssel auf der n-Seite'], ['n:m', 'Zwischentabelle mit zwei Fremdschlüsseln']]),
+      h('h4', { text: 'Normalformen' }),
+      SHEET_T([['1. NF', 'nur atomare Werte, keine Wiederholungsgruppen'], ['2. NF', '1. NF + jedes Nichtschlüsselattribut hängt vom ganzen Schlüssel ab'], ['3. NF', '2. NF + keine transitiven Abhängigkeiten']]),
+      h('h4', { text: 'Anomalien' }),
+      h('p', { class: 'sh-hint', text: 'Einfüge-, Änderungs- und Löschanomalie entstehen durch Redundanz.' })]
+  ],
+  it: [
+    () => [h('h4', { text: 'Zahlensysteme 0–15' }),
+      SHEET_T(Array.from({ length: 16 }, (_, n) => [String(n), n.toString(2).padStart(4, '0'), '0x' + n.toString(16).toUpperCase()]), ['Dez', 'Bin', 'Hex'])],
+    () => [h('h4', { text: 'Dateneinheiten' }),
+      SHEET_T([['1 Byte', '8 Bit'], ['1 Nibble', '4 Bit'], ['1 KB', '1.000 Byte'], ['1 KiB', '1.024 Byte'], ['1 MB', '1.000 KB'], ['1 MiB', '1.024 KiB']]),
+      h('p', { class: 'sh-hint', text: 'Hersteller rechnen dezimal (KB, MB, GB), Betriebssysteme oft binär (KiB, MiB, GiB).' }),
+      h('h4', { text: 'Datenraten' }),
+      h('p', { class: 'sh-hint', text: 'Immer in Bit pro Sekunde und dezimal: 1 Mbit/s = 1.000.000 bit/s.' })]
+  ]
+};
+const SHEET_W = 300, SHEET_GAP = 22;
+function sheetsWanted() { return store.get('la-sheets') !== 'off'; }
+function layoutSheets() {
+  const root = document.documentElement, z = parseFloat(document.body.style.zoom) || 1;
+  const vw = window.innerWidth / z, shell = $('.shell');
+  const room = vw - 2 * (SHEET_W + SHEET_GAP * 2);
+  const on = sheetsWanted() && room >= 1080 && !!SHEETS[L.lf];
+  root.classList.toggle('sheets-on', on);
+  syncSheetTab();
+  if (shell) shell.style.maxWidth = on ? Math.min(1500, room) + 'px' : '';
+}
+function renderSheets() {
+  let l = $('#sheet-l'), r = $('#sheet-r');
+  if (!l) {
+    l = h('aside', { class: 'spk glass', id: 'sheet-l', 'aria-label': 'Spickzettel' });
+    r = h('aside', { class: 'spk glass', id: 'sheet-r', 'aria-label': 'Spickzettel' });
+    document.body.append(l, r);
+    window.addEventListener('resize', layoutSheets);
+  }
+  const def = SHEETS[L.lf], lf = lfById(L.lf);
+  if (def && (l.dataset.lf !== L.lf)) {
+    const head = side => h('div', { class: 'sh-head' }, h('span', { class: 'sh-k', text: 'Spickzettel' }), h('span', { class: 'sh-lf', text: lf ? lf.nr : '' }));
+    l.replaceChildren(head(), h('div', { class: 'sh-body', 'data-noi18n': '' }, ...def[0]()));
+    r.replaceChildren(head(), h('div', { class: 'sh-body', 'data-noi18n': '' }, ...def[1]()));
+    l.dataset.lf = r.dataset.lf = L.lf;
+  }
+  layoutSheets();
+}
+
+function sheetSideOn() { return document.documentElement.classList.contains('sheets-on'); }
+function syncSheetTab() {
+  const b = $('#lf-tabs [data-ltab="sheet"]'); if (!b) return;
+  const lf = lfById(L.lf), show = !!(lf && SHEETS[lf.id]) && !sheetSideOn();
+  if (lfHas(lf)) b.hidden = !show;
+  if (!show && L.tab === 'sheet') setLtab('stoff');
+}
+function viewSheetTab(lf) {
+  const def = SHEETS[lf.id];
+  if (!def) return [h('p', { class: 'hint', text: 'Für dieses Lernfeld gibt es noch keinen Spickzettel.' })];
+  const card = fn => h('section', { class: 'sheet-card glass' }, h('div', { class: 'sh-body', 'data-noi18n': '' }, ...fn()));
+  return [h('div', { class: 'sheet-grid' }, card(def[0]), card(def[1])),
+    h('p', { class: 'hint sheet-tip', text: 'Auf breiten Bildschirmen stehen die Spickzettel dauerhaft links und rechts neben dem Fenster.' })];
+}
+
 function viewStoff(lf) {
   const q = L.search.trim();
   const match = t => !q || [t.title, t.core, ...t.points].join(' ').toLowerCase().includes(q.toLowerCase());
@@ -1492,7 +1728,7 @@ function viewStoff(lf) {
       h('button', { class: 'btn small', type: 'button', text: 'Alle zuklappen', onclick: () => $$('#lf-body details.topic').forEach(d => { d.open = false; }) })),
     list.length ? h('div', { class: 'stack', style: { gap: '8px' } }, ...list.map(t => {
       const n = lf.tmap.get(t.id).n, c = cnt(t.id);
-      return h('details', { class: 'topic', open: !!q },
+      return h('details', { class: 'topic', 'data-tid': t.id, open: !!q || L.openTopic === t.id },
         h('summary', {}, h('span', { class: 'num', text: String(n).padStart(2, '0') }), h('span', { class: 'tt' }, ...hl(t.title, q)), t.exam ? h('span', { class: 'exam', text: 'Prüfung' }) : null, h('span', { class: 'count', text: `${c.c} Karten · ${c.q} Fragen` })),
         h('div', { class: 'topic-body' },
           ...(() => { const seen = new Set(); return [
@@ -1596,7 +1832,7 @@ function startMixQuiz(mode) {
   }
   if (!picked.length) return;
   L.quiz = { lf: 'it', mix: true, mode: mode === 'fehler' ? 'mix-fehler' : 'mix', topic: '', i: 0, right: 0, wrong: 0, answered: null, done: null, missed: [],
-    qs: picked.map(q => ({ id: q.id, t: q.t, src: q.src, label: mixLabel(q), q: q.q, opts: shuffle(q.a.map((text, k) => ({ text, ok: k === 0 }))) })) };
+    qs: picked.map(q => ({ id: q.id, t: q.t, src: q.src, label: mixLabel(q), q: q.q, opts: shuffle(q.a.map((text, k) => ({ text, ok: k === 0, k }))) })) };
   renderLern();
 }
 function startLfQuiz(lf, mode) {
@@ -1621,7 +1857,7 @@ function startLfQuiz(lf, mode) {
   }
   if (!picked.length) return;
   L.quiz = { lf: lf.id, mode, topic: L.qtopic, i: 0, right: 0, wrong: 0, answered: null, done: null, missed: [],
-    qs: picked.map(q => ({ id: q.id, t: q.t, q: q.q, opts: shuffle(q.a.map((text, k) => ({ text, ok: k === 0 }))) })) };
+    qs: picked.map(q => ({ id: q.id, t: q.t, q: q.q, opts: shuffle(q.a.map((text, k) => ({ text, ok: k === 0, k }))) })) };
   renderLern();
 }
 function answerLf(opt) {
@@ -1692,7 +1928,7 @@ function viewQuiz(lf) {
         h('button', { class: 'btn', type: 'button', text: `Fehler üben (${wrong})`, disabled: !wrong, onclick: () => start('fehler') })))];
   }
   const cur = z.qs[z.i], t = lf.tmap.get(cur.t), a = z.answered;
-  const fb = !a ? '' : a.ok ? 'Richtig.' : `Falsch. Richtig ist: ${cur.opts.find(o => o.ok).text}`;
+  const fb = !a ? '' : a.ok ? 'Richtig.' : 'Leider falsch.';
   return [tools,
     h('div', { class: 'quiz-box' },
       h('div', { class: 'quiz-top' }, h('span', { class: 'meter' }, h('i', { style: { width: pct(z.i + (a ? 1 : 0), z.qs.length) + '%' } })),
@@ -1705,6 +1941,7 @@ function viewQuiz(lf) {
         return h('button', { class: cls, type: 'button', disabled: !!a, onclick: () => answerLf(o) }, h('kbd', { text: String(k + 1) }), h('span', { text: o.text }));
       })),
       h('p', { class: 'quiz-fb' + (a ? (a.ok ? ' ok' : ' no') : ''), text: fb }),
+      a && !a.ok ? quizExplain(lf, cur, a) : null,
       a ? h('button', { class: 'btn primary', type: 'button', id: 'lf-next', text: z.i + 1 < z.qs.length ? 'Nächste Frage  (Enter)' : 'Runde abschließen  (Enter)', onclick: nextLf }) : null)];
 }
 
@@ -2442,7 +2679,7 @@ document.addEventListener('keydown', lernKeys);
 </script>
 <script>
 /* App-Version und Update-Hinweis */
-const APP_VERSION = '2026.12.03-3';
+const APP_VERSION = '2026.12.03-4';
 (function () {
   if ('serviceWorker' in navigator) {
     navigator.serviceWorker.register('sw.js').catch(() => {});
