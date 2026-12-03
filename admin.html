@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self' data:; connect-src https://api.github.com; form-action 'none'; base-uri 'none'">
+<meta name="theme-color" content="#040a12">
+<title>Adminzentrale · Lernfelder</title>
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<style>
+:root{--bg:#040a12;--ink:#eaf6ff;--ink-dim:#a3bccf;--ink-faint:#7c97ab;--accent:#5fe3ff;--glow:95,227,255;--warn:#ffb454;--bad:#ff7a8a;--ok:#7ee8a2;
+  --f:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--f)}
+body{min-height:100vh;background:radial-gradient(900px 600px at 15% -10%,rgba(var(--glow),.16),transparent 60%),radial-gradient(800px 600px at 110% 10%,rgba(80,120,255,.12),transparent 60%),var(--bg)}
+.wrap{max-width:1100px;margin:0 auto;padding:max(18px,env(safe-area-inset-top)) 16px 60px}
+.glass{background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.025));border:1px solid rgba(255,255,255,.11);border-radius:24px;box-shadow:0 20px 50px -30px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.12);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+header.glass{display:flex;align-items:center;gap:14px;padding:14px 18px;margin-bottom:18px}
+header img{width:40px;height:40px;border-radius:10px}
+header strong{display:block;font-size:17px}
+header span{color:var(--ink-dim);font-size:13px}
+header .push{margin-left:auto}
+.grid{display:grid;gap:18px;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
+.full{grid-column:1/-1}
+.panel{padding:18px}
+h2{margin:0 0 12px;font-size:16px;letter-spacing:.02em;display:flex;align-items:center;gap:10px}
+h2 .count{margin-left:auto;font-size:12px;color:var(--ink-faint);font-weight:500}
+p.hint{color:var(--ink-dim);font-size:13px;margin:8px 0 0}
+label{display:block;font-size:12px;color:var(--ink-dim);margin:0 0 5px;letter-spacing:.03em}
+.field{width:100%;padding:11px 13px;border-radius:14px;border:1px solid rgba(255,255,255,.14);background:rgba(0,0,0,.28);color:var(--ink);font:inherit;font-size:16px}
+.field:focus{outline:none;border-color:rgba(var(--glow),.7);box-shadow:0 0 0 3px rgba(var(--glow),.18)}
+select.field option{background:#0b1622;color:var(--ink)}
+.row{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:10px}
+.row.three{grid-template-columns:1.1fr 1fr 1.3fr}
+.btn{border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.07);color:var(--ink);border-radius:14px;padding:10px 16px;font:600 14px/1 var(--f);cursor:pointer}
+.btn:hover{border-color:rgba(var(--glow),.55)}
+.btn.primary{background:var(--accent);color:#03202a;border-color:transparent}
+.btn.small{padding:7px 11px;font-size:12.5px;border-radius:11px}
+.btn.danger{color:var(--bad);border-color:rgba(255,122,138,.35)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+ul.list{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}
+ul.list li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 10px 10px 12px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08)}
+ul.list li.past{opacity:.55}
+.tag{font:700 12px/1 var(--f);letter-spacing:.06em;color:var(--accent);border:1px solid rgba(var(--glow),.45);border-radius:10px;padding:7px 8px;min-width:58px;text-align:center;background:rgba(0,0,0,.25)}
+.li-t{min-width:0}
+.li-t b{display:block;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.li-t small{color:var(--ink-dim);font-size:12.5px}
+.empty{color:var(--ink-faint);font-size:13.5px;padding:6px 2px}
+.status{font-size:13.5px;color:var(--ink-dim);min-height:20px}
+.status.ok{color:var(--ok)}.status.bad{color:var(--bad)}.status.busy{color:var(--accent)}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);color:var(--ink-dim)}
+.pill.on{color:var(--ok);border-color:rgba(126,232,162,.4)}
+.pill.off{color:var(--warn);border-color:rgba(255,180,84,.4)}
+details{margin-top:12px;border-radius:16px;background:rgba(0,0,0,.2);border:1px solid rgba(255,255,255,.08);padding:10px 14px}
+summary{cursor:pointer;font-weight:600;font-size:14px}
+ol{margin:10px 0 4px;padding-left:20px;color:var(--ink-dim);font-size:13.5px}
+ol li{margin:4px 0}
+code{background:rgba(255,255,255,.08);padding:1px 6px;border-radius:6px;font-size:12.5px;color:var(--ink)}
+.warnbox{margin-top:12px;padding:10px 14px;border-radius:14px;border:1px solid rgba(255,180,84,.35);background:rgba(255,180,84,.08);color:#ffd9a8;font-size:13px}
+input[type=file].field{padding:9px}
+@media (max-width:820px){.grid{grid-template-columns:1fr}.row,.row.three{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="glass">
+    <img src="icons/icon-192.png" alt="">
+    <div><strong>Adminzentrale</strong><span>Testtermine und Dokumente der Lern-App pflegen</span></div>
+    <span class="pill push" id="conn">nicht verbunden</span>
+  </header>
+
+  <div class="grid">
+    <section class="glass panel full" aria-labelledby="h-conn">
+      <h2 id="h-conn">Verbindung zu GitHub</h2>
+      <div class="row three">
+        <div><label for="owner">Konto</label><input class="field" id="owner" autocomplete="off" spellcheck="false"></div>
+        <div><label for="repo">Repository</label><input class="field" id="repo" autocomplete="off" spellcheck="false"></div>
+        <div><label for="token">Zugangsschlüssel (Token)</label><input class="field" id="token" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_…"></div>
+      </div>
+      <div class="actions">
+        <button class="btn primary" type="button" id="btn-connect">Verbinden und merken</button>
+        <button class="btn" type="button" id="btn-forget">Schlüssel auf diesem Gerät löschen</button>
+        <span class="status" id="st-conn"></span>
+      </div>
+      <p class="hint">Der Schlüssel wird nur in diesem Browser auf diesem Gerät gespeichert, nie in der App oder im Repository. Ohne Schlüssel kann hier niemand etwas ändern.</p>
+      <details>
+        <summary>So erstellst du den Schlüssel (einmalig, kostenlos)</summary>
+        <ol>
+          <li>Auf github.com einloggen → oben rechts Profilbild → <b>Settings</b> → ganz unten <b>Developer settings</b>.</li>
+          <li><b>Personal access tokens → Fine-grained tokens → Generate new token</b>.</li>
+          <li>Name z. B. <code>lernapp-admin</code>, Ablauf z. B. 1 Jahr.</li>
+          <li><b>Repository access:</b> „Only select repositories“ → nur das Repository der Lern-App auswählen.</li>
+          <li><b>Permissions → Repository permissions → Contents:</b> „Read and write“. Sonst nichts.</li>
+          <li>Token erzeugen, kopieren, hier einfügen und in deinem Passwort-Manager sichern.</li>
+        </ol>
+      </details>
+    </section>
+
+    <section class="glass panel" aria-labelledby="h-tests">
+      <h2 id="h-tests">Testtermine <span class="count" id="n-tests"></span></h2>
+      <div class="row">
+        <div><label for="t-lf">Lernfeld / Fach</label>
+          <select class="field" id="t-lf">
+            <option value="lf1">LF 1</option><option value="lf2">LF 2</option><option value="lf3">LF 3</option><option value="lf4">LF 4</option><option value="lf5">LF 5</option>
+            <option value="other">Anderes Fach …</option>
+          </select></div>
+        <div><label for="t-date">Datum</label><input class="field" id="t-date" type="date"></div>
+      </div>
+      <div class="row">
+        <div id="t-name-wrap" hidden><label for="t-name">Fach (z. B. WiSo)</label><input class="field" id="t-name" maxlength="30"></div>
+        <div><label for="t-title">Bezeichnung (optional)</label><input class="field" id="t-title" maxlength="60" placeholder="z. B. Probetest, Klausur"></div>
+      </div>
+      <div class="actions">
+        <button class="btn" type="button" id="t-add">Termin hinzufügen</button>
+        <button class="btn primary" type="button" id="t-save" disabled>Veröffentlichen</button>
+        <span class="status" id="st-tests"></span>
+      </div>
+      <ul class="list" id="list-tests"></ul>
+      <p class="hint">In der App erscheint beim jeweiligen Lernfeld ein Countdown in Tagen. Vergangene Termine blendet die App automatisch aus.</p>
+    </section>
+
+    <section class="glass panel" aria-labelledby="h-docs">
+      <h2 id="h-docs">Dokumente <span class="count" id="n-docs"></span></h2>
+      <div class="row">
+        <div><label for="d-lf">Lernfeld</label>
+          <select class="field" id="d-lf">
+            <option value="lf1">LF 1</option><option value="lf2">LF 2</option><option value="lf3">LF 3</option><option value="lf4">LF 4</option><option value="lf5">LF 5</option><option value="it">IT-Grundlagen</option>
+          </select></div>
+        <div><label for="d-title">Titel</label><input class="field" id="d-title" maxlength="80" placeholder="z. B. Probetest A"></div>
+      </div>
+      <div><label for="d-file">Datei (PDF, Bild, Word, PowerPoint, Excel, Text · max. 25 MB)</label>
+        <input class="field" id="d-file" type="file" accept=".pdf,.png,.jpg,.jpeg,.webp,.gif,.docx,.pptx,.xlsx,.txt,.md"></div>
+      <div class="actions">
+        <button class="btn primary" type="button" id="d-upload" disabled>Hochladen</button>
+        <span class="status" id="st-docs"></span>
+      </div>
+      <div class="warnbox">Alles, was du hier hochlädst, ist für jeden mit dem Link öffentlich sichtbar. Lade nur hoch, was veröffentlicht werden darf, und nichts mit Namen oder persönlichen Daten.</div>
+      <ul class="list" id="list-docs"></ul>
+    </section>
+  </div>
+</div>
+
+<script>
+(() => {
+'use strict';
+const $ = s => document.querySelector(s);
+const LS = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }, del(k) { try { localStorage.removeItem(k); } catch (e) {} } };
+const BRANCH = 'main', TESTS = 'data/tests.json', DOCS = 'data/docs.json', MAXB = 25 * 1024 * 1024;
+const LFN = { lf1: 'LF 1', lf2: 'LF 2', lf3: 'LF 3', lf4: 'LF 4', lf5: 'LF 5', it: 'IT' };
+const EXT = { pdf: 'pdf', png: 'image', jpg: 'image', jpeg: 'image', webp: 'image', gif: 'image', docx: 'office', pptx: 'office', xlsx: 'office', txt: 'text', md: 'text' };
+const S = { tests: [], docs: [], testsSha: null, docsSha: null, dirty: false, ok: false };
+
+function guessRepo() {
+  const h = location.hostname, seg = location.pathname.split('/').filter(Boolean);
+  if (h.endsWith('.github.io')) { const o = h.slice(0, -10); return { owner: o, repo: seg.length && !seg[0].endsWith('.html') ? seg[0] : h }; }
+  return { owner: '', repo: '' };
+}
+const g = guessRepo();
+$('#owner').value = LS.get('la-admin-owner') || g.owner;
+$('#repo').value = LS.get('la-admin-repo') || g.repo;
+$('#token').value = LS.get('la-admin-token') || '';
+
+function status(id, text, cls) { const el = $(id); el.textContent = text || ''; el.className = 'status' + (cls ? ' ' + cls : ''); }
+function el(tag, props, ...kids) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(props || {})) { if (v == null || v === false) continue; if (k === 'class') e.className = v; else if (k === 'text') e.textContent = v; else if (k.startsWith('on')) e.addEventListener(k.slice(2), v); else e.setAttribute(k, v); }
+  for (const c of kids.flat()) if (c != null && c !== false) e.append(c.nodeType ? c : document.createTextNode(String(c)));
+  return e;
+}
+const cfg = () => ({ owner: $('#owner').value.trim(), repo: $('#repo').value.trim(), token: $('#token').value.trim() });
+const encPath = p => p.split('/').map(encodeURIComponent).join('/');
+async function gh(method, path, body) {
+  const c = cfg();
+  const r = await fetch(`https://api.github.com/repos/${encodeURIComponent(c.owner)}/${encodeURIComponent(c.repo)}${path}`, {
+    method, headers: { Authorization: 'Bearer ' + c.token, Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28', ...(body ? { 'Content-Type': 'application/json' } : {}) },
+    body: body ? JSON.stringify(body) : undefined, cache: 'no-store' });
+  let data = null; try { data = await r.json(); } catch (e) {}
+  if (!r.ok) { const err = new Error((data && data.message) || ('HTTP ' + r.status)); err.status = r.status; throw err; }
+  return data;
+}
+const b64utf8 = str => { const bytes = new TextEncoder().encode(str); let bin = ''; for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000)); return btoa(bin); };
+const utf8b64 = b64 => new TextDecoder().decode(Uint8Array.from(atob(b64.replace(/\n/g, '')), c => c.charCodeAt(0)));
+async function readJson(path) {
+  try { const d = await gh('GET', `/contents/${encPath(path)}?ref=${BRANCH}`); return { sha: d.sha, data: JSON.parse(utf8b64(d.content)) }; }
+  catch (e) { if (e.status === 404) return { sha: null, data: null }; throw e; }
+}
+async function writeJson(path, obj, sha, msg) {
+  const d = await gh('PUT', `/contents/${encPath(path)}`, { message: msg, content: b64utf8(JSON.stringify(obj, null, 1) + '\n'), branch: BRANCH, ...(sha ? { sha } : {}) });
+  return d.content.sha;
+}
+const errText = e => e.status === 401 ? 'Schlüssel ungültig oder abgelaufen.' : e.status === 403 ? 'Keine Schreibrechte. Prüfe beim Token „Contents: Read and write“.' : e.status === 404 ? 'Repository nicht gefunden oder Token hat keinen Zugriff darauf.' : e.status === 409 ? 'Inzwischen geändert. Bitte neu verbinden und noch einmal versuchen.' : (e.message || 'Unbekannter Fehler');
+
+function setConn(on) {
+  S.ok = on; const p = $('#conn'); p.textContent = on ? 'verbunden' : 'nicht verbunden'; p.className = 'pill push ' + (on ? 'on' : 'off');
+  $('#t-save').disabled = !on || !S.dirty; $('#d-upload').disabled = !on;
+}
+async function connect() {
+  const c = cfg();
+  if (!c.owner || !c.repo || !c.token) { status('#st-conn', 'Bitte Konto, Repository und Schlüssel eintragen.', 'bad'); return; }
+  status('#st-conn', 'Verbinde …', 'busy');
+  try {
+    const repo = await gh('GET', '');
+    if (repo.permissions && !repo.permissions.push) throw Object.assign(new Error('x'), { status: 403 });
+    LS.set('la-admin-owner', c.owner); LS.set('la-admin-repo', c.repo); LS.set('la-admin-token', c.token);
+    const [t, d] = await Promise.all([readJson(TESTS), readJson(DOCS)]);
+    S.tests = (t.data && Array.isArray(t.data.tests)) ? t.data.tests : []; S.testsSha = t.sha;
+    S.docs = (d.data && Array.isArray(d.data.docs)) ? d.data.docs : []; S.docsSha = d.sha;
+    S.dirty = false; setConn(true); renderTests(); renderDocs();
+    status('#st-conn', 'Verbunden mit ' + c.owner + '/' + c.repo + '.', 'ok');
+  } catch (e) { setConn(false); status('#st-conn', errText(e), 'bad'); }
+}
+$('#btn-connect').addEventListener('click', connect);
+$('#btn-forget').addEventListener('click', () => { LS.del('la-admin-token'); $('#token').value = ''; setConn(false); status('#st-conn', 'Schlüssel auf diesem Gerät gelöscht.', 'ok'); });
+
+/* ---- Testtermine ---- */
+const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+const fmtDate = s => { const [y, m, d] = s.split('-'); return `${d}.${m}.${y}`; };
+const daysTo = s => Math.round((new Date(s + 'T00:00:00') - new Date(today() + 'T00:00:00')) / 86400000);
+const testLabel = t => t.lf === 'other' ? (t.name || 'Fach') : LFN[t.lf] || t.lf;
+$('#t-lf').addEventListener('change', e => { $('#t-name-wrap').hidden = e.target.value !== 'other'; });
+function renderTests() {
+  const list = [...S.tests].sort((a, b) => a.date.localeCompare(b.date)), t = today();
+  $('#n-tests').textContent = list.filter(x => x.date >= t).length + ' anstehend';
+  const ul = $('#list-tests');
+  ul.replaceChildren(...(list.length ? list.map(x => {
+    const n = daysTo(x.date);
+    const when = n < 0 ? 'vorbei' : n === 0 ? 'heute' : n === 1 ? 'morgen' : `in ${n} Tagen`;
+    return el('li', { class: n < 0 ? 'past' : '' }, el('span', { class: 'tag', text: testLabel(x) }),
+      el('span', { class: 'li-t' }, el('b', { text: (x.title || 'Test') }), el('small', { text: `${fmtDate(x.date)} · ${when}` })),
+      el('button', { class: 'btn small danger', type: 'button', text: 'Entfernen', onclick: () => { S.tests = S.tests.filter(y => y.id !== x.id); S.dirty = true; setConn(S.ok); renderTests(); status('#st-tests', 'Noch nicht veröffentlicht.', ''); } }));
+  }) : [el('li', { class: 'empty', text: 'Noch keine Termine.' })]));
+  if (!list.length) ul.firstChild.style.display = 'block';
+}
+$('#t-add').addEventListener('click', () => {
+  const lf = $('#t-lf').value, date = $('#t-date').value, name = $('#t-name').value.trim(), title = $('#t-title').value.trim();
+  if (!date) { status('#st-tests', 'Bitte ein Datum wählen.', 'bad'); return; }
+  if (lf === 'other' && !name) { status('#st-tests', 'Bitte das Fach eintragen.', 'bad'); return; }
+  S.tests.push({ id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), lf, ...(lf === 'other' ? { name } : {}), date, ...(title ? { title } : {}) });
+  S.dirty = true; setConn(S.ok); renderTests(); $('#t-title').value = '';
+  status('#st-tests', S.ok ? 'Hinzugefügt. Zum Übernehmen auf „Veröffentlichen“ tippen.' : 'Hinzugefügt. Zum Veröffentlichen erst verbinden.', '');
+});
+$('#t-save').addEventListener('click', async () => {
+  status('#st-tests', 'Veröffentliche …', 'busy'); $('#t-save').disabled = true;
+  try {
+    const keep = S.tests.filter(x => daysTo(x.date) >= -30);
+    S.testsSha = await writeJson(TESTS, { updated: new Date().toISOString(), tests: keep }, S.testsSha, 'Testtermine aktualisiert');
+    S.tests = keep; S.dirty = false; renderTests();
+    status('#st-tests', 'Veröffentlicht. In etwa 1–2 Minuten sehen es alle in der App.', 'ok');
+  } catch (e) { status('#st-tests', errText(e), 'bad'); }
+  setConn(S.ok);
+});
+
+/* ---- Dokumente ---- */
+const fmtSize = b => b > 1048576 ? (b / 1048576).toFixed(1).replace('.', ',') + ' MB' : Math.max(1, Math.round(b / 1024)) + ' KB';
+const slug = s => s.toLowerCase().replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 50) || 'dokument';
+function renderDocs() {
+  const list = [...S.docs].sort((a, b) => (a.lf + a.title).localeCompare(b.lf + b.title, 'de'));
+  $('#n-docs').textContent = list.length ? list.length + (list.length === 1 ? ' Datei' : ' Dateien') : '';
+  const ul = $('#list-docs');
+  ul.replaceChildren(...(list.length ? list.map(x => el('li', {}, el('span', { class: 'tag', text: LFN[x.lf] || x.lf }),
+    el('span', { class: 'li-t' }, el('b', { text: x.title }), el('small', { text: `${x.ext.toUpperCase()} · ${fmtSize(x.size)} · ${fmtDate(x.added.slice(0, 10))}` })),
+    el('button', { class: 'btn small danger', type: 'button', text: 'Löschen', onclick: e => delDoc(x, e.currentTarget) }))) : [el('li', { class: 'empty', text: 'Noch keine Dokumente.' })]));
+  if (!list.length) ul.firstChild.style.display = 'block';
+}
+const fileB64 = f => new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(String(r.result).split(',')[1]); r.onerror = () => rej(new Error('Datei konnte nicht gelesen werden.')); r.readAsDataURL(f); });
+$('#d-upload').addEventListener('click', async () => {
+  const f = $('#d-file').files[0], lf = $('#d-lf').value, title = $('#d-title').value.trim() || (f ? f.name.replace(/\.[^.]+$/, '') : '');
+  if (!f) { status('#st-docs', 'Bitte eine Datei wählen.', 'bad'); return; }
+  const ext = (f.name.split('.').pop() || '').toLowerCase();
+  if (!EXT[ext]) { status('#st-docs', 'Dieser Dateityp wird nicht unterstützt.', 'bad'); return; }
+  if (f.size > MAXB) { status('#st-docs', 'Die Datei ist größer als 25 MB.', 'bad'); return; }
+  const path = `docs/${lf}/${slug(title)}-${Date.now().toString(36)}.${ext}`;
+  $('#d-upload').disabled = true; status('#st-docs', 'Lade hoch …', 'busy');
+  try {
+    await gh('PUT', `/contents/${encPath(path)}`, { message: `Dokument hochgeladen: ${title}`, content: await fileB64(f), branch: BRANCH });
+    const cur = await readJson(DOCS);
+    const docs = (cur.data && Array.isArray(cur.data.docs)) ? cur.data.docs : [];
+    docs.push({ id: Date.now().toString(36), lf, title, file: path, ext, kind: EXT[ext], size: f.size, added: new Date().toISOString() });
+    S.docsSha = await writeJson(DOCS, { updated: new Date().toISOString(), docs }, cur.sha, `Dokumentenliste: ${title}`);
+    S.docs = docs; renderDocs(); $('#d-file').value = ''; $('#d-title').value = '';
+    status('#st-docs', 'Hochgeladen. In etwa 1–2 Minuten ist es in der App unter „Dokumente“ sichtbar.', 'ok');
+  } catch (e) { status('#st-docs', errText(e), 'bad'); }
+  setConn(S.ok);
+});
+async function delDoc(x, btn) {
+  if (!btn.dataset.armed) { btn.dataset.armed = '1'; btn.textContent = 'Wirklich löschen?'; return; }
+  btn.disabled = true; status('#st-docs', 'Lösche …', 'busy');
+  try {
+    try { const f = await gh('GET', `/contents/${encPath(x.file)}?ref=${BRANCH}`); await gh('DELETE', `/contents/${encPath(x.file)}`, { message: `Dokument gelöscht: ${x.title}`, sha: f.sha, branch: BRANCH }); }
+    catch (e) { if (e.status !== 404) throw e; }
+    const cur = await readJson(DOCS);
+    const docs = ((cur.data && cur.data.docs) || []).filter(d => d.id !== x.id);
+    S.docsSha = await writeJson(DOCS, { updated: new Date().toISOString(), docs }, cur.sha, `Dokumentenliste: ${x.title} entfernt`);
+    S.docs = docs; renderDocs(); status('#st-docs', 'Gelöscht.', 'ok');
+  } catch (e) { status('#st-docs', errText(e), 'bad'); btn.disabled = false; }
+}
+
+renderTests(); renderDocs(); setConn(false);
+if (cfg().token && cfg().owner && cfg().repo) connect();
+window.addEventListener('beforeunload', e => { if (S.dirty) { e.preventDefault(); e.returnValue = ''; } });
+})();
+</script>
+</body>
+</html>

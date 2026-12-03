@@ -1,0 +1,18 @@
+{
+ "updated": "2026-12-03T18:00:00Z",
+ "tests": [
+  {
+   "id": "t-lf3-1207",
+   "lf": "lf3",
+   "date": "2026-12-07",
+   "title": "Test LF 3"
+  },
+  {
+   "id": "t-wiso-1223",
+   "lf": "other",
+   "name": "WiSo",
+   "date": "2026-12-23",
+   "title": "Test"
+  }
+ ]
+}
