@@ -61,6 +61,12 @@ ol li{margin:4px 0}
 code{background:rgba(255,255,255,.08);padding:1px 6px;border-radius:6px;font-size:12.5px;color:var(--ink)}
 .warnbox{margin-top:12px;padding:10px 14px;border-radius:14px;border:1px solid rgba(255,180,84,.35);background:rgba(255,180,84,.08);color:#ffd9a8;font-size:13px}
 input[type=file].field{padding:9px}
+.check{display:flex;align-items:center;gap:9px;margin:10px 0 0;font-size:13.5px;color:var(--ink-dim);cursor:pointer}
+.check input{width:18px;height:18px;accent-color:#5ad1e6}
+textarea.field{min-height:84px;resize:vertical;font:inherit;line-height:1.45}
+.li-acts{display:flex;gap:6px}
+ul.list li.editing{border-color:rgba(90,209,230,.6);background:rgba(90,209,230,.08)}
+.kind{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
 @media (max-width:820px){.grid{grid-template-columns:1fr}.row,.row.three{grid-template-columns:1fr}}
 </style>
 </head>
@@ -115,9 +121,11 @@ input[type=file].field{padding:9px}
       </div>
       <div class="actions">
         <button class="btn" type="button" id="t-add">Termin hinzufügen</button>
+        <button class="btn" type="button" id="t-cancel" hidden>Abbrechen</button>
         <button class="btn primary" type="button" id="t-save" disabled>Veröffentlichen</button>
         <span class="status" id="st-tests"></span>
       </div>
+      <label class="check"><input type="checkbox" id="t-notify" checked> Mitschüler beim Veröffentlichen per Pop-up informieren (neue, geänderte und entfallene Termine)</label>
       <ul class="list" id="list-tests"></ul>
       <p class="hint">In der App erscheint beim jeweiligen Lernfeld ein Countdown in Tagen. Vergangene Termine blendet die App automatisch aus.</p>
     </section>
@@ -137,8 +145,27 @@ input[type=file].field{padding:9px}
         <button class="btn primary" type="button" id="d-upload" disabled>Hochladen</button>
         <span class="status" id="st-docs"></span>
       </div>
+      <label class="check"><input type="checkbox" id="d-notify" checked> Mitschüler per Pop-up über das neue Dokument informieren</label>
       <div class="warnbox">Alles, was du hier hochlädst, ist für jeden mit dem Link öffentlich sichtbar. Lade nur hoch, was veröffentlicht werden darf, und nichts mit Namen oder persönlichen Daten.</div>
       <ul class="list" id="list-docs"></ul>
+    </section>
+
+    <section class="glass panel full" aria-labelledby="h-news">
+      <h2 id="h-news">Neuigkeiten <span class="count" id="n-news"></span></h2>
+      <div class="row">
+        <div><label for="n-kind">Art</label>
+          <select class="field" id="n-kind"><option value="info">Info</option><option value="inhalt">Neuer Stoff</option><option value="update">Update</option><option value="termin">Termin</option></select></div>
+        <div><label for="n-lf">Lernfeld (optional)</label>
+          <select class="field" id="n-lf"><option value="">–</option><option value="lf1">LF 1</option><option value="lf2">LF 2</option><option value="lf3">LF 3</option><option value="lf4">LF 4</option><option value="lf5">LF 5</option><option value="lf6">LF 6</option><option value="lf7">LF 7</option><option value="lf8">LF 8</option><option value="lf9">LF 9</option><option value="lf10">LF 10b</option><option value="lf11">LF 11b</option><option value="lf12">LF 12b</option><option value="it">IT-Grundlagen</option></select></div>
+      </div>
+      <div><label for="n-title">Überschrift</label><input class="field" id="n-title" maxlength="80" placeholder="z. B. LF 6 ist online"></div>
+      <div style="margin-top:10px"><label for="n-text">Text (optional)</label><textarea class="field" id="n-text" maxlength="300" placeholder="Kurz und knapp, max. 300 Zeichen"></textarea></div>
+      <div class="actions">
+        <button class="btn primary" type="button" id="n-save" disabled>Veröffentlichen</button>
+        <span class="status" id="st-news"></span>
+      </div>
+      <ul class="list" id="list-news"></ul>
+      <p class="hint">Jede Meldung erscheint einmal als Pop-up, sobald jemand die App öffnet. App-Updates kündigt die App selbst an. Termine und Dokumente meldet diese Seite automatisch, wenn das Häkchen gesetzt ist.</p>
     </section>
   </div>
 </div>
@@ -148,10 +175,12 @@ input[type=file].field{padding:9px}
 'use strict';
 const $ = s => document.querySelector(s);
 const LS = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }, del(k) { try { localStorage.removeItem(k); } catch (e) {} } };
-const BRANCH = 'main', TESTS = 'data/tests.json', DOCS = 'data/docs.json', MAXB = 25 * 1024 * 1024;
+const BRANCH = 'main', TESTS = 'data/tests.json', DOCS = 'data/docs.json', NEWS = 'data/news.json', MAXB = 25 * 1024 * 1024;
 const LFN = { lf1: 'LF 1', lf2: 'LF 2', lf3: 'LF 3', lf4: 'LF 4', lf5: 'LF 5', lf6: 'LF 6', lf7: 'LF 7', lf8: 'LF 8', lf9: 'LF 9', lf10: 'LF 10b', lf11: 'LF 11b', lf12: 'LF 12b', it: 'IT' };
 const EXT = { pdf: 'pdf', png: 'image', jpg: 'image', jpeg: 'image', webp: 'image', gif: 'image', docx: 'office', pptx: 'office', xlsx: 'office', txt: 'text', md: 'text' };
-const S = { tests: [], docs: [], testsSha: null, docsSha: null, dirty: false, ok: false };
+const S = { tests: [], docs: [], news: [], testsSha: null, docsSha: null, pub: [], editId: null, dirty: false, ok: false };
+const NKIND = { termin: 'Termin', dokument: 'Dokument', update: 'Update', inhalt: 'Neuer Stoff', info: 'Info' };
+const nid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
 
 function guessRepo() {
   const h = location.hostname, seg = location.pathname.split('/').filter(Boolean);
@@ -191,11 +220,20 @@ async function writeJson(path, obj, sha, msg) {
   const d = await gh('PUT', `/contents/${encPath(path)}`, { message: msg, content: b64utf8(JSON.stringify(obj, null, 1) + '\n'), branch: BRANCH, ...(sha ? { sha } : {}) });
   return d.content.sha;
 }
+async function writeNews(add, removeIds) {
+  const cur = await readJson(NEWS);
+  let list = (cur.data && Array.isArray(cur.data.news)) ? cur.data.news : [];
+  if (removeIds && removeIds.length) list = list.filter(x => !removeIds.includes(x.id));
+  if (add && add.length) list = [...add, ...list];
+  list.sort((a, b) => b.at.localeCompare(a.at)); list = list.slice(0, 30);
+  await writeJson(NEWS, { updated: new Date().toISOString(), news: list }, cur.sha, add && add.length ? 'Neuigkeit: ' + add[0].title : 'Neuigkeit entfernt');
+  S.news = list; renderNews();
+}
 const errText = e => e.status === 401 ? 'Schlüssel ungültig oder abgelaufen.' : e.status === 403 ? 'Keine Schreibrechte. Prüfe beim Token „Contents: Read and write“.' : e.status === 404 ? 'Repository nicht gefunden oder Token hat keinen Zugriff darauf.' : e.status === 409 ? 'Inzwischen geändert. Bitte neu verbinden und noch einmal versuchen.' : (e.message || 'Unbekannter Fehler');
 
 function setConn(on) {
   S.ok = on; const p = $('#conn'); p.textContent = on ? 'verbunden' : 'nicht verbunden'; p.className = 'pill push ' + (on ? 'on' : 'off');
-  $('#t-save').disabled = !on || !S.dirty; $('#d-upload').disabled = !on;
+  $('#t-save').disabled = !on || !S.dirty; $('#d-upload').disabled = !on; $('#n-save').disabled = !on;
 }
 async function connect() {
   const c = cfg();
@@ -205,10 +243,12 @@ async function connect() {
     const repo = await gh('GET', '');
     if (repo.permissions && !repo.permissions.push) throw Object.assign(new Error('x'), { status: 403 });
     LS.set('la-admin-owner', c.owner); LS.set('la-admin-repo', c.repo); LS.set('la-admin-token', c.token);
-    const [t, d] = await Promise.all([readJson(TESTS), readJson(DOCS)]);
+    const [t, d, n] = await Promise.all([readJson(TESTS), readJson(DOCS), readJson(NEWS)]);
     S.tests = (t.data && Array.isArray(t.data.tests)) ? t.data.tests : []; S.testsSha = t.sha;
     S.docs = (d.data && Array.isArray(d.data.docs)) ? d.data.docs : []; S.docsSha = d.sha;
-    S.dirty = false; setConn(true); renderTests(); renderDocs();
+    S.news = (n.data && Array.isArray(n.data.news)) ? n.data.news : [];
+    S.pub = JSON.parse(JSON.stringify(S.tests));
+    S.dirty = false; setConn(true); renderTests(); renderDocs(); renderNews();
     status('#st-conn', 'Verbunden mit ' + c.owner + '/' + c.repo + '.', 'ok');
   } catch (e) { setConn(false); status('#st-conn', errText(e), 'bad'); }
 }
@@ -228,28 +268,87 @@ function renderTests() {
   ul.replaceChildren(...(list.length ? list.map(x => {
     const n = daysTo(x.date);
     const when = n < 0 ? 'vorbei' : n === 0 ? 'heute' : n === 1 ? 'morgen' : `in ${n} Tagen`;
-    return el('li', { class: n < 0 ? 'past' : '' }, el('span', { class: 'tag', text: testLabel(x) }),
+    return el('li', { class: (n < 0 ? 'past' : '') + (S.editId === x.id ? ' editing' : '') }, el('span', { class: 'tag', text: testLabel(x) }),
       el('span', { class: 'li-t' }, el('b', { text: (x.title || 'Test') }), el('small', { text: `${fmtDate(x.date)} · ${when}` })),
-      el('button', { class: 'btn small danger', type: 'button', text: 'Entfernen', onclick: () => { S.tests = S.tests.filter(y => y.id !== x.id); S.dirty = true; setConn(S.ok); renderTests(); status('#st-tests', 'Noch nicht veröffentlicht.', ''); } }));
+      el('span', { class: 'li-acts' },
+        el('button', { class: 'btn small', type: 'button', text: 'Bearbeiten', onclick: () => editTest(x) }),
+        el('button', { class: 'btn small danger', type: 'button', text: 'Entfernen', onclick: () => { S.tests = S.tests.filter(y => y.id !== x.id); if (S.editId === x.id) cancelEdit(); S.dirty = true; setConn(S.ok); renderTests(); status('#st-tests', 'Noch nicht veröffentlicht.', ''); } })));
   }) : [el('li', { class: 'empty', text: 'Noch keine Termine.' })]));
   if (!list.length) ul.firstChild.style.display = 'block';
 }
+function editTest(x) {
+  S.editId = x.id;
+  $('#t-lf').value = x.lf; $('#t-name-wrap').hidden = x.lf !== 'other'; $('#t-name').value = x.name || '';
+  $('#t-date').value = x.date; $('#t-title').value = x.title || '';
+  $('#t-add').textContent = 'Änderung übernehmen'; $('#t-cancel').hidden = false;
+  renderTests(); $('#t-date').focus();
+  status('#st-tests', 'Ändere den Termin und tippe auf „Änderung übernehmen“.', '');
+}
+function cancelEdit() {
+  S.editId = null; $('#t-add').textContent = 'Termin hinzufügen'; $('#t-cancel').hidden = true; $('#t-title').value = ''; renderTests();
+}
+$('#t-cancel').addEventListener('click', () => { cancelEdit(); status('#st-tests', '', ''); });
 $('#t-add').addEventListener('click', () => {
   const lf = $('#t-lf').value, date = $('#t-date').value, name = $('#t-name').value.trim(), title = $('#t-title').value.trim();
   if (!date) { status('#st-tests', 'Bitte ein Datum wählen.', 'bad'); return; }
   if (lf === 'other' && !name) { status('#st-tests', 'Bitte das Fach eintragen.', 'bad'); return; }
-  S.tests.push({ id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), lf, ...(lf === 'other' ? { name } : {}), date, ...(title ? { title } : {}) });
-  S.dirty = true; setConn(S.ok); renderTests(); $('#t-title').value = '';
-  status('#st-tests', S.ok ? 'Hinzugefügt. Zum Übernehmen auf „Veröffentlichen“ tippen.' : 'Hinzugefügt. Zum Veröffentlichen erst verbinden.', '');
+  const item = { id: S.editId || nid(), lf, ...(lf === 'other' ? { name } : {}), date, ...(title ? { title } : {}) };
+  const wasEdit = !!S.editId;
+  if (wasEdit) S.tests = S.tests.map(y => y.id === item.id ? item : y); else S.tests.push(item);
+  S.dirty = true; cancelEdit(); setConn(S.ok);
+  status('#st-tests', (wasEdit ? 'Geändert.' : 'Hinzugefügt.') + (S.ok ? ' Zum Übernehmen auf „Veröffentlichen“ tippen.' : ' Zum Veröffentlichen erst verbinden.'), '');
 });
+
 $('#t-save').addEventListener('click', async () => {
   status('#st-tests', 'Veröffentliche …', 'busy'); $('#t-save').disabled = true;
   try {
     const keep = S.tests.filter(x => daysTo(x.date) >= -30);
     S.testsSha = await writeJson(TESTS, { updated: new Date().toISOString(), tests: keep }, S.testsSha, 'Testtermine aktualisiert');
-    S.tests = keep; S.dirty = false; renderTests();
-    status('#st-tests', 'Veröffentlicht. In etwa 1–2 Minuten sehen es alle in der App.', 'ok');
+    const msgs = $('#t-notify').checked ? testNews(S.pub, keep) : [];
+    S.tests = keep; S.pub = JSON.parse(JSON.stringify(keep)); S.dirty = false; renderTests();
+    if (msgs.length) { try { await writeNews(msgs); } catch (e) { status('#st-tests', 'Termine veröffentlicht, Pop-up-Meldung fehlgeschlagen: ' + errText(e), 'bad'); setConn(S.ok); return; } }
+    status('#st-tests', 'Veröffentlicht' + (msgs.length ? ' und ' + (msgs.length === 1 ? 'eine Meldung' : msgs.length + ' Meldungen') + ' verschickt' : '') + '. In etwa 1–2 Minuten sehen es alle in der App.', 'ok');
   } catch (e) { status('#st-tests', errText(e), 'bad'); }
+  setConn(S.ok);
+});
+
+function testNews(before, after) {
+  const now = new Date().toISOString(), out = [], old = new Map(before.map(x => [x.id, x]));
+  const what = x => (x.title || 'Test');
+  for (const x of after) {
+    const o = old.get(x.id), lf = x.lf === 'other' ? undefined : x.lf;
+    old.delete(x.id);
+    if (daysTo(x.date) < 0) continue;
+    if (!o) out.push({ id: nid(), at: now, kind: 'termin', lf, title: `Neuer Termin: ${testLabel(x)}`, text: `${what(x)} am ${fmtDate(x.date)}.` });
+    else if (o.date !== x.date) out.push({ id: nid(), at: now, kind: 'termin', lf, title: `Termin verschoben: ${testLabel(x)}`, text: `${what(x)} ist jetzt am ${fmtDate(x.date)} (vorher ${fmtDate(o.date)}).` });
+    else if ((o.title || '') !== (x.title || '') || o.lf !== x.lf || (o.name || '') !== (x.name || '')) out.push({ id: nid(), at: now, kind: 'termin', lf, title: `Termin geändert: ${testLabel(x)}`, text: `${what(x)} am ${fmtDate(x.date)}.` });
+  }
+  for (const o of old.values()) if (daysTo(o.date) >= 0) out.push({ id: nid(), at: now, kind: 'termin', lf: o.lf === 'other' ? undefined : o.lf, title: `Termin entfällt: ${testLabel(o)}`, text: `${what(o)} am ${fmtDate(o.date)} findet nicht statt.` });
+  return out;
+}
+
+/* ---- Neuigkeiten ---- */
+function renderNews() {
+  const ul = $('#list-news'), list = [...S.news].sort((a, b) => b.at.localeCompare(a.at));
+  $('#n-news').textContent = list.length ? list.length + (list.length === 1 ? ' Meldung' : ' Meldungen') : '';
+  ul.replaceChildren(...(list.length ? list.map(x => el('li', {}, el('span', { class: 'tag kind', text: NKIND[x.kind] || 'Info' }),
+    el('span', { class: 'li-t' }, el('b', { text: x.title }), el('small', { text: `${fmtDate(x.at.slice(0, 10))}${x.lf ? ' · ' + (LFN[x.lf] || x.lf) : ''}${x.text ? ' · ' + x.text : ''}` })),
+    el('button', { class: 'btn small danger', type: 'button', text: 'Löschen', onclick: async e => {
+      const b = e.currentTarget; if (!b.dataset.armed) { b.dataset.armed = '1'; b.textContent = 'Wirklich löschen?'; return; }
+      b.disabled = true; status('#st-news', 'Lösche …', 'busy');
+      try { await writeNews([], [x.id]); status('#st-news', 'Gelöscht.', 'ok'); } catch (err) { status('#st-news', errText(err), 'bad'); b.disabled = false; }
+    } }))) : [el('li', { class: 'empty', text: 'Noch keine Meldungen.' })]));
+  if (!list.length) ul.firstChild.style.display = 'block';
+}
+$('#n-save').addEventListener('click', async () => {
+  const title = $('#n-title').value.trim(), text = $('#n-text').value.trim(), kind = $('#n-kind').value, lf = $('#n-lf').value;
+  if (!title) { status('#st-news', 'Bitte eine Überschrift eintragen.', 'bad'); return; }
+  $('#n-save').disabled = true; status('#st-news', 'Veröffentliche …', 'busy');
+  try {
+    await writeNews([{ id: nid(), at: new Date().toISOString(), kind, ...(lf ? { lf } : {}), title, ...(text ? { text } : {}) }]);
+    $('#n-title').value = ''; $('#n-text').value = '';
+    status('#st-news', 'Veröffentlicht. Alle sehen es beim nächsten Öffnen der App als Pop-up.', 'ok');
+  } catch (e) { status('#st-news', errText(e), 'bad'); }
   setConn(S.ok);
 });
 
@@ -281,7 +380,9 @@ $('#d-upload').addEventListener('click', async () => {
     docs.push({ id: Date.now().toString(36), lf, title, file: path, ext, kind: EXT[ext], size: f.size, added: new Date().toISOString() });
     S.docsSha = await writeJson(DOCS, { updated: new Date().toISOString(), docs }, cur.sha, `Dokumentenliste: ${title}`);
     S.docs = docs; renderDocs(); $('#d-file').value = ''; $('#d-title').value = '';
-    status('#st-docs', 'Hochgeladen. In etwa 1–2 Minuten ist es in der App unter „Dokumente“ sichtbar.', 'ok');
+    let note = '';
+    if ($('#d-notify').checked) { try { await writeNews([{ id: nid(), at: new Date().toISOString(), kind: 'dokument', lf, title: `Neues Dokument in ${LFN[lf] || lf}`, text: title }]); note = ' Pop-up-Meldung verschickt.'; } catch (e) { note = ' Pop-up-Meldung fehlgeschlagen: ' + errText(e); } }
+    status('#st-docs', 'Hochgeladen. In etwa 1–2 Minuten ist es in der App unter „Dokumente“ sichtbar.' + note, 'ok');
   } catch (e) { status('#st-docs', errText(e), 'bad'); }
   setConn(S.ok);
 });
@@ -298,7 +399,7 @@ async function delDoc(x, btn) {
   } catch (e) { status('#st-docs', errText(e), 'bad'); btn.disabled = false; }
 }
 
-renderTests(); renderDocs(); setConn(false);
+renderTests(); renderDocs(); renderNews(); setConn(false);
 if (cfg().token && cfg().owner && cfg().repo) connect();
 window.addEventListener('beforeunload', e => { if (S.dirty) { e.preventDefault(); e.returnValue = ''; } });
 })();
