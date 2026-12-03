@@ -1,5 +1,5 @@
 /* Service Worker: immer zuerst die neueste Version aus dem Netz, offline der zuletzt geladene Stand. Podcasts laufen direkt übers Netz. */
-const CACHE = 'lernapp-2026.12.03-2';
+const CACHE = 'lernapp-2026.12.03-3';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png'];
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).catch(() => {})); });
 self.addEventListener('activate', e => {

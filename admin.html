@@ -104,7 +104,7 @@ input[type=file].field{padding:9px}
       <div class="row">
         <div><label for="t-lf">Lernfeld / Fach</label>
           <select class="field" id="t-lf">
-            <option value="lf1">LF 1</option><option value="lf2">LF 2</option><option value="lf3">LF 3</option><option value="lf4">LF 4</option><option value="lf5">LF 5</option>
+            <option value="lf1">LF 1</option><option value="lf2">LF 2</option><option value="lf3">LF 3</option><option value="lf4">LF 4</option><option value="lf5">LF 5</option><option value="lf6">LF 6</option><option value="lf7">LF 7</option><option value="lf8">LF 8</option><option value="lf9">LF 9</option><option value="lf10">LF 10b</option><option value="lf11">LF 11b</option><option value="lf12">LF 12b</option>
             <option value="other">Anderes Fach …</option>
           </select></div>
         <div><label for="t-date">Datum</label><input class="field" id="t-date" type="date"></div>
@@ -127,7 +127,7 @@ input[type=file].field{padding:9px}
       <div class="row">
         <div><label for="d-lf">Lernfeld</label>
           <select class="field" id="d-lf">
-            <option value="lf1">LF 1</option><option value="lf2">LF 2</option><option value="lf3">LF 3</option><option value="lf4">LF 4</option><option value="lf5">LF 5</option><option value="it">IT-Grundlagen</option>
+            <option value="lf1">LF 1</option><option value="lf2">LF 2</option><option value="lf3">LF 3</option><option value="lf4">LF 4</option><option value="lf5">LF 5</option><option value="lf6">LF 6</option><option value="lf7">LF 7</option><option value="lf8">LF 8</option><option value="lf9">LF 9</option><option value="lf10">LF 10b</option><option value="lf11">LF 11b</option><option value="lf12">LF 12b</option><option value="it">IT-Grundlagen</option>
           </select></div>
         <div><label for="d-title">Titel</label><input class="field" id="d-title" maxlength="80" placeholder="z. B. Probetest A"></div>
       </div>
@@ -149,7 +149,7 @@ input[type=file].field{padding:9px}
 const $ = s => document.querySelector(s);
 const LS = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }, del(k) { try { localStorage.removeItem(k); } catch (e) {} } };
 const BRANCH = 'main', TESTS = 'data/tests.json', DOCS = 'data/docs.json', MAXB = 25 * 1024 * 1024;
-const LFN = { lf1: 'LF 1', lf2: 'LF 2', lf3: 'LF 3', lf4: 'LF 4', lf5: 'LF 5', it: 'IT' };
+const LFN = { lf1: 'LF 1', lf2: 'LF 2', lf3: 'LF 3', lf4: 'LF 4', lf5: 'LF 5', lf6: 'LF 6', lf7: 'LF 7', lf8: 'LF 8', lf9: 'LF 9', lf10: 'LF 10b', lf11: 'LF 11b', lf12: 'LF 12b', it: 'IT' };
 const EXT = { pdf: 'pdf', png: 'image', jpg: 'image', jpeg: 'image', webp: 'image', gif: 'image', docx: 'office', pptx: 'office', xlsx: 'office', txt: 'text', md: 'text' };
 const S = { tests: [], docs: [], testsSha: null, docsSha: null, dirty: false, ok: false };
 
