@@ -957,6 +957,164 @@ html[data-tone="light"] .pl-row.online{border-color:rgba(10,125,82,.45);backgrou
 small.abbr{display:block;margin:4px 0 2px;font-size:12px;line-height:1.45;color:var(--ink-faint)}
 small.abbr b{color:var(--accent);font-weight:600}
 p.core+small.abbr{margin:-4px 0 10px}
+/* ---------- Animationen / Veranschaulichungen (LF 3) ---------- */
+.vz-root{--vn:95,227,255;--vh:255,184,107;--v2:178,140,255;--vv:255,122,200;--v4:126,232,162;--v7:255,211,107;--vmono:ui-monospace,"Cascadia Mono",Consolas,"DejaVu Sans Mono",monospace}
+html[data-tone="light"] .vz-root{--vn:8,112,158;--vh:184,88,0;--v2:104,64,196;--vv:182,36,124;--v4:18,124,66;--v7:150,100,0}
+.vz-ov{place-items:start center;padding:5vh 16px 16px}
+.vz-card{width:min(1080px,100%);max-height:90vh;overflow:auto;border-radius:26px;padding:18px;display:grid;gap:14px;background:linear-gradient(140deg,rgba(var(--hl),.12),rgba(var(--hl),.04)),color-mix(in srgb,var(--bg) 86%,transparent);overscroll-behavior:contain}
+html[data-tone="light"] .vz-card{background:linear-gradient(140deg,rgb(255 255 255 / .95),rgb(255 255 255 / .88))}
+.vz-top{display:flex;align-items:flex-start;gap:12px}
+.vz-top h2{margin:0;flex:1 1 auto;font:600 17px/1.3 var(--f-display);letter-spacing:.03em;text-transform:none;color:var(--ink)}
+.vz-top h2 small{display:block;font:400 13.5px/1.45 var(--f-body);letter-spacing:0;color:var(--ink-dim);margin-top:3px}
+.vz-ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.vz-sp{flex:1 1 auto}
+.vz-chip{font:600 12px/1 var(--f-display);letter-spacing:.06em;color:var(--ink-dim);padding:8px 11px;border-radius:999px;background:rgba(var(--hl),.05);border:1px solid rgba(var(--hl),.12);cursor:pointer}
+.vz-chip[aria-pressed="true"]{color:var(--accent);border-color:rgba(var(--glow),.7)}
+.vz-chip.static{cursor:default}
+.vz-in{padding:9px 12px;border-radius:12px;border:1px solid rgba(var(--hl),.18);background:rgba(var(--lo),.28);font:600 16px/1 var(--vmono);width:170px;color:var(--ink)}
+.vz-in:focus{outline:none;border-color:rgba(var(--glow),.7);box-shadow:0 0 0 3px rgba(var(--glow),.18)}
+.vz-in.bad{border-color:var(--crit)}
+.vz-dots{display:flex;gap:5px;flex-wrap:wrap}
+.vz-dot{width:22px;height:6px;border-radius:6px;background:rgba(var(--hl),.14);transition:background .3s,box-shadow .3s;cursor:pointer;border:0;padding:0}
+.vz-dot.on{background:var(--accent);box-shadow:0 0 10px rgba(var(--glow),.7)}
+.vz-stage{border-radius:20px;background:rgba(var(--lo),.22);border:1px solid rgba(var(--hl),.09);padding:16px;min-width:0;overflow:hidden}
+.vz-x{min-height:48px;padding:12px 14px;border-radius:16px;background:rgba(var(--glow),.08);border:1px solid rgba(var(--glow),.25);font-size:14.5px;line-height:1.5;color:var(--ink)}
+.vz-x b{color:var(--accent)}
+.vz-legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--ink-dim)}
+.vz-legend i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:6px;vertical-align:-1px}
+.vz-mono{font-family:var(--vmono)}
+.vz-cn{color:rgb(var(--vn))}.vz-ch{color:rgb(var(--vh))}
+.vz-note{margin:0;font-size:12.5px;color:var(--ink-faint)}
+/* IPv4 */
+.vz-dec{display:flex;justify-content:center;align-items:flex-end;gap:6px;margin-bottom:14px}
+.vz-oct{font:700 30px/1 var(--vmono);padding:10px 14px;border-radius:14px;background:rgba(var(--hl),.05);border:1px solid rgba(var(--hl),.12);min-width:72px;text-align:center;color:var(--ink);transition:color .5s,border-color .5s,background .5s}
+.vz-dec .vz-dp{font:700 30px/1 var(--vmono);color:var(--ink-faint);padding-bottom:10px}
+.vz-oct.n{color:rgb(var(--vn));border-color:rgba(var(--vn),.55);background:rgba(var(--vn),.09)}
+.vz-oct.h{color:rgb(var(--vh));border-color:rgba(var(--vh),.55);background:rgba(var(--vh),.09)}
+.vz-oct.m{background:linear-gradient(90deg,rgba(var(--vn),.16) var(--split),rgba(var(--vh),.16) var(--split));border-color:rgba(var(--hl),.28)}
+.vz-rows{display:grid;gap:10px}
+.vz-row{display:grid;grid-template-columns:118px minmax(0,1fr) 150px;gap:10px;align-items:center;opacity:0;transform:translateY(8px);transition:opacity .45s ease,transform .45s ease;max-height:0;overflow:hidden}
+.vz-row.show{opacity:1;transform:none;max-height:120px;overflow:visible}
+.vz-lab{font:600 11.5px/1.2 var(--f-display);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-dim)}
+.vz-lab small{display:block;letter-spacing:0;text-transform:none;font-weight:500}
+.vz-val{font:700 14px/1 var(--vmono);text-align:right;white-space:nowrap;color:var(--ink)}
+.vz-bits,.vz-wts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.vz-byte{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:2px}
+.vz-bit{height:30px;border-radius:7px;display:grid;place-items:center;font:700 15px/1 var(--vmono);background:rgba(var(--hl),.07);color:var(--ink-dim);transition:background .45s ease,color .45s ease,box-shadow .45s ease}
+.vz-bit.n{background:rgba(var(--vn),.18);color:rgb(var(--vn))}
+.vz-bit.h{background:rgba(var(--vh),.18);color:rgb(var(--vh))}
+.vz-bit.flip{animation:vzFlip .5s ease both}
+@keyframes vzFlip{0%{transform:rotateX(90deg);opacity:0}100%{transform:none;opacity:1}}
+.vz-bit.chg{box-shadow:0 0 0 2px rgb(var(--vh)),0 0 14px rgba(var(--vh),.7)}
+.vz-wts .vz-byte span{font:500 9px/1 var(--vmono);color:var(--ink-faint);text-align:center}
+.vz-bw{position:relative}
+.vz-cut{position:absolute;top:-6px;bottom:-6px;width:3px;border-radius:3px;background:var(--ink);box-shadow:0 0 12px rgba(var(--glow),.9);transition:left .55s cubic-bezier(.5,1.4,.5,1),opacity .3s;opacity:0;pointer-events:none}
+.vz-sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:14px}
+.vz-s{padding:10px 12px;border-radius:14px;background:rgba(var(--hl),.05);border:1px solid rgba(var(--hl),.12);opacity:0;transform:scale(.96);transition:opacity .4s ease,transform .4s ease}
+.vz-s.show{opacity:1;transform:none}
+.vz-s span{display:block;font:600 10.5px/1.2 var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-dim)}
+.vz-s b{font:700 15px/1.4 var(--vmono);color:var(--ink)}
+.vz-pfx{display:flex;align-items:center;gap:10px;flex:1 1 240px;color:var(--ink-dim)}
+.vz-pfx input{flex:1 1 auto;accent-color:var(--accent)}
+.vz-pfx b{font:700 18px/1 var(--vmono);color:var(--accent);min-width:44px}
+/* Ethernet */
+.vz-frame{display:flex;gap:6px;align-items:stretch;min-height:118px}
+.vz-f{position:relative;border-radius:14px;padding:10px 8px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:4px;cursor:pointer;border:1px solid transparent;color:var(--ink);transition:flex-grow .6s cubic-bezier(.4,1.3,.5,1),opacity .5s,transform .6s cubic-bezier(.4,1.3,.5,1),box-shadow .25s,padding .5s,margin .5s;min-width:0;overflow:hidden}
+.vz-f b{font:700 12.5px/1.15 var(--f-display);letter-spacing:.04em}
+.vz-f small{font:600 11px/1 var(--vmono);opacity:.85}
+.vz-f em{font:500 10.5px/1.2 var(--vmono);font-style:normal;opacity:.75;word-break:break-all}
+.vz-f.hid{opacity:0;transform:translateY(-26px) scale(.9);pointer-events:none}
+.vz-f.gone{flex-grow:0!important;padding-left:0;padding-right:0;margin:0 -3px;opacity:0;pointer-events:none}
+.vz-f.sel{box-shadow:0 0 0 2px var(--ink),0 0 20px rgba(var(--glow),.55)}
+.vz-f:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.f1{background:repeating-linear-gradient(135deg,rgba(var(--hl),.07) 0 8px,rgba(var(--hl),.02) 8px 16px);border:1px dashed rgba(var(--hl),.35)}
+.f2{background:rgba(var(--v2),.17);border-color:rgba(var(--v2),.55)}
+.fv{background:rgba(var(--vv),.18);border-color:rgba(var(--vv),.65)}
+.fd{background:linear-gradient(135deg,rgba(var(--vn),.2),rgba(var(--v4),.13));border-color:rgba(var(--vn),.55)}
+.ff{background:rgba(var(--vh),.17);border-color:rgba(var(--vh),.55)}
+.vz-br{display:flex;gap:6px;margin-top:6px;font:600 11px/1.2 var(--f-display);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-faint)}
+.vz-br div{border-top:2px solid rgba(var(--hl),.25);padding-top:5px;text-align:center}
+.vz-zl{font:600 11px/1 var(--f-display);letter-spacing:.1em;text-transform:uppercase;color:rgb(var(--vv));margin-top:12px;transition:opacity .4s;opacity:0}
+.vz-zl.show{opacity:1}
+.vz-zoom{display:grid;grid-template-columns:minmax(0,16fr) minmax(64px,3fr) minmax(56px,1fr) minmax(0,12fr);gap:4px;margin-top:6px;transition:opacity .5s,transform .5s,max-height .6s;max-height:0;opacity:0;transform:translateY(-10px);overflow:hidden}
+.vz-zoom.show{max-height:220px;opacity:1;transform:none}
+.vz-z{border-radius:10px;padding:8px 6px;text-align:center;background:rgba(var(--vv),.13);border:1px solid rgba(var(--vv),.45);cursor:pointer;min-width:0;color:var(--ink)}
+.vz-z b{display:block;font:700 12px/1.2 var(--f-display)}
+.vz-z small{font:600 10.5px/1.3 var(--vmono);opacity:.85}
+/* OSI */
+.vz-osi{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) minmax(0,1fr);gap:14px;align-items:stretch}
+.vz-col h3{margin:0 0 6px;font:600 11.5px/1 var(--f-display);letter-spacing:.16em;text-transform:uppercase;color:var(--ink-dim);text-align:center}
+.vz-stack{display:grid;gap:5px;grid-template-columns:minmax(0,1fr) 22px}
+.vz-stack.rx{grid-template-columns:22px minmax(0,1fr)}
+.vz-tl{border-radius:8px;border:1px dashed rgba(var(--hl),.2);display:grid;place-items:center;font:600 9.5px/1.1 var(--f-display);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-faint);writing-mode:vertical-rl;transform:rotate(180deg)}
+.vz-lay{display:grid;grid-template-columns:28px minmax(0,1fr);gap:8px;align-items:center;padding:7px 9px;border-radius:12px;background:rgba(var(--hl),.04);border:1px solid rgba(var(--hl),.09);transition:background .3s,border-color .3s,box-shadow .3s,transform .3s}
+.vz-lay .nr{font:700 14px/1 var(--f-display);color:var(--ink-faint);text-align:center;transition:color .3s}
+.vz-lay b{display:block;font:600 13px/1.2 var(--f-display);color:var(--ink)}
+.vz-lay small{display:block;font-size:11px;color:var(--ink-faint);line-height:1.25}
+.vz-lay.on{background:rgba(var(--glow),.14);border-color:rgba(var(--glow),.75);box-shadow:0 0 20px -6px rgba(var(--glow),.9);transform:scale(1.02)}
+.vz-lay.on .nr{color:var(--accent)}
+.vz-lay.done{border-color:rgba(var(--glow),.25)}
+.vz-mid{display:flex;flex-direction:column;gap:10px;min-width:0}
+.vz-pdu{font:700 12px/1 var(--f-display);letter-spacing:.16em;text-transform:uppercase;color:var(--accent);text-align:center;min-height:14px}
+.vz-ps{flex:1 1 auto;display:grid;place-items:center;border-radius:18px;background:rgba(var(--lo),.2);border:1px solid rgba(var(--hl),.09);padding:14px 10px;min-height:170px;overflow:hidden}
+.vz-pkt{display:flex;align-items:stretch;gap:3px;max-width:100%}
+.vz-seg{border-radius:10px;padding:8px;font:700 11.5px/1.15 var(--f-display);text-align:center;display:flex;flex-direction:column;justify-content:center;gap:3px;animation:vzIn .42s cubic-bezier(.4,1.4,.5,1) both;min-width:0;color:var(--ink)}
+.vz-seg small{font:600 9.5px/1.15 var(--vmono);opacity:.85;word-break:break-all}
+.vz-seg.out{animation:vzOut .35s ease forwards}
+@keyframes vzIn{from{opacity:0;transform:translateY(-22px) scale(.85)}}
+@keyframes vzOut{to{opacity:0;transform:translateY(-22px) scale(.85)}}
+.s7{background:rgba(var(--v7),.18);border:1px solid rgba(var(--v7),.6)}
+.s4{background:rgba(var(--v4),.17);border:1px solid rgba(var(--v4),.6)}
+.s3{background:rgba(var(--vn),.17);border:1px solid rgba(var(--vn),.6)}
+.s2{background:rgba(var(--v2),.18);border:1px solid rgba(var(--v2),.6)}
+.vz-bl{font:700 15px/1.3 var(--vmono);color:var(--accent);letter-spacing:.12em;text-shadow:0 0 12px rgba(var(--glow),.6);word-break:break-all;text-align:center;max-width:100%}
+.vz-cable{height:34px;border-radius:999px;background:rgba(var(--hl),.05);border:1px solid rgba(var(--hl),.12);position:relative;overflow:hidden}
+.vz-cable::before{content:"";position:absolute;left:12px;right:12px;top:50%;height:2px;background:linear-gradient(90deg,rgba(var(--glow),.2),rgba(var(--glow),.6),rgba(var(--glow),.2))}
+.vz-pulse{position:absolute;top:50%;left:0;width:56px;height:16px;margin-top:-8px;border-radius:999px;background:radial-gradient(closest-side,var(--ink),rgba(var(--glow),.9),transparent);opacity:0}
+.vz-pulse.run{animation:vzRun .9s ease-in-out forwards}
+@keyframes vzRun{0%{left:-40px;opacity:0}15%{opacity:1}85%{opacity:1}100%{left:calc(100% - 16px);opacity:0}}
+.vz-cl{display:flex;justify-content:space-between;font:600 10.5px/1 var(--f-display);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint)}
+/* Einstieg im Lernstoff */
+.vz-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px}
+.vz-card-btn{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;align-items:center;text-align:left;padding:12px 14px;border-radius:16px;background:linear-gradient(140deg,rgba(var(--glow),.13),rgba(var(--hl),.03));border:1px solid rgba(var(--glow),.35);cursor:pointer;color:var(--ink);transition:border-color .2s,box-shadow .2s,transform .2s}
+.vz-card-btn:hover{border-color:rgba(var(--glow),.8);box-shadow:0 0 20px -8px rgba(var(--glow),.9);transform:translateY(-1px)}
+.vz-card-btn .ic{grid-row:1/span 2;width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:rgba(var(--glow),.18);color:var(--accent);font-size:15px}
+.vz-card-btn b{font:600 13.5px/1.2 var(--f-display)}
+.vz-card-btn span{font-size:12px;color:var(--ink-dim);line-height:1.3}
+.vz-strip-h{margin:2px 0 0;font:600 11px/1 var(--f-display);letter-spacing:.16em;text-transform:uppercase;color:var(--ink-dim)}
+@media (max-width:860px){.vz-osi{grid-template-columns:1fr 1fr}.vz-mid{grid-column:1/-1;order:-1}}
+@media (max-width:760px){
+  .vz-ov{padding:0;place-items:stretch}
+  .vz-card{width:100%;max-height:none;height:100dvh;border-radius:0;border:0;padding:14px 12px calc(16px + env(safe-area-inset-bottom))}
+  .vz-frame{flex-direction:column;min-height:0}
+  .vz-f{flex-direction:row;justify-content:space-between;text-align:left;padding:10px 12px;flex-grow:0!important;min-height:44px}
+  .vz-f.hid{transform:translateX(-26px)}
+  .vz-f.gone{min-height:0;height:0;padding:0 12px;margin:-3px 0}
+  .vz-br{display:none}
+  .vz-zoom{grid-template-columns:1fr 1fr}
+}
+@media (max-width:520px){
+  .vz-row{grid-template-columns:1fr;gap:5px}
+  .vz-val{text-align:left}
+  .vz-dec{gap:3px}
+  .vz-oct{font-size:19px;min-width:0;padding:7px 8px;border-radius:11px}
+  .vz-dec .vz-dp{font-size:19px;padding-bottom:7px}
+  .vz-bit{height:24px;font-size:12px;border-radius:5px}
+  .vz-bits{gap:5px}
+  .vz-wts{display:none!important}
+  .vz-osi{gap:8px}
+  .vz-stack,.vz-stack.rx{grid-template-columns:minmax(0,1fr)}
+  .vz-tl{display:none}
+  .vz-lay{grid-column:1!important;padding:6px 7px;gap:5px;grid-template-columns:18px minmax(0,1fr)}
+  .vz-lay small{display:none}
+  .vz-lay b{font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .vz-col h3 .x{display:none}
+  .vz-seg{padding:7px 6px;font-size:10.5px}
+  .vz-seg small{display:none}
+  .vz-ps{min-height:110px}
+  .vz-dot{width:15px}
+}
+@media (prefers-reduced-motion:reduce){.vz-root *{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
 </head>
 <body>
@@ -1001,7 +1159,7 @@ p.core+small.abbr{margin:-4px 0 10px}
         <div class="lf-body" id="lf-body" role="tabpanel"></div>
       </section>
     </div>
-  <p class="app-foot">Lernhilfe von Schülern für Schüler · Inhalte ohne Gewähr · Podcasts mit KI-Stimmen · funktioniert nach dem ersten Öffnen auch offline · <span id="app-ver">Version 2026.12.04-1</span></p>
+  <p class="app-foot">Lernhilfe von Schülern für Schüler · Inhalte ohne Gewähr · Podcasts mit KI-Stimmen · funktioniert nach dem ersten Öffnen auch offline · <span id="app-ver">Version 2026.12.04-2</span></p>
 </div>
 <div id="toasts" aria-live="polite"></div>
 <script>
@@ -1986,7 +2144,7 @@ function viewSheetTab(lf) {
     h('p', { class: 'hint sheet-tip', text: 'Auf breiten Bildschirmen stehen die Spickzettel dauerhaft links und rechts neben dem Fenster.' })];
 }
 
-const NEWS_BUILD = {"v": "2026.12.04-1", "at": "2026-12-04T15:30:00Z", "title": "Update: Stundenplan", "items": ["Neue Kategorie Stundenplan über den Lernfeldern: alle Unterrichtstage mit Datum und Fach.", "Online-Unterricht ist grün mit ONLINE markiert, Testtage und der heutige Tag sind hervorgehoben."], "title_en": "Update: timetable", "items_en": ["New Timetable category above the learning fields: every class day with date and subject.", "Online classes are marked green with ONLINE; test days and today are highlighted."]};
+const NEWS_BUILD = {"v": "2026.12.04-2", "at": "2026-12-04T18:00:00Z", "title": "Update: Animationen in LF 3", "items": ["Neu in LF 3 unter Lernstoff: drei Animationen zum Durchklicken – Aufbau einer IPv4-Adresse, Ethernet-Frame mit VLAN-Tag und der Datenfluss durch das OSI-Modell.", "Auch direkt im passenden Thema über den Knopf „▶ Animation“ erreichbar.", "OSI-Animation mit Tempo-Wahl, optionalem Vorlesen (offline über die Stimme deines Geräts) und Klängen."], "title_en": "Update: animations in LF 3", "items_en": ["New in LF 3 under material: three step-by-step animations – how an IPv4 address is built, the Ethernet frame with VLAN tag and the data flow through the OSI model (content in German).", "Also available inside the matching topic via the “▶ Animation” button.", "OSI animation with speed control, optional read-aloud (offline, using your device voice) and sounds."]};
 /* ================= Gemeinsam: Overlay mit Unschärfe ================= */
 const ICO = {
   search: '<svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
@@ -2006,6 +2164,362 @@ function overlayClose(id) {
   ov.classList.remove('in');
   setTimeout(() => { ov.remove(); if (!$('.ov')) document.documentElement.classList.remove('ov-open'); }, 180);
 }
+
+/* ================= Animationen / Veranschaulichungen (LF 3) =================
+   Läuft komplett lokal: keine Netzwerkzugriffe, keine gespeicherten Daten.
+   Vorlesen nur mit Stimmen, die auf dem Gerät selbst rechnen (localService). */
+const VIZ = (() => {
+  const q = (r, s) => r.querySelector(s), qa = (r, s) => [...r.querySelectorAll(s)];
+  const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
+  const RM = () => window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const wait = ms => new Promise(r => setTimeout(r, RM() ? 0 : ms));
+  const META = {
+    ip: { t: 'Wie setzt sich eine IPv4-Adresse zusammen?', s: 'Netz- und Hostanteil, Subnetzmaske, UND-Verknüpfung und Broadcast. Alles wird live aus deiner Eingabe berechnet.', ic: '▦' },
+    eth: { t: 'Aufbau eines Ethernet-Frames (mit VLAN-Tag)', s: 'Schicht 2 packt das IP-Paket ein: vorne der Header, hinten die Prüfsumme. Tippe ein Feld an, um mehr zu erfahren.', ic: '▭' },
+    osi: { t: 'OSI-Modell: der Weg einer Webseiten-Anfrage', s: 'Beim Senden fügt jede Schicht ihren Header hinzu (Encapsulation), beim Empfangen nimmt jede Schicht ihn wieder ab (Decapsulation).', ic: '☰' },
+  };
+  const SHORT = { ip: ['IPv4-Adresse', 'Netz- und Hostanteil, Maske, Broadcast'], eth: ['Ethernet-Frame', 'Felder, VLAN-Tag im Detail'], osi: ['OSI-Datenfluss', 'Encapsulation mit Ton'] };
+  const TOPICS = { x05: 'eth', n4: 'eth', x08: 'osi', x09: 'osi', n5: 'osi', x14: 'ip', n6: 'ip', n12: 'ip' };
+  let cleanup = [];
+  const onClose = f => cleanup.push(f);
+
+  function dots(box, n, cur, go) {
+    if (box.children.length !== n) box.replaceChildren(...Array.from({ length: n }, (_, i) => { const b = el('button', 'vz-dot'); b.type = 'button'; b.setAttribute('aria-label', 'Schritt ' + (i + 1)); b.onclick = () => go(i); return b; }));
+    [...box.children].forEach((b, i) => b.classList.toggle('on', i <= cur));
+  }
+
+  /* ---------------- IPv4 ---------------- */
+  function ip(root) {
+    root.innerHTML = `
+      <div class="vz-ctl"><input class="vz-in" value="192.168.40.77" inputmode="decimal" aria-label="IPv4-Adresse" spellcheck="false" autocomplete="off" maxlength="18">
+        <div class="vz-pfx"><span class="vz-mono">Präfix</span><input type="range" min="8" max="30" value="27" aria-label="Präfixlänge"><b>/27</b></div>
+        <button type="button" class="vz-chip" data-pre="192.168.40.77/27">192.168.40.77/27</button><button type="button" class="vz-chip" data-pre="10.20.30.40/8">10.20.30.40/8</button><button type="button" class="vz-chip" data-pre="172.16.8.130/26">172.16.8.130/26</button></div>
+      <div class="vz-stage"><div class="vz-dec"></div><div class="vz-rows">
+        <div class="vz-wts" aria-hidden="true"></div>
+        <div class="vz-row" data-r="ip"><span class="vz-lab">IP-Adresse</span><div class="vz-bw"><div class="vz-bits" data-b="ip"></div><i class="vz-cut"></i></div><span class="vz-val" data-v="ip"></span></div>
+        <div class="vz-row" data-r="mask"><span class="vz-lab">Subnetzmaske</span><div class="vz-bits" data-b="mask"></div><span class="vz-val" data-v="mask"></span></div>
+        <div class="vz-row" data-r="net"><span class="vz-lab">Netzadresse<small>IP UND Maske</small></span><div class="vz-bits" data-b="net"></div><span class="vz-val vz-cn" data-v="net"></span></div>
+        <div class="vz-row" data-r="bc"><span class="vz-lab">Broadcast<small>Hostbits = 1</small></span><div class="vz-bits" data-b="bc"></div><span class="vz-val vz-ch" data-v="bc"></span></div>
+      </div><div class="vz-sum"></div></div>
+      <div class="vz-legend"><span><i style="background:rgba(var(--vn),.65)"></i>Netzanteil</span><span><i style="background:rgba(var(--vh),.65)"></i>Hostanteil</span></div>
+      <div class="vz-x" aria-live="polite"></div>
+      <div class="vz-ctl"><button type="button" class="btn" data-a="prev">← Zurück</button><button type="button" class="btn primary" data-a="next">Weiter →</button><button type="button" class="btn" data-a="auto" aria-pressed="false">▶ Automatisch</button><span class="vz-sp"></span><div class="vz-dots"></div></div>`;
+    const S = { ip: [192, 168, 40, 77], pfx: 27, step: 0, timer: null }, MAX = 6;
+    const u32 = a => ((a[0] << 24) >>> 0) + (a[1] << 16) + (a[2] << 8) + a[3];
+    const arr = n => [n >>> 24 & 255, n >>> 16 & 255, n >>> 8 & 255, n & 255];
+    const dot4 = n => arr(n).join('.');
+    const maskOf = p => p === 0 ? 0 : (0xFFFFFFFF << (32 - p)) >>> 0;
+    const fmt = n => n.toLocaleString('de-DE');
+    const parse = s => { const m = String(s).trim().match(/^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})(?:\/(\d{1,2}))?$/); if (!m) return null; const a = m.slice(1, 5).map(Number); if (a.some(x => x > 255)) return null; return { a, p: m[5] ? Number(m[5]) : null }; };
+    const W = q(root, '.vz-wts');
+    for (let o = 0; o < 4; o++) { const b = el('div', 'vz-byte'); [128, 64, 32, 16, 8, 4, 2, 1].forEach(v => b.append(el('span', '', String(v)))); W.append(b); }
+    function bits(box, n, colored, flip, chg) {
+      const ex = box.querySelectorAll('.vz-bit');
+      if (ex.length === 32 && !flip) {
+        ex.forEach((c, i) => { const b = String((n >>> (31 - i)) & 1); if (c.textContent !== b) c.textContent = b; c.classList.remove('flip'); c.classList.toggle('n', colored && i < S.pfx); c.classList.toggle('h', colored && i >= S.pfx); c.classList.toggle('chg', !!(chg && i >= S.pfx)); });
+        return;
+      }
+      box.replaceChildren();
+      for (let o = 0; o < 4; o++) {
+        const byte = el('div', 'vz-byte');
+        for (let i = 0; i < 8; i++) {
+          const k = o * 8 + i, c = el('div', 'vz-bit', String((n >>> (31 - k)) & 1));
+          if (colored) c.classList.add(k < S.pfx ? 'n' : 'h');
+          if (chg && k >= S.pfx) c.classList.add('chg');
+          if (flip) { c.classList.add('flip'); c.style.animationDelay = RM() ? '0s' : (k * 22) + 'ms'; }
+          byte.append(c);
+        }
+        box.append(byte);
+      }
+    }
+    function cut() {
+      const c = q(root, '.vz-cut'), wrap = c.parentElement, b = wrap.querySelectorAll('.vz-bit');
+      if (b.length !== 32 || S.step < 2 || !wrap.offsetWidth) { c.style.opacity = 0; return; }
+      const r0 = wrap.getBoundingClientRect(), a = b[S.pfx - 1].getBoundingClientRect(), z = b[S.pfx].getBoundingClientRect();
+      c.style.left = ((a.right + z.left) / 2 - r0.left - 1.5) + 'px'; c.style.opacity = 1;
+    }
+    function render(anim) {
+      const s = S.step, ipn = u32(S.ip), mask = maskOf(S.pfx), net = (ipn & mask) >>> 0, bc = (net | ~mask) >>> 0, hb = 32 - S.pfx, hosts = Math.pow(2, hb) - 2;
+      q(root, '.vz-pfx b').textContent = '/' + S.pfx;
+      const dec = q(root, '.vz-dec'); dec.replaceChildren();
+      arr(ipn).forEach((v, o) => {
+        const c = el('div', 'vz-oct', String(v));
+        if (s >= 2) { const a = o * 8, e = a + 8; if (S.pfx >= e) c.classList.add('n'); else if (S.pfx <= a) c.classList.add('h'); else { c.classList.add('m'); c.style.setProperty('--split', ((S.pfx - a) / 8 * 100) + '%'); } }
+        dec.append(c); if (o < 3) dec.append(el('span', 'vz-dp', '.'));
+      });
+      const show = (r, on) => q(root, `.vz-row[data-r="${r}"]`).classList.toggle('show', on);
+      show('ip', s >= 1); show('mask', s >= 3); show('net', s >= 4); show('bc', s >= 5);
+      W.style.display = s === 1 ? '' : 'none';
+      bits(q(root, '[data-b="ip"]'), ipn, s >= 2, anim && s === 1);
+      bits(q(root, '[data-b="mask"]'), mask, true, anim && s === 3);
+      bits(q(root, '[data-b="net"]'), net, true, anim && s === 4);
+      bits(q(root, '[data-b="bc"]'), bc, true, anim && s === 5, true);
+      q(root, '[data-v="ip"]').textContent = dot4(ipn) + '/' + S.pfx;
+      q(root, '[data-v="mask"]').textContent = dot4(mask);
+      q(root, '[data-v="net"]').textContent = dot4(net);
+      q(root, '[data-v="bc"]').textContent = dot4(bc);
+      const mOct = arr(mask)[Math.min(Math.floor(S.pfx / 8), 3)];
+      const sum = q(root, '.vz-sum'); sum.replaceChildren();
+      if (s >= 6) {
+        [['Netzadresse', dot4(net), 'vz-cn'], ['Erster Host', dot4(net + 1), ''], ['Letzter Host', dot4(bc - 1), ''], ['Broadcast', dot4(bc), 'vz-ch'],
+         ['Nutzbare Hosts', `2<sup>${hb}</sup> − 2 = ${fmt(hosts)}`, ''], ['Blockgröße', S.pfx % 8 === 0 ? 'ganzes Oktett' : `256 − ${mOct} = ${256 - mOct}`, '']]
+          .forEach(([k, v, c], i) => { const e = el('div', 'vz-s', `<span>${k}</span><b class="${c}">${v}</b>`); sum.append(e); setTimeout(() => e.classList.add('show'), RM() ? 0 : 80 + i * 90); });
+      }
+      const rest = S.pfx % 8, oct = Math.floor(S.pfx / 8);
+      q(root, '.vz-x').innerHTML = [
+        `Eine IPv4-Adresse besteht aus <b>32 Bit</b>, geschrieben als vier Dezimalzahlen (Oktette) von 0 bis 255.`,
+        `Jedes Oktett ist genau <b>8 Bit</b> lang. Die Stellenwerte sind 128, 64, 32, 16, 8, 4, 2, 1. Beispiel: ${S.ip[3]} = ${S.ip[3].toString(2).padStart(8, '0')}.`,
+        `Das Präfix <b>/${S.pfx}</b> heißt: Die ersten <b class="vz-cn">${S.pfx} Bit</b> sind der <span class="vz-cn">Netzanteil</span>, die übrigen <b class="vz-ch">${hb} Bit</b> der <span class="vz-ch">Hostanteil</span>.${rest ? ` Die Grenze liegt mitten im ${oct + 1}. Oktett.` : ' Die Grenze liegt genau zwischen zwei Oktetten.'}`,
+        `Die <b>Subnetzmaske</b> hat links ${S.pfx} Einsen und rechts ${hb} Nullen: <span class="vz-mono">${dot4(mask)}</span>.`,
+        `<b>Netzadresse = IP UND Maske.</b> Bitweise gilt: Nur 1 UND 1 ergibt 1. Alle Hostbits werden dadurch 0 → <span class="vz-mono vz-cn">${dot4(net)}</span>.`,
+        `<b>Broadcast:</b> Alle Hostbits werden auf 1 gesetzt (leuchtend markiert) → <span class="vz-mono vz-ch">${dot4(bc)}</span>. Das ist immer die nächste Netzadresse minus 1.`,
+        `Fertig! Hosts liegen zwischen Netz- und Broadcastadresse. Mit ${hb} Hostbits gibt es 2<sup>${hb}</sup> = ${fmt(Math.pow(2, hb))} Adressen, davon <b>${fmt(hosts)} nutzbar</b> (Netz- und Broadcastadresse abgezogen). Schieb das Präfix und schau, was sich ändert.`,
+      ][s];
+      q(root, '[data-a="prev"]').disabled = s === 0; q(root, '[data-a="next"]').disabled = s === MAX;
+      dots(q(root, '.vz-dots'), MAX + 1, s, i => { S.step = i; render(true); });
+      requestAnimationFrame(() => requestAnimationFrame(cut));
+    }
+    function auto(on) {
+      clearInterval(S.timer); S.timer = null; const b = q(root, '[data-a="auto"]'); b.setAttribute('aria-pressed', String(on)); b.textContent = on ? '❚❚ Pause' : '▶ Automatisch';
+      if (!on) return;
+      if (S.step >= MAX) { S.step = 0; render(true); }
+      S.timer = setInterval(() => { if (S.step >= MAX) return auto(false); S.step++; render(true); }, 2400);
+    }
+    q(root, '[data-a="next"]').onclick = () => { if (S.step < MAX) { S.step++; render(true); } };
+    q(root, '[data-a="prev"]').onclick = () => { if (S.step > 0) { S.step--; render(false); } };
+    q(root, '[data-a="auto"]').onclick = () => auto(!S.timer);
+    const rng = q(root, '.vz-pfx input'), inp = q(root, '.vz-in');
+    rng.oninput = () => { S.pfx = Number(rng.value); if (S.step < 2) S.step = 2; render(false); };
+    inp.oninput = () => { const r = parse(inp.value); inp.classList.toggle('bad', !r); if (!r) return; S.ip = r.a; if (r.p && r.p >= 8 && r.p <= 30) { S.pfx = r.p; rng.value = r.p; } render(false); };
+    qa(root, '[data-pre]').forEach(c => c.onclick = () => { const r = parse(c.dataset.pre); S.ip = r.a; S.pfx = r.p; inp.value = r.a.join('.'); inp.classList.remove('bad'); rng.value = r.p; S.step = 0; render(true); });
+    const rs = () => cut(); window.addEventListener('resize', rs);
+    onClose(() => { clearInterval(S.timer); window.removeEventListener('resize', rs); });
+    render(false);
+  }
+
+  /* ---------------- Ethernet ---------------- */
+  const F = [
+    { k: 'pre', c: 'f1', n: 'Präambel + SFD', b: 8, g: 1.2, ex: '1010…1011', i: '<b>Präambel (7 Byte) + Start Frame Delimiter (1 Byte).</b> Ein Bitmuster 1010…, mit dem sich der Empfänger auf den Takt synchronisiert; das SFD endet auf …11 und markiert den Beginn des Frames. Gehört technisch zu Schicht 1 und wird bei der Framegröße (64–1518 Byte) <b>nicht mitgezählt</b>.' },
+    { k: 'dst', c: 'f2', n: 'Ziel-MAC', b: 6, g: 1.25, ex: '02-aa-bb-cc-dd-01', i: '<b>Ziel-MAC-Adresse (6 Byte = 48 Bit).</b> An welche Netzwerkkarte der Frame geht. Steht vorne, damit ein Switch sofort entscheiden kann, an welchen Port er weiterleitet. Broadcast: ff-ff-ff-ff-ff-ff.' },
+    { k: 'src', c: 'f2', n: 'Quell-MAC', b: 6, g: 1.25, ex: '02-1a-2b-3c-4d-5e', i: '<b>Absender-MAC-Adresse (6 Byte).</b> Der Switch merkt sich diese Adresse zusammen mit dem Eingangsport in seiner MAC-Tabelle (Forwarding Table).' },
+    { k: 'vlan', c: 'fv', n: 'VLAN-Tag', b: 4, g: 1.05, ex: '0x8100 …', v: 1, i: '<b>VLAN-Tag nach IEEE 802.1Q (4 Byte).</b> Wird zwischen Quell-MAC und Typfeld eingefügt und ordnet den Frame einem VLAN zu. Unten siehst du die vier Teilfelder.' },
+    { k: 'type', c: 'f2', n: 'Typ', b: 2, g: .85, ex: '0x0800', i: '<b>Typfeld / EtherType (2 Byte).</b> Sagt, welches Protokoll in den Nutzdaten steckt: 0x0800 = IPv4, 0x86DD = IPv6, 0x0806 = ARP. (Bei IEEE 802.3 steht hier stattdessen die Länge.)' },
+    { k: 'data', c: 'fd', n: 'Nutzdaten', b: '46–1500', g: 3, ex: 'IP-Paket', i: '<b>Nutzdaten (Payload, 46–1500 Byte).</b> Hier steckt das Paket der Schicht 3, z. B. ein IP-Paket. 1500 Byte ist die übliche MTU. Sind es weniger als 46 Byte, wird mit Nullen aufgefüllt (Padding), damit der Frame mindestens 64 Byte lang ist.' },
+    { k: 'fcs', c: 'ff', n: 'FCS', b: 4, g: 1, ex: 'CRC-32', i: '<b>Frame Check Sequence (4 Byte).</b> Prüfsumme (CRC-32) über den Frame. Der Empfänger rechnet nach: Stimmt sie nicht, wird der Frame verworfen. Store-and-Forward-Switches prüfen die FCS vor dem Weiterleiten.' },
+  ];
+  const VZ = [
+    ['TPID', '16 Bit', '0x8100', '<b>TPID – Tag Protocol Identifier (16 Bit).</b> Immer 0x8100. Steht genau dort, wo sonst das Typfeld wäre, und kennzeichnet den Frame als „getaggt“.'],
+    ['PCP', '3 Bit', '0–7', '<b>PCP – Priority Code Point (3 Bit).</b> Priorität des Frames in 8 Stufen (0–7), z. B. für Sprache (VoIP) höher als für Downloads.'],
+    ['DEI', '1 Bit', '0/1', '<b>DEI – Drop Eligible Indicator (1 Bit).</b> 1 heißt: Dieser Frame darf bei Überlast (Stau) zuerst verworfen werden.'],
+    ['VLAN-ID', '12 Bit', '0–4095', '<b>VID – VLAN-Identifier (12 Bit).</b> 2<sup>12</sup> = 4096 mögliche Werte (0–4095). 0 und 4095 sind reserviert, nutzbar sind die VLANs 1 bis 4094.'],
+  ];
+  function eth(root) {
+    root.innerHTML = `
+      <div class="vz-ctl"><button type="button" class="btn primary" data-a="build">▶ Frame aufbauen</button><button type="button" class="btn" data-a="vlan" aria-pressed="false">VLAN-Tag einfügen</button><span class="vz-sp"></span>
+        <span class="vz-chip static" data-max>max. 1518 Byte</span><span class="vz-chip static">min. 64 Byte</span><span class="vz-chip static">ohne Präambel gezählt</span></div>
+      <div class="vz-stage"><div class="vz-frame"></div><div class="vz-br"></div><div class="vz-zl">VLAN-Tag im Detail · 4 Byte = 32 Bit</div><div class="vz-zoom"></div></div>
+      <div class="vz-legend"><span><i style="border:1px dashed var(--ink-dim)"></i>Schicht 1</span><span><i style="background:rgba(var(--v2),.65)"></i>Header Schicht 2</span><span><i style="background:rgba(var(--vv),.65)"></i>VLAN-Tag (802.1Q)</span><span><i style="background:rgba(var(--vn),.65)"></i>Nutzdaten</span><span><i style="background:rgba(var(--vh),.65)"></i>Prüfsumme</span><span style="margin-left:auto;color:var(--ink-faint)">Breiten nicht maßstabsgetreu</span></div>
+      <div class="vz-x" aria-live="polite">Tippe auf „Frame aufbauen“.</div>`;
+    const E = { vlan: false, built: false, run: false, alive: true }, fr = q(root, '.vz-frame'), X = q(root, '.vz-x');
+    onClose(() => { E.alive = false; });
+    const fld = k => q(fr, `[data-k="${k}"]`);
+    F.forEach(f => {
+      const e = el('div', 'vz-f ' + f.c + ' hid' + (f.v ? ' gone' : ''), `<b>${f.n}</b><small>${f.b} Byte</small><em>${f.ex}</em>`);
+      e.dataset.k = f.k; e.style.flexGrow = f.g; e.tabIndex = 0; e.setAttribute('role', 'button');
+      const sel = () => { qa(fr, '.vz-f').forEach(x => x.classList.toggle('sel', x === e)); X.innerHTML = f.i; };
+      e.onclick = sel; e.onkeydown = ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); sel(); } };
+      fr.append(e);
+    });
+    q(root, '.vz-zoom').replaceChildren(...VZ.map(([n, b, ex, info]) => { const e = el('button', 'vz-z', `<b>${n}</b><small>${b} · ${ex}</small>`); e.type = 'button'; e.onclick = () => { X.innerHTML = info; }; return e; }));
+    const bracket = () => {
+      q(root, '.vz-br').innerHTML = `<div style="flex-grow:1.2">Schicht 1</div><div style="flex-grow:${3.35 + (E.vlan ? 1.05 : 0)}">Header · ${E.vlan ? 18 : 14} Byte</div><div style="flex-grow:3">Nutzdaten</div><div style="flex-grow:1">Trailer</div>`;
+      q(root, '[data-max]').textContent = E.vlan ? 'max. 1522 Byte' : 'max. 1518 Byte';
+    };
+    const zoom = on => { q(root, '.vz-zl').classList.toggle('show', on); q(root, '.vz-zoom').classList.toggle('show', on); };
+    bracket();
+    const bb = q(root, '[data-a="build"]'), vb = q(root, '[data-a="vlan"]');
+    bb.onclick = async () => {
+      if (E.run) return; E.run = true; bb.disabled = true; zoom(false);
+      F.forEach(f => { if (!f.v || E.vlan) fld(f.k).classList.add('hid'); fld(f.k).classList.remove('sel'); });
+      const seq = [['data', 'Schicht 3 liefert ein <b>IP-Paket</b>. Das wird zu den Nutzdaten des Frames.'], ['type', 'Davor kommt das <b>Typfeld</b>: 0x0800 sagt „hier drin steckt IPv4“.'],
+        ...(E.vlan ? [['vlan', 'Bei getaggten Frames sitzt der <b>VLAN-Tag</b> direkt vor dem Typfeld.']] : []),
+        ['src', 'Die <b>Quell-MAC</b>: wer sendet.'], ['dst', 'Ganz vorne die <b>Ziel-MAC</b>: an wen. So kann der Switch sofort weiterleiten.'],
+        ['fcs', 'Hinten hängt die <b>Prüfsumme (FCS)</b> an. Jetzt ist der Frame komplett: Header + Nutzdaten + Trailer.'], ['pre', 'Zum Senden setzt Schicht 1 die <b>Präambel</b> davor, damit sich der Empfänger synchronisieren kann.']];
+      await wait(150);
+      for (const [k, t] of seq) { if (!E.alive) return; fld(k).classList.remove('hid'); X.innerHTML = t; await wait(1000); }
+      if (!E.alive) return;
+      X.innerHTML = `Fertig! Ein Frame ist <b>64 bis ${E.vlan ? 1522 : 1518} Byte</b> groß (ohne Präambel). Der Overhead aus Header und FCS beträgt ${E.vlan ? 22 : 18} Byte. Tippe ein Feld an.`;
+      if (E.vlan) zoom(true);
+      E.built = true; E.run = false; bb.disabled = false; bb.textContent = '↺ Neu aufbauen';
+    };
+    vb.onclick = async () => {
+      if (E.run) return;
+      E.vlan = !E.vlan; vb.setAttribute('aria-pressed', String(E.vlan)); vb.textContent = E.vlan ? 'VLAN-Tag entfernen' : 'VLAN-Tag einfügen';
+      const v = fld('vlan');
+      if (E.vlan) { v.classList.remove('gone'); v.classList.toggle('hid', !E.built); if (E.built) { v.click(); await wait(450); zoom(true); } }
+      else { v.classList.add('gone'); zoom(false); X.innerHTML = 'VLAN-Tag entfernt. Ohne Tag folgt das Typfeld direkt auf die Quell-MAC.'; }
+      bracket();
+    };
+  }
+
+  /* ---------------- OSI ---------------- */
+  const L = [[7, 'Anwendung', 'HTTP, HTTPS, DNS', 'Daten'], [6, 'Darstellung', 'Kodierung, Verschlüsselung', 'Daten'], [5, 'Sitzung', 'Verbindung steuern, TLS', 'Daten'], [4, 'Transport', 'TCP, UDP · Ports', 'Segment'], [3, 'Vermittlung', 'IP · Router', 'Paket'], [2, 'Sicherung', 'Ethernet · MAC · Switch', 'Frame'], [1, 'Bitübertragung', 'Kabel, Funk · Signale', 'Bits']];
+  const SEG = { d: '<div class="vz-seg s7" data-s="d">Daten<small>HTTP GET</small></div>', t: '<div class="vz-seg s4" data-s="t">TCP<small>49152 → 443</small></div>', i: '<div class="vz-seg s3" data-s="i">IP<small>192.168.40.77 → 203.0.113.10</small></div>', e: '<div class="vz-seg s2" data-s="e">Ethernet<small>Ziel-MAC: Router</small></div>', f: '<div class="vz-seg s2" data-s="f">FCS</div>' };
+  const OS = [
+    ['tx', 7, 'd', 'Der Browser stellt eine <b>HTTP-Anfrage</b> („gib mir die Webseite“). Das sind die <b>Daten</b>.', 'Der Browser stellt eine H T T P Anfrage. Das sind die Daten.'],
+    ['tx', 6, 'd', '<b>Schicht 6</b> sorgt für eine einheitliche Darstellung (Zeichensatz, Kodierung, Verschlüsselung). In TCP/IP gehört das zur Anwendungsschicht, es kommt kein eigener Header dazu.', 'Schicht sechs, Darstellung. Kodierung und Verschlüsselung. Kein eigener Header.'],
+    ['tx', 5, 'd', '<b>Schicht 5</b> steuert die Sitzung (auf- und abbauen). Auch hier: kein eigener Header in TCP/IP.', 'Schicht fünf, Sitzung. Auch hier kein eigener Header.'],
+    ['tx', 4, 'td', '<b>Schicht 4</b> setzt den <b>TCP-Header</b> davor: Quellport 49152, Zielport 443 (HTTPS). Daraus wird ein <b>Segment</b>.', 'Schicht vier setzt den T C P Header mit den Ports davor. Daraus wird ein Segment.'],
+    ['tx', 3, 'itd', '<b>Schicht 3</b> setzt den <b>IP-Header</b> davor: Absender- und Ziel-IP. Daraus wird ein <b>Paket</b>. Die IP-Adressen bleiben bis zum Ziel gleich.', 'Schicht drei setzt den I P Header mit Absender und Ziel I P davor. Daraus wird ein Paket.'],
+    ['tx', 2, 'eitdf', '<b>Schicht 2</b> setzt den <b>Ethernet-Header</b> davor und hängt die <b>FCS</b> an. Daraus wird ein <b>Frame</b>. Die Ziel-MAC ist die des Routers (Default-Gateway), denn MAC-Adressen gelten nur pro Teilstrecke.', 'Schicht zwei setzt den Ethernet Header davor und hängt die Prüfsumme an. Daraus wird ein Frame.'],
+    ['tx', 1, 'bits', '<b>Schicht 1</b> wandelt den Frame in <b>Bits</b> und Signale um: Spannung (Kupfer), Licht (Glasfaser) oder Funk.', 'Schicht eins macht daraus Bits und Signale.'],
+    ['wire', 0, 'bits', 'Die Signale laufen über das Kabel. Unterwegs packen <b>Switches bis Schicht 2</b> und <b>Router bis Schicht 3</b> aus, um weiterzuleiten.', 'Die Signale laufen über das Kabel.'],
+    ['rx', 1, 'bits', 'Der Server empfängt die Signale und macht daraus wieder <b>Bits</b>.', 'Der Server empfängt die Bits.'],
+    ['rx', 2, 'eitdf', '<b>Schicht 2</b> prüft die FCS und die Ziel-MAC. Passt alles, nimmt sie Ethernet-Header und FCS ab (Decapsulation).', 'Schicht zwei prüft Prüfsumme und Ziel MAC und nimmt den Ethernet Header ab.'],
+    ['rx', 3, 'itd', '<b>Schicht 3</b> erkennt: Die Ziel-IP ist meine. Sie nimmt den IP-Header ab.', 'Schicht drei erkennt die eigene I P Adresse und nimmt den I P Header ab.'],
+    ['rx', 4, 'td', '<b>Schicht 4</b> liest den Zielport 443 und reicht die Daten an den Webserver weiter. Der TCP-Header wird abgenommen.', 'Schicht vier liest den Zielport vier vier drei und nimmt den T C P Header ab.'],
+    ['rx', 5, 'd', '<b>Schichten 5 und 6:</b> Sitzung und Darstellung werden auf der Empfängerseite wieder ausgewertet.', 'Schichten fünf und sechs werten Sitzung und Darstellung aus.'],
+    ['rx', 7, 'd', '<b>Schicht 7</b>: Der Webserver bekommt die HTTP-Anfrage und schickt die Webseite zurück. Dann läuft derselbe Weg rückwärts.', 'Schicht sieben. Der Webserver bekommt die Anfrage und schickt die Webseite zurück.'],
+  ];
+  const SPD = { slow: [3000, .95], norm: [1700, 1.08], fast: [950, 1.25] };
+  function osi(root) {
+    const stack = rx => {
+      const c1 = rx ? 2 : 1, c2 = rx ? 1 : 2;
+      return L.map(([n, nm, ex], i) => `<div class="vz-lay" data-n="${n}" style="grid-column:${c1};grid-row:${i + 1}"><span class="nr">${n}</span><div><b>${nm}</b><small>${ex}</small></div></div>`).join('')
+        + [['Anwendung', '1/4'], ['Transport', '4/5'], ['Internet', '5/6'], ['Netzzugang', '6/8']].map(([t, r]) => `<div class="vz-tl" style="grid-column:${c2};grid-row:${r}" title="TCP/IP-Modell: ${t}">${t}</div>`).join('');
+    };
+    root.innerHTML = `
+      <div class="vz-stage"><div class="vz-osi">
+        <div class="vz-col"><h3>Sender<span class="x"> · Client</span></h3><div class="vz-stack" data-st="tx">${stack(false)}</div></div>
+        <div class="vz-mid vz-col"><h3>Dateneinheit</h3><div class="vz-pdu"></div><div class="vz-ps"><div class="vz-pkt"></div></div><div class="vz-cable"><i class="vz-pulse"></i></div><div class="vz-cl"><span>Client</span><span>Kabel · Schicht 1</span><span>Server</span></div></div>
+        <div class="vz-col"><h3>Empfänger<span class="x"> · Server</span></h3><div class="vz-stack rx" data-st="rx">${stack(true)}</div></div>
+      </div></div>
+      <div class="vz-x" aria-live="polite"></div>
+      <div class="vz-ctl"><button type="button" class="btn" data-a="prev">← Zurück</button><button type="button" class="btn primary" data-a="next">Weiter →</button><button type="button" class="btn" data-a="auto" aria-pressed="false">▶ Automatisch</button><button type="button" class="btn" data-a="reset">↺ Neu</button><span class="vz-sp"></span><div class="vz-dots"></div></div>
+      <div class="vz-ctl"><span class="vz-mono" style="color:var(--ink-dim);font-size:12.5px">Tempo</span><button type="button" class="vz-chip" data-spd="slow">Langsam</button><button type="button" class="vz-chip" data-spd="norm" aria-pressed="true">Normal</button><button type="button" class="vz-chip" data-spd="fast">Schnell</button><span class="vz-sp"></span><button type="button" class="btn" data-a="voice" aria-pressed="false">🔈 Vorlesen</button><button type="button" class="btn" data-a="sfx" aria-pressed="false">♪ Klänge</button></div>
+      <p class="vz-note" data-vnote hidden></p>`;
+    const O = { step: 0, timer: null, prev: '', spd: 'norm', voice: false, sfx: false, playing: false, tok: 0, bitT: null, alive: true };
+    const pkt = q(root, '.vz-pkt'), X = q(root, '.vz-x');
+    /* Vorlesen: nur Stimmen, die lokal auf dem Gerät laufen (keine Übertragung des Texts ins Internet) */
+    const TTS = 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
+    let voice = null;
+    const pick = () => { if (!TTS) return; const vs = speechSynthesis.getVoices().filter(v => /^de(-|_|$)/i.test(v.lang) && v.localService); const pref = [/premium|enhanced|natural/i, /anna|helena|katja|petra|marlene|hedda|vicki/i]; voice = pref.map(r => vs.find(v => r.test(v.name))).find(Boolean) || vs[0] || null; };
+    if (TTS) { pick(); speechSynthesis.addEventListener('voiceschanged', pick); }
+    function speak(text, done) {
+      if (!O.voice || !TTS || !voice) { if (done) done(); return; }
+      const tok = ++O.tok; speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text); u.lang = 'de-DE'; u.voice = voice; u.rate = SPD[O.spd][1];
+      let fired = false; const fin = () => { if (!fired && tok === O.tok && O.alive) { fired = true; if (done) done(); } };
+      u.onend = fin; u.onerror = fin; setTimeout(fin, 14000);
+      speechSynthesis.speak(u);
+    }
+    /* Klänge: synthetisch per Web Audio, keine Dateien */
+    let AC = null;
+    function tone(f1, f2, dur, type = 'sine', vol = .07, delay = 0) {
+      if (!O.sfx) return;
+      try {
+        AC = AC || new (window.AudioContext || window.webkitAudioContext)();
+        const t = AC.currentTime + delay, o = AC.createOscillator(), g = AC.createGain();
+        o.type = type; o.frequency.setValueAtTime(f1, t); o.frequency.exponentialRampToValueAtTime(f2, t + dur);
+        g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .015); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+        o.connect(g).connect(AC.destination); o.start(t); o.stop(t + dur + .02);
+      } catch (e) {}
+    }
+    const len = x => x === 'bits' ? -1 : x.length;
+    function sfx(prev, cur, wire) {
+      if (!O.sfx) return;
+      if (wire) { tone(300, 1800, .9, 'sawtooth', .025); tone(600, 2400, .9, 'sine', .03, .05); return; }
+      if (prev === cur) return;
+      if (cur === 'bits') { for (let i = 0; i < 6; i++) tone(1400 + i * 90, 1500 + i * 90, .05, 'square', .025, i * .05); return; }
+      if (len(cur) > len(prev)) { tone(520, 880, .16, 'triangle'); tone(880, 1320, .12, 'sine', .05, .09); }
+      else if (len(cur) < len(prev) && prev !== 'bits') tone(880, 420, .18, 'triangle');
+    }
+    const bitsTxt = () => { let s = ''; for (let i = 0; i < 32; i++) s += Math.random() < .5 ? '0' : '1'; return s.replace(/(.{8})/g, '$1 ').trim(); };
+    function setPkt(segs) {
+      clearInterval(O.bitT);
+      if (segs === 'bits') { pkt.replaceChildren(el('div', 'vz-bl', bitsTxt())); if (!RM()) O.bitT = setInterval(() => { const b = q(pkt, '.vz-bl'); if (b) b.textContent = bitsTxt(); }, 180); O.prev = segs; return; }
+      const want = segs.split(''), cur = O.prev === 'bits' ? [] : O.prev.split('');
+      if (O.prev === 'bits' || !q(pkt, '.vz-seg')) pkt.innerHTML = want.map(k => SEG[k]).join('');
+      else {
+        qa(pkt, '.vz-seg').forEach(e => { if (!want.includes(e.dataset.s)) { e.classList.add('out'); setTimeout(() => e.remove(), RM() ? 0 : 350); } });
+        want.forEach((k, i) => {
+          if (cur.includes(k)) return;
+          const t = el('div', '', SEG[k]).firstChild;
+          const after = want.slice(i + 1).map(x => q(pkt, `[data-s="${x}"]:not(.out)`)).find(Boolean);
+          if (after) pkt.insertBefore(t, after); else pkt.append(t);
+        });
+      }
+      O.prev = segs;
+    }
+    function schedule(ms) { clearTimeout(O.timer); O.timer = setTimeout(() => { if (!O.playing || !O.alive) return; if (O.step >= OS.length - 1) return auto(false); O.step++; render(); }, ms); }
+    function render() {
+      const [side, n, segs, txt, say] = OS[O.step];
+      sfx(O.prev, segs, side === 'wire');
+      qa(root, '[data-st="tx"] .vz-lay').forEach(e => { const k = +e.dataset.n; e.classList.toggle('on', side === 'tx' && k === n); e.classList.toggle('done', side !== 'tx' || k > n); });
+      qa(root, '[data-st="rx"] .vz-lay').forEach(e => { const k = +e.dataset.n; e.classList.toggle('on', side === 'rx' && k === n); e.classList.toggle('done', side === 'rx' && k < n); });
+      setPkt(segs);
+      q(root, '.vz-pdu').textContent = side === 'wire' ? 'Bits auf der Leitung' : (segs === 'bits' ? 'Bits' : L.find(l => l[0] === n)[3]);
+      const p = q(root, '.vz-pulse'); p.classList.remove('run'); if (side === 'wire') { void p.offsetWidth; p.classList.add('run'); }
+      X.innerHTML = txt;
+      q(root, '[data-a="prev"]').disabled = O.step === 0; q(root, '[data-a="next"]').disabled = O.step === OS.length - 1;
+      dots(q(root, '.vz-dots'), OS.length, O.step, i => { O.step = i; O.prev = ''; pkt.replaceChildren(); render(); });
+      if (O.voice) speak(say, () => { if (O.playing) schedule(350); });
+      else if (O.playing) schedule(SPD[O.spd][0]);
+    }
+    function auto(on) {
+      clearTimeout(O.timer); O.playing = on;
+      const b = q(root, '[data-a="auto"]'); b.setAttribute('aria-pressed', String(on)); b.textContent = on ? '❚❚ Pause' : '▶ Automatisch';
+      if (!on) { O.tok++; if (TTS) speechSynthesis.cancel(); return; }
+      if (O.step >= OS.length - 1) { O.step = 0; O.prev = ''; pkt.replaceChildren(); }
+      render();
+    }
+    q(root, '[data-a="next"]').onclick = () => { if (O.step < OS.length - 1) { O.step++; render(); } };
+    q(root, '[data-a="prev"]').onclick = () => { if (O.step > 0) { O.step--; render(); } };
+    q(root, '[data-a="auto"]').onclick = () => auto(!O.playing);
+    q(root, '[data-a="reset"]').onclick = () => { auto(false); O.step = 0; O.prev = ''; pkt.replaceChildren(); render(); };
+    qa(root, '[data-spd]').forEach(c => c.onclick = () => { O.spd = c.dataset.spd; qa(root, '[data-spd]').forEach(x => x.setAttribute('aria-pressed', String(x === c))); });
+    const note = q(root, '[data-vnote]');
+    q(root, '[data-a="voice"]').onclick = e => {
+      const b = e.currentTarget;
+      if (!TTS || !voice) { note.hidden = false; note.textContent = TTS ? 'Auf diesem Gerät ist keine deutsche Offline-Stimme installiert. Aus Datenschutzgründen nutzt die App keine Online-Stimmen.' : 'Dein Browser unterstützt keine Sprachausgabe.'; return; }
+      O.voice = !O.voice; b.setAttribute('aria-pressed', String(O.voice)); b.textContent = O.voice ? '🔊 Vorlesen an' : '🔈 Vorlesen';
+      note.hidden = !O.voice; note.textContent = `Stimme: ${voice.name} · läuft offline auf deinem Gerät.`;
+      if (O.voice) speak(OS[O.step][4]); else { O.tok++; speechSynthesis.cancel(); }
+    };
+    q(root, '[data-a="sfx"]').onclick = e => { O.sfx = !O.sfx; const b = e.currentTarget; b.setAttribute('aria-pressed', String(O.sfx)); b.textContent = O.sfx ? '♪ Klänge an' : '♪ Klänge'; if (O.sfx) tone(660, 990, .15, 'triangle'); };
+    onClose(() => { O.alive = false; O.playing = false; O.tok++; clearTimeout(O.timer); clearInterval(O.bitT); if (TTS) { speechSynthesis.cancel(); speechSynthesis.removeEventListener('voiceschanged', pick); } if (AC) { try { AC.close(); } catch (e) {} } });
+    render();
+  }
+
+  const BUILD = { ip, eth, osi };
+  function close() { cleanup.forEach(f => { try { f(); } catch (e) {} }); cleanup = []; document.removeEventListener('keydown', esc, true); overlayClose('viz'); }
+  function esc(e) { if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); close(); } }
+  function open(kind) {
+    if (!BUILD[kind]) return;
+    close();
+    const ov = overlayOpen('viz', 'vz-ov vz-root');
+    const m = META[kind], body = el('div', 'vz-body');
+    const xb = el('button', 'btn small', 'Schließen'); xb.type = 'button'; xb.onclick = close;
+    const top = el('div', 'vz-top', `<h2>${m.t}<small>${m.s}</small></h2>`); top.append(xb);
+    const card = el('div', 'vz-card glass'); card.setAttribute('role', 'dialog'); card.setAttribute('aria-modal', 'true'); card.setAttribute('aria-label', m.t);
+    card.append(top, body); ov.append(card);
+    body.style.display = 'grid'; body.style.gap = '14px';
+    ov.addEventListener('click', e => { if (e.target === ov) close(); });
+    document.addEventListener('keydown', esc, true);
+    BUILD[kind](body);
+    setTimeout(() => xb.focus({ preventScroll: true }), 50);
+  }
+  function strip(lf) {
+    if (lf.id !== 'lf3') return null;
+    return h('div', { class: 'vz-root', style: { display: 'grid', gap: '8px' } }, h('p', { class: 'vz-strip-h', text: 'Animationen zum Durchklicken' }),
+      h('div', { class: 'vz-strip' }, ...['ip', 'eth', 'osi'].map(k => h('button', { class: 'vz-card-btn', type: 'button', onclick: () => open(k) },
+        h('span', { class: 'ic', text: '▶' }), h('b', { text: SHORT[k][0] }), h('span', { text: SHORT[k][1] })))));
+  }
+  const forTopic = (lf, tid) => lf.id === 'lf3' ? TOPICS[tid] || null : null;
+  const isOpen = () => !!document.getElementById('viz');
+  return { open, close, strip, forTopic, isOpen, label: k => SHORT[k][0] };
+})();
+
 
 /* ================= Globale Suche ================= */
 const GS = { idx: null, q: '', last: null };
@@ -2421,6 +2935,7 @@ function viewStoff(lf) {
       hasExam ? h('button', { class: 'btn small', type: 'button', 'aria-pressed': String(!!L.examOnly), text: 'Nur Prüfungsstoff', title: 'Nur die als prüfungsrelevant markierten Themen zeigen', onclick: () => { L.examOnly = !L.examOnly; renderLfBody(); } }) : null,
       h('button', { class: 'btn small', type: 'button', text: 'Alle aufklappen', onclick: () => $$('#lf-body details.topic').forEach(d => { d.open = true; }) }),
       h('button', { class: 'btn small', type: 'button', text: 'Alle zuklappen', onclick: () => $$('#lf-body details.topic').forEach(d => { d.open = false; }) })),
+    !q ? VIZ.strip(lf) : null,
     list.length ? h('div', { class: 'stack', style: { gap: '8px' } }, ...list.map(t => {
       const n = lf.tmap.get(t.id).n, c = cnt(t.id);
       return h('details', { class: 'topic', 'data-tid': t.id, open: !!q || L.openTopic === t.id },
@@ -2431,6 +2946,7 @@ function viewStoff(lf) {
             t.core ? abbrNote(t.core, seen) : null,
             h('ul', { class: 'points' }, ...t.points.map(p => h('li', {}, ...hl(p, q), abbrNote(p, seen))))]; })(),
           h('div', { class: 'topic-act' },
+            VIZ.forTopic(lf, t.id) ? h('button', { class: 'btn small primary', type: 'button', text: '▶ Animation: ' + VIZ.label(VIZ.forTopic(lf, t.id)), onclick: () => VIZ.open(VIZ.forTopic(lf, t.id)) }) : null,
             c.c ? h('button', { class: 'btn small', type: 'button', text: 'Karten zu diesem Thema', onclick: () => { L.ktopic = t.id; L.deck = null; setLtab('karten'); } }) : null,
             c.q ? h('button', { class: 'btn small', type: 'button', text: 'Quiz zu diesem Thema', onclick: () => { L.qtopic = t.id; L.quiz = null; setLtab('quiz'); } }) : null,
             t.rk && RK_LF[lf.id] && RK_MODS[t.rk.split(':')[0]] ? h('button', { class: 'btn small primary', type: 'button', text: 'Im Rechentrainer üben', onclick: () => { const [m, ty] = t.rk.split(':'); R.mod = m; R.type = ty || ''; rkReset(); setLtab('rechnen'); } }) : null)));
@@ -2661,7 +3177,7 @@ function viewVerlauf(lf) {
 }
 function lernKeys(e) {
   if (document.documentElement.dataset.view !== 'lernen') return;
-  if (L.plan) return;
+  if (L.plan || VIZ.isOpen()) return;
   if (!e.defaultPrevented && rkKeys(e)) return;
   const tg = e.target; if (tg && (tg.tagName === 'INPUT' || tg.tagName === 'SELECT' || tg.tagName === 'TEXTAREA' || tg.tagName === 'BUTTON' || tg.isContentEditable)) return;
   if (document.querySelector('dialog[open]')) return;
@@ -3376,7 +3892,7 @@ document.addEventListener('keydown', lernKeys);
 </script>
 <script>
 /* App-Version und Update-Hinweis */
-const APP_VERSION = '2026.12.04-1';
+const APP_VERSION = '2026.12.04-2';
 (function () {
   if ('serviceWorker' in navigator) {
     navigator.serviceWorker.register('sw.js').catch(() => {});
