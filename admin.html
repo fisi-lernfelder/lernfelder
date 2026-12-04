@@ -67,6 +67,21 @@ textarea.field{min-height:84px;resize:vertical;font:inherit;line-height:1.45}
 .li-acts{display:flex;gap:6px}
 ul.list li.editing{border-color:rgba(90,209,230,.6);background:rgba(90,209,230,.08)}
 .kind{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+/* Stundenplan */
+.inl{display:flex;gap:8px}.inl .field{flex:1 1 auto;min-width:0}
+.prows{display:grid;gap:8px;margin-top:12px}
+.prow{display:grid;grid-template-columns:150px 34px minmax(0,1.6fr) auto minmax(0,1fr) auto;gap:8px;align-items:center;padding:8px 10px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08)}
+.prow .field{padding:8px 10px;font-size:15px;border-radius:11px}
+.prow.empty-f{opacity:.6}
+.prow.on{border-color:rgba(62,230,165,.45);background:rgba(62,230,165,.07)}
+.prow.past{opacity:.45}
+.wd{font:700 12px/1 var(--f);color:var(--ink-faint);text-align:center;letter-spacing:.04em}
+.onl{display:inline-flex;align-items:center;gap:6px;font:700 11.5px/1 var(--f);letter-spacing:.1em;color:var(--ink-dim);cursor:pointer;padding:8px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.12);white-space:nowrap}
+.onl input{width:16px;height:16px;accent-color:#3ee6a5;margin:0}
+.prow.on .onl{color:#04281b;background:#3ee6a5;border-color:transparent}
+.prow.on .onl input{accent-color:#04281b}
+.pnote{font-size:12.5px;color:var(--ink-faint);margin:10px 0 0}
+@media (max-width:820px){.prow{grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"d w x" "f f f" "o h h"}.prow .p-date{grid-area:d;width:165px}.prow .wd{grid-area:w;text-align:left}.prow .p-del{grid-area:x}.prow .p-fach{grid-area:f}.prow .onl{grid-area:o;justify-self:start}.prow .p-hint{grid-area:h}}
 @media (max-width:820px){.grid{grid-template-columns:1fr}.row,.row.three{grid-template-columns:1fr}}
 </style>
 </head>
@@ -74,7 +89,7 @@ ul.list li.editing{border-color:rgba(90,209,230,.6);background:rgba(90,209,230,.
 <div class="wrap">
   <header class="glass">
     <img src="icons/icon-192.png" alt="">
-    <div><strong>Adminzentrale</strong><span>Testtermine und Dokumente der Lern-App pflegen</span></div>
+    <div><strong>Adminzentrale</strong><span>Testtermine, Stundenplan und Dokumente der Lern-App pflegen</span></div>
     <span class="pill push" id="conn">nicht verbunden</span>
   </header>
 
@@ -150,6 +165,30 @@ ul.list li.editing{border-color:rgba(90,209,230,.6);background:rgba(90,209,230,.
       <ul class="list" id="list-docs"></ul>
     </section>
 
+    <section class="glass panel full" aria-labelledby="h-plan">
+      <h2 id="h-plan">Stundenplan <span class="count" id="n-plan"></span></h2>
+      <div class="row">
+        <div><label for="p-month">Monat bearbeiten</label><select class="field" id="p-month"></select></div>
+        <div><label for="p-new">Neuen Monat anlegen</label><div class="inl"><input class="field" id="p-new" type="month"><button class="btn" type="button" id="p-create">Anlegen</button></div></div>
+      </div>
+      <p class="hint">„Anlegen“ bereitet alle Werktage (Mo–Fr) des Monats vor. Trag nur noch das Fach ein. Tage ohne Fach (Feiertage, frei) werden beim Veröffentlichen weggelassen. „Serviceanfragen“ wird automatisch als ONLINE markiert.</p>
+      <datalist id="p-fachs"></datalist>
+      <div class="prows" id="p-rows"></div>
+      <div class="actions">
+        <button class="btn" type="button" id="p-addrow">Tag hinzufügen</button>
+        <button class="btn danger" type="button" id="p-delmonth">Monat löschen</button>
+        <button class="btn primary" type="button" id="p-save" disabled>Veröffentlichen</button>
+        <span class="status" id="st-plan"></span>
+      </div>
+      <label class="check"><input type="checkbox" id="p-notify" checked> Mitschüler beim Veröffentlichen per Pop-up informieren (neuer Monat oder geänderte Tage)</label>
+      <details>
+        <summary>Schnelleingabe: mehrere Tage auf einmal einfügen</summary>
+        <p class="pnote">Eine Zeile pro Tag: <code>07.01.27 Arbeitsrecht</code>. Wochentag und Uhrzeit dürfen mit drin stehen, zum Beispiel <code>07.01.2027, Mi 08:15 - 15:15 Arbeitsrecht</code>. Ein Hinweis kommt hinter einen senkrechten Strich: <code>23.12.26 Arbeitsrecht | Test Arbeitsrecht</code>. Bitte keine Dozentennamen, der Plan ist öffentlich.</p>
+        <textarea class="field" id="p-bulk" style="margin-top:8px" placeholder="07.01.27 Arbeitsrecht&#10;08.01.27 Serviceanfragen bearbeiten&#10;09.01.27 Steuerung und Kontrolle | Test"></textarea>
+        <div class="actions"><button class="btn" type="button" id="p-bulk-go">Übernehmen</button><span class="status" id="st-bulk"></span></div>
+      </details>
+    </section>
+
     <section class="glass panel full" aria-labelledby="h-news">
       <h2 id="h-news">Neuigkeiten <span class="count" id="n-news"></span></h2>
       <div class="row">
@@ -175,10 +214,11 @@ ul.list li.editing{border-color:rgba(90,209,230,.6);background:rgba(90,209,230,.
 'use strict';
 const $ = s => document.querySelector(s);
 const LS = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }, del(k) { try { localStorage.removeItem(k); } catch (e) {} } };
-const BRANCH = 'main', TESTS = 'data/tests.json', DOCS = 'data/docs.json', NEWS = 'data/news.json', MAXB = 25 * 1024 * 1024;
+const BRANCH = 'main', TESTS = 'data/tests.json', DOCS = 'data/docs.json', NEWS = 'data/news.json', PLAN = 'data/plan.json', MAXB = 25 * 1024 * 1024;
 const LFN = { lf1: 'LF 1', lf2: 'LF 2', lf3: 'LF 3', lf4: 'LF 4', lf5: 'LF 5', lf6: 'LF 6', lf7: 'LF 7', lf8: 'LF 8', lf9: 'LF 9', lf10: 'LF 10b', lf11: 'LF 11b', lf12: 'LF 12b', it: 'IT' };
 const EXT = { pdf: 'pdf', png: 'image', jpg: 'image', jpeg: 'image', webp: 'image', gif: 'image', docx: 'office', pptx: 'office', xlsx: 'office', txt: 'text', md: 'text' };
-const S = { tests: [], docs: [], news: [], testsSha: null, docsSha: null, pub: [], editId: null, dirty: false, ok: false };
+const S = { tests: [], docs: [], news: [], testsSha: null, docsSha: null, pub: [], editId: null, dirty: false, ok: false,
+  plan: [], planSha: null, planPub: [], planDirty: false, month: '' };
 const NKIND = { termin: 'Termin', dokument: 'Dokument', update: 'Update', inhalt: 'Neuer Stoff', info: 'Info' };
 const nid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
 
@@ -233,7 +273,7 @@ const errText = e => e.status === 401 ? 'Schlüssel ungültig oder abgelaufen.' 
 
 function setConn(on) {
   S.ok = on; const p = $('#conn'); p.textContent = on ? 'verbunden' : 'nicht verbunden'; p.className = 'pill push ' + (on ? 'on' : 'off');
-  $('#t-save').disabled = !on || !S.dirty; $('#d-upload').disabled = !on; $('#n-save').disabled = !on;
+  $('#t-save').disabled = !on || !S.dirty; $('#d-upload').disabled = !on; $('#n-save').disabled = !on; $('#p-save').disabled = !on || !S.planDirty;
 }
 async function connect() {
   const c = cfg();
@@ -243,7 +283,8 @@ async function connect() {
     const repo = await gh('GET', '');
     if (repo.permissions && !repo.permissions.push) throw Object.assign(new Error('x'), { status: 403 });
     LS.set('la-admin-owner', c.owner); LS.set('la-admin-repo', c.repo); LS.set('la-admin-token', c.token);
-    const [t, d, n] = await Promise.all([readJson(TESTS), readJson(DOCS), readJson(NEWS)]);
+    const [t, d, n, pl] = await Promise.all([readJson(TESTS), readJson(DOCS), readJson(NEWS), readJson(PLAN)]);
+    planLoad(pl);
     S.tests = (t.data && Array.isArray(t.data.tests)) ? t.data.tests : []; S.testsSha = t.sha;
     S.docs = (d.data && Array.isArray(d.data.docs)) ? d.data.docs : []; S.docsSha = d.sha;
     S.news = (n.data && Array.isArray(n.data.news)) ? n.data.news : [];
@@ -327,6 +368,133 @@ function testNews(before, after) {
   return out;
 }
 
+/* ---- Stundenplan ---- */
+const MONTHS = ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'];
+const WD = ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'];
+const monthName = m => `${MONTHS[Number(m.slice(5, 7)) - 1]} ${m.slice(0, 4)}`;
+const wdOf = d => d ? WD[new Date(d + 'T12:00:00').getDay()] : '';
+const isOnl = f => /serviceanfragen/i.test(f || '');
+const planClean = list => list.filter(x => /^\d{4}-\d{2}-\d{2}$/.test(x.date || '') && (x.fach || '').trim())
+  .map(x => ({ date: x.date, fach: x.fach.trim(), ...(x.online || isOnl(x.fach) ? { online: true } : {}), ...((x.test || '').trim() ? { test: x.test.trim() } : {}) }))
+  .sort((a, b) => a.date.localeCompare(b.date));
+function planLoad(r) {
+  const list = (r.data && Array.isArray(r.data.plan)) ? r.data.plan : [];
+  S.plan = planClean(list).map(x => ({ ...x, online: !!x.online && !isOnl(x.fach), k: nid() })); S.planSha = r.sha;
+  S.planPub = planClean(list); S.planDirty = false;
+  const t = today().slice(0, 7), ms = planMonths();
+  S.month = ms.includes(t) ? t : (ms.find(m => m > t) || ms[ms.length - 1] || '');
+  renderPlan();
+}
+const planMonths = () => [...new Set(S.plan.map(x => (x.date || '').slice(0, 7)).filter(Boolean))].sort();
+function planTouch(msg) { S.planDirty = true; setConn(S.ok); status('#st-plan', msg || (S.ok ? 'Noch nicht veröffentlicht.' : 'Zum Veröffentlichen erst verbinden.'), ''); }
+function renderPlan() {
+  const ms = planMonths(); if (!ms.includes(S.month)) S.month = ms.find(m => m >= today().slice(0, 7)) || ms[ms.length - 1] || '';
+  const n = planClean(S.plan).filter(x => x.date >= today()).length;
+  $('#n-plan').textContent = S.plan.length ? n + ' anstehende Tage' : '';
+  $('#p-month').replaceChildren(...(ms.length ? ms.map(m => el('option', { value: m, text: `${monthName(m)} · ${planClean(S.plan.filter(x => x.date.startsWith(m))).length} Tage`, selected: m === S.month ? 'selected' : null }))
+    : [el('option', { value: '', text: 'Noch kein Monat angelegt' })]));
+  $('#p-fachs').replaceChildren(...[...new Set(S.plan.map(x => (x.fach || '').trim()).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'de')).map(f => el('option', { value: f })));
+  const rows = S.plan.filter(x => S.month && (x.date || '').startsWith(S.month) || !x.date).sort((a, b) => (a.date || '9').localeCompare(b.date || '9'));
+  $('#p-delmonth').disabled = !S.month; $('#p-addrow').disabled = !S.month;
+  const box = $('#p-rows');
+  if (!rows.length) { box.replaceChildren(el('p', { class: 'empty', text: S.month ? 'Keine Tage in diesem Monat.' : 'Leg oben einen Monat an, zum Beispiel den nächsten.' })); return; }
+  box.replaceChildren(...rows.map(x => planRow(x)));
+}
+function planRow(x) {
+  const on = () => !!x.online || isOnl(x.fach);
+  const paint = () => { row.className = 'prow' + (on() ? ' on' : '') + ((x.fach || '').trim() ? '' : ' empty-f') + (x.date && x.date < today() ? ' past' : ''); cb.checked = on(); cb.disabled = isOnl(x.fach); };
+  const cb = el('input', { type: 'checkbox', 'aria-label': 'Online-Unterricht', onchange: e => { x.online = e.target.checked; paint(); planTouch(); } });
+  const wd = el('span', { class: 'wd', text: wdOf(x.date) });
+  const row = el('div', {},
+    el('input', { class: 'field p-date', type: 'date', value: x.date || '', 'aria-label': 'Datum', onchange: e => { x.date = e.target.value; wd.textContent = wdOf(x.date); planTouch(); if (x.date && !x.date.startsWith(S.month)) { S.month = x.date.slice(0, 7); renderPlan(); } else paint(); } }),
+    wd,
+    el('input', { class: 'field p-fach', list: 'p-fachs', value: x.fach || '', maxlength: '60', placeholder: 'Fach (leer = kein Unterricht)', 'aria-label': 'Fach', oninput: e => { x.fach = e.target.value; paint(); planTouch(); } }),
+    el('label', { class: 'onl', title: 'Online-Unterricht' }, cb, 'ONLINE'),
+    el('input', { class: 'field p-hint', value: x.test || '', maxlength: '40', placeholder: 'Hinweis', 'aria-label': 'Hinweis', oninput: e => { x.test = e.target.value; planTouch(); } }),
+    el('button', { class: 'btn small danger p-del', type: 'button', text: '✕', title: 'Tag entfernen', 'aria-label': 'Tag entfernen', onclick: () => { S.plan = S.plan.filter(y => y.k !== x.k); planTouch(); renderPlan(); } }));
+  paint();
+  return row;
+}
+$('#p-month').addEventListener('change', e => { S.month = e.target.value; renderPlan(); });
+$('#p-create').addEventListener('click', () => {
+  const m = $('#p-new').value;
+  if (!/^\d{4}-\d{2}$/.test(m)) { status('#st-plan', 'Bitte einen Monat wählen.', 'bad'); return; }
+  const have = new Set(S.plan.map(x => x.date)); let added = 0;
+  const [y, mo] = m.split('-').map(Number), days = new Date(y, mo, 0).getDate();
+  for (let d = 1; d <= days; d++) {
+    const ds = `${m}-${String(d).padStart(2, '0')}`, w = new Date(ds + 'T12:00:00').getDay();
+    if (w === 0 || w === 6 || have.has(ds)) continue;
+    S.plan.push({ k: nid(), date: ds, fach: '', test: '' }); added++;
+  }
+  S.month = m; renderPlan();
+  if (added) planTouch(`${monthName(m)}: ${added} Werktage vorbereitet. Fächer eintragen, dann veröffentlichen.`);
+  else status('#st-plan', `${monthName(m)} ist schon vollständig angelegt.`, '');
+});
+$('#p-addrow').addEventListener('click', () => {
+  if (!S.month) return;
+  const used = new Set(S.plan.map(x => x.date)); let ds = '';
+  const [y, mo] = S.month.split('-').map(Number), days = new Date(y, mo, 0).getDate();
+  for (let d = 1; d <= days && !ds; d++) { const c = `${S.month}-${String(d).padStart(2, '0')}`; if (!used.has(c)) ds = c; }
+  S.plan.push({ k: nid(), date: ds || `${S.month}-01`, fach: '', test: '' }); planTouch(); renderPlan();
+});
+$('#p-delmonth').addEventListener('click', e => {
+  const b = e.currentTarget; if (!S.month) return;
+  if (!b.dataset.armed) { b.dataset.armed = '1'; b.textContent = `${monthName(S.month)} wirklich löschen?`; setTimeout(() => { delete b.dataset.armed; b.textContent = 'Monat löschen'; }, 4000); return; }
+  delete b.dataset.armed; b.textContent = 'Monat löschen';
+  const m = S.month; S.plan = S.plan.filter(x => !(x.date || '').startsWith(m)); S.month = '';
+  renderPlan(); planTouch(`${monthName(m)} entfernt. Erst mit „Veröffentlichen“ ist es auch in der App weg.`);
+});
+$('#p-bulk-go').addEventListener('click', () => {
+  const lines = $('#p-bulk').value.split(/\r?\n/).map(l => l.trim()).filter(Boolean); let ok = 0; const bad = [];
+  for (const l of lines) {
+    const m = l.match(/^(\d{1,2})\.(\d{1,2})\.(\d{4}|\d{2})(?!\d)\s*,?\s*(.*)$/);
+    if (!m) { bad.push(l); continue; }
+    const y = m[3].length === 2 ? '20' + m[3] : m[3], date = `${y}-${m[2].padStart(2, '0')}-${m[1].padStart(2, '0')}`;
+    if (isNaN(new Date(date + 'T12:00:00'))) { bad.push(l); continue; }
+    let rest = m[4].replace(/^(Mo|Di|Mi|Do|Fr|Sa|So)\b\.?\s*/i, '').replace(/\d{1,2}[:.]\d{2}\s*[-–]\s*\d{1,2}[:.]\d{2}\s*(Uhr)?/i, '').trim();
+    let test = ''; const bar = rest.indexOf('|'); if (bar >= 0) { test = rest.slice(bar + 1).trim(); rest = rest.slice(0, bar).trim(); }
+    let online = false; rest = rest.replace(/\s*[-–]\s*online\s*$/i, () => { online = true; return ''; }).replace(/^[-–\s]+|[-–\s]+$/g, '');
+    if (!rest) { bad.push(l); continue; }
+    const ex = S.plan.find(x => x.date === date && !(x.fach || '').trim()) || S.plan.find(x => x.date === date && x.fach.trim() === rest);
+    if (ex) Object.assign(ex, { fach: rest, ...(online ? { online } : {}), ...(test ? { test } : {}) });
+    else S.plan.push({ k: nid(), date, fach: rest, online, test });
+    ok++; S.month = date.slice(0, 7);
+  }
+  renderPlan();
+  if (ok) planTouch(`${ok} ${ok === 1 ? 'Tag' : 'Tage'} übernommen. Prüfen, dann veröffentlichen.`);
+  status('#st-bulk', bad.length ? `${bad.length} Zeile(n) nicht erkannt: ${bad.slice(0, 2).join(' · ')}` : ok ? 'Übernommen.' : '', bad.length ? 'bad' : 'ok');
+  if (ok && !bad.length) $('#p-bulk').value = '';
+});
+function planNews(before, after) {
+  const now = new Date().toISOString(), t = today(), out = [];
+  const key = x => `${x.fach}|${x.online ? 1 : 0}|${x.test || ''}`;
+  const oldM = new Set(before.map(x => x.date.slice(0, 7))), newMonths = [...new Set(after.map(x => x.date.slice(0, 7)))].filter(m => !oldM.has(m) && m >= t.slice(0, 7));
+  for (const m of newMonths) out.push({ id: nid(), at: now, kind: 'termin', title: `Neuer Stundenplan: ${monthName(m)}`, text: 'Alle Unterrichtstage stehen in der App unter „Stundenplan“.' });
+  const byDate = list => { const mp = new Map(); for (const x of list) { if (!mp.has(x.date)) mp.set(x.date, []); mp.get(x.date).push(x); } return mp; };
+  const ob = byDate(before), nb = byDate(after), ch = [];
+  for (const d of [...new Set([...ob.keys(), ...nb.keys()])].sort()) {
+    if (d < t || newMonths.includes(d.slice(0, 7))) continue;
+    const o = ob.get(d) || [], n = nb.get(d) || [];
+    if (o.map(key).join() === n.map(key).join()) continue;
+    const lbl = `${wdOf(d)} ${fmtDate(d).slice(0, 6)}`;
+    ch.push(!n.length ? `${lbl} entfällt` : `${lbl}: ${n.map(x => x.fach + (x.online || isOnl(x.fach) ? ' (online)' : '')).join(', ')}`);
+  }
+  if (ch.length) out.push({ id: nid(), at: now, kind: 'termin', title: 'Stundenplan geändert', text: ch.slice(0, 3).join(' · ') + (ch.length > 3 ? ` · und ${ch.length - 3} weitere` : '') });
+  return out;
+}
+$('#p-save').addEventListener('click', async () => {
+  status('#st-plan', 'Veröffentliche …', 'busy'); $('#p-save').disabled = true;
+  try {
+    const clean = planClean(S.plan);
+    S.planSha = await writeJson(PLAN, { updated: new Date().toISOString(), plan: clean }, S.planSha, 'Stundenplan aktualisiert');
+    const msgs = $('#p-notify').checked ? planNews(S.planPub, clean) : [];
+    S.planPub = clean; S.plan = clean.map(x => ({ ...x, online: !!x.online && !isOnl(x.fach), k: nid() })); S.planDirty = false; renderPlan();
+    if (msgs.length) { try { await writeNews(msgs); } catch (e) { status('#st-plan', 'Stundenplan veröffentlicht, Pop-up-Meldung fehlgeschlagen: ' + errText(e), 'bad'); setConn(S.ok); return; } }
+    status('#st-plan', 'Veröffentlicht' + (msgs.length ? ' und ' + (msgs.length === 1 ? 'eine Meldung' : msgs.length + ' Meldungen') + ' verschickt' : '') + '. In etwa 1–2 Minuten sehen es alle in der App.', 'ok');
+  } catch (e) { status('#st-plan', errText(e), 'bad'); }
+  setConn(S.ok);
+});
+
 /* ---- Neuigkeiten ---- */
 function renderNews() {
   const ul = $('#list-news'), list = [...S.news].sort((a, b) => b.at.localeCompare(a.at));
@@ -399,9 +567,9 @@ async function delDoc(x, btn) {
   } catch (e) { status('#st-docs', errText(e), 'bad'); btn.disabled = false; }
 }
 
-renderTests(); renderDocs(); renderNews(); setConn(false);
+renderTests(); renderDocs(); renderNews(); renderPlan(); setConn(false);
 if (cfg().token && cfg().owner && cfg().repo) connect();
-window.addEventListener('beforeunload', e => { if (S.dirty) { e.preventDefault(); e.returnValue = ''; } });
+window.addEventListener('beforeunload', e => { if (S.dirty || S.planDirty) { e.preventDefault(); e.returnValue = ''; } });
 })();
 </script>
 </body>
