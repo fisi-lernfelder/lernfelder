@@ -928,6 +928,32 @@ html[data-tone="light"] .ex-bar-wrap{background:rgb(255 255 255 / .88)}
   .ex-note{width:88px;height:88px}.ex-note b{font-size:38px}
   .ex-pill{right:50%;transform:translateX(50%);bottom:calc(14px + env(safe-area-inset-bottom))}
 }
+/* Stundenplan */
+.plan-item{width:100%;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;align-items:center;text-align:left;padding:10px 12px;border-radius:16px;background:rgba(var(--hl),.04);border:1px solid rgba(var(--hl),.07);color:inherit;font:inherit;cursor:pointer;transition:border-color .2s,background .2s,box-shadow .2s}
+.plan-item:hover{border-color:rgba(var(--glow),.45)}
+.plan-item[aria-current="true"]{border-color:rgba(var(--glow),.85);background:linear-gradient(140deg,rgba(var(--glow),.16),rgba(var(--hl),.04));box-shadow:0 0 22px -8px rgba(var(--glow),.9)}
+.plan-item .pl-t{font:600 14px/1.2 var(--f-display);color:var(--ink)}
+.plan-item .pl-n{font-size:12px;line-height:1.35;color:var(--ink-dim);overflow-wrap:anywhere}
+.plan-item .pl-n b{color:#3ee6a5;font-weight:700;letter-spacing:.06em}
+.pl-legend{margin:0;font-size:12.5px;color:var(--ink-dim);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.pl-month{margin:6px 0 0;font:700 11px/1 var(--f-display);letter-spacing:.16em;text-transform:uppercase;color:var(--ink-faint)}
+.pl-list{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.pl-row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px 14px;align-items:center;padding:11px 14px;border-radius:14px;background:rgba(var(--hl),.04);border:1px solid rgba(var(--hl),.08)}
+.pl-d{font:600 13.5px/1 ui-monospace,Consolas,monospace;color:var(--ink-dim);min-width:68px}
+.pl-f{font-size:14.5px;line-height:1.3;color:var(--ink);font-weight:600;overflow-wrap:anywhere}
+.pl-tags{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.pl-on{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;font:800 11px/1 var(--f-display);letter-spacing:.14em;color:#04281b;background:#3ee6a5;box-shadow:0 0 16px -4px rgba(62,230,165,.85)}
+.pl-on::before{content:"";width:7px;height:7px;border-radius:50%;background:#04281b}
+.pl-test{display:inline-flex;align-items:center;padding:4px 9px;border-radius:999px;font:700 11px/1 var(--f-display);letter-spacing:.08em;color:var(--warn);border:1px solid var(--warn);background:rgba(255,180,84,.1)}
+.pl-today{display:inline-flex;align-items:center;padding:4px 9px;border-radius:999px;font:700 11px/1 var(--f-display);letter-spacing:.12em;color:var(--accent);border:1px solid rgba(var(--glow),.7)}
+.pl-row.online{border-color:rgba(62,230,165,.5);background:linear-gradient(140deg,rgba(62,230,165,.1),rgba(var(--hl),.03))}
+.pl-row.off .pl-f{color:var(--ink-dim);font-weight:500;font-style:italic}
+.pl-row.today{border-color:rgba(var(--glow),.9);box-shadow:0 0 22px -8px rgba(var(--glow),.9)}
+.pl-row.past{opacity:.5}
+.pl-empty{color:var(--ink-dim);font-size:14px}
+html[data-tone="light"] .plan-item .pl-n b{color:#0a7d52}
+html[data-tone="light"] .pl-row.online{border-color:rgba(10,125,82,.45);background:linear-gradient(140deg,rgba(10,125,82,.09),rgba(var(--hl),.03))}
+@media (max-width:720px){.pl-row{grid-template-columns:auto minmax(0,1fr);padding:10px 12px;gap:6px 12px}.pl-tags{grid-column:2;justify-content:flex-start}.pl-d{min-width:0}}
 small.abbr{display:block;margin:4px 0 2px;font-size:12px;line-height:1.45;color:var(--ink-faint)}
 small.abbr b{color:var(--accent);font-weight:600}
 p.core+small.abbr{margin:-4px 0 10px}
@@ -945,6 +971,7 @@ p.core+small.abbr{margin:-4px 0 10px}
   </header>
   <div id="view-lernen" class="lern">
       <aside class="glass panel" aria-labelledby="h-lf">
+        <button class="plan-item" id="plan-btn" type="button" aria-current="false"><span class="lf-badge">PLAN</span><span class="pl-t">Stundenplan</span><span class="pl-n" id="plan-next">Unterrichtstage im Überblick</span></button>
         <h2 id="h-lf">Lernfelder<span class="count" id="lf-total"></span></h2>
         <div class="nt" id="next-tests" hidden></div>
         <ul class="lf-list" id="lf-list"></ul>
@@ -974,7 +1001,7 @@ p.core+small.abbr{margin:-4px 0 10px}
         <div class="lf-body" id="lf-body" role="tabpanel"></div>
       </section>
     </div>
-  <p class="app-foot">Lernhilfe von Schülern für Schüler · Inhalte ohne Gewähr · Podcasts mit KI-Stimmen · funktioniert nach dem ersten Öffnen auch offline · <span id="app-ver">Version 2026.12.03-5</span></p>
+  <p class="app-foot">Lernhilfe von Schülern für Schüler · Inhalte ohne Gewähr · Podcasts mit KI-Stimmen · funktioniert nach dem ersten Öffnen auch offline · <span id="app-ver">Version 2026.12.04-1</span></p>
 </div>
 <div id="toasts" aria-live="polite"></div>
 <script>
@@ -1018,6 +1045,8 @@ function podSrc(id) { return 'podcasts/' + id + '.mp3'; }
 const I18N_EN = {
   // Kopf, Liste, allgemeine Bedienung
   'Lernfelder': 'Learning fields',
+  'Stundenplan': 'Timetable',
+  'Unterrichtstage im Überblick': 'Class days at a glance',
   'Lernfeld': 'Learning field',
   'Fachinformatiker Systemintegration': 'IT Specialist for System Integration',
   'Dein Fortschritt wird nur auf diesem Gerät gespeichert. Es wird nichts hochgeladen.': 'Your progress is stored on this device only. Nothing is uploaded.',
@@ -1300,7 +1329,8 @@ const L = {
   search: '', ktopic: '', qtopic: '', examOnly: false,
   itMode: store.get('la-itmode') === 'mix' ? 'mix' : 'grund', mixSize: [10, 20, 30].includes(Number(store.get('la-mixsize'))) ? Number(store.get('la-mixsize')) : 20,
   mixOff: (() => { try { const v = JSON.parse(store.get('la-mixoff') || '[]'); return Array.isArray(v) ? v : []; } catch (e) { return []; } })(),
-  deck: null, quiz: null
+  deck: null, quiz: null,
+  plan: store.get('la-plan') === '1'
 };
 if (!LERN.some(x => x.id === L.lf)) L.lf = 'lf1';
 const lfById = id => LERN.find(x => x.id === id);
@@ -1404,14 +1434,15 @@ function podInit() {
   window.addEventListener('pagehide', podSave);
 }
 /* Testtermine und Dokumente: gepflegt über die Adminzentrale, liegen als data/*.json neben der App */
-const SH = { tests: [], docs: [], news: [], loaded: false };
+const SH = { tests: [], docs: [], news: [], plan: [], loaded: false };
 const shToday = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
 const shDays = d => Math.round((new Date(d + 'T00:00:00') - new Date(shToday() + 'T00:00:00')) / 86400000);
 const shFmt = s => { const [y, m, d] = s.split('-'); return `${d}.${m}.${y}`; };
 const DOC_OK = /^docs\/[a-z0-9]+\/[a-z0-9-]+\.[a-z0-9]+$/;
 async function loadShared() {
   const get = async p => { try { const r = await fetch(p + '?t=' + Date.now(), { cache: 'no-store' }); return r.ok ? await r.json() : null; } catch (e) { return null; } };
-  const [t, d, nw] = await Promise.all([get('data/tests.json'), get('data/docs.json'), get('data/news.json')]);
+  const [t, d, nw, pl] = await Promise.all([get('data/tests.json'), get('data/docs.json'), get('data/news.json'), get('data/plan.json')]);
+  if (pl && Array.isArray(pl.plan)) SH.plan = pl.plan.filter(x => x && /^\d{4}-\d{2}-\d{2}$/.test(x.date || '') && typeof x.fach === 'string').sort((a, b) => a.date.localeCompare(b.date));
   if (nw && Array.isArray(nw.news)) SH.news = nw.news.filter(x => x && typeof x.title === 'string' && typeof x.at === 'string').slice(0, 40);
   if (t && Array.isArray(t.tests)) SH.tests = t.tests.filter(x => x && /^\d{4}-\d{2}-\d{2}$/.test(x.date || ''));
   if (d && Array.isArray(d.docs)) SH.docs = d.docs.filter(x => x && DOC_OK.test(x.file || ''));
@@ -1449,6 +1480,49 @@ function viewDocs(lf) {
         d.kind === 'image' ? h('img', { src: d.file, alt: '', loading: 'lazy' }) : h('span', { class: 'doc-ic', text: ext.slice(0, 4) }),
         h('span', { class: 'doc-t' }, h('b', { text: d.title || 'Dokument' }), h('small', { text: [ext, size(d.size), d.added ? shFmt(String(d.added).slice(0, 10)) : ''].filter(Boolean).join(' · ') })))); }))];
 }
+/* Stundenplan: eigene Kategorie über den Lernfeldern, Daten aus data/plan.json. „Serviceanfragen bearbeiten“ ist immer Online-Unterricht. */
+const planOnline = e => !!e.online || /serviceanfragen/i.test(e.fach || '');
+const planOff = e => /^urlaub$|^frei$|ferien/i.test(e.fach || '');
+const planFmt = s => { const [y, m, d] = s.split('-'); return `${d}.${m}.${y.slice(2)}`; };
+const PL_MONTHS_EN = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const PL_MONTHS = ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'];
+function renderPlanBtn() {
+  const btn = $('#plan-btn'); if (!btn) return;
+  btn.setAttribute('aria-current', String(L.plan));
+  if (!btn.dataset.bound) { btn.dataset.bound = '1'; btn.addEventListener('click', openPlan); }
+  const next = SH.plan.find(e => shDays(e.date) >= 0), box = $('#plan-next');
+  if (!next) { box.textContent = SH.plan.length ? T('Keine weiteren Termine eingetragen', 'No further dates') : T('Unterrichtstage im Überblick', 'Class days at a glance'); return; }
+  const n = shDays(next.date);
+  box.replaceChildren(`${n === 0 ? T('Heute', 'Today') : n === 1 ? T('Morgen', 'Tomorrow') : planFmt(next.date)} · ${next.fach}`, planOnline(next) ? ' · ' : '', planOnline(next) ? h('b', { text: 'ONLINE' }) : null);
+}
+function openPlan() {
+  if (L.plan) return;
+  L.plan = true; store.set('la-plan', '1');
+  renderLern();
+  if (window.matchMedia('(max-width:720px)').matches) { const t = $('#lf-title'); if (t) t.closest('section').scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+}
+function viewPlan() {
+  if (!SH.plan.length) return [h('p', { class: 'pl-empty', text: T('Der Stundenplan wird geladen …', 'Loading timetable …') })];
+  const out = [h('p', { class: 'pl-legend' }, h('span', { class: 'pl-on', text: 'ONLINE' }), h('span', { text: T('= Online-Unterricht (Serviceanfragen bearbeiten ist immer online)', '= online class (Serviceanfragen bearbeiten is always online)') }))];
+  let month = '', list = null;
+  for (const e of SH.plan) {
+    const key = e.date.slice(0, 7);
+    if (key !== month) {
+      month = key;
+      out.push(h('h3', { class: 'pl-month', text: `${(LANG === 'en' ? PL_MONTHS_EN : PL_MONTHS)[Number(key.slice(5, 7)) - 1]} ${key.slice(0, 4)}` }));
+      list = h('ul', { class: 'pl-list' }); out.push(list);
+    }
+    const n = shDays(e.date), on = planOnline(e);
+    list.append(h('li', { class: 'pl-row' + (on ? ' online' : '') + (planOff(e) ? ' off' : '') + (n === 0 ? ' today' : n < 0 ? ' past' : '') },
+      h('span', { class: 'pl-d', text: planFmt(e.date) }),
+      h('span', { class: 'pl-f', text: e.fach }),
+      (on || e.test || n === 0) ? h('span', { class: 'pl-tags' },
+        n === 0 ? h('span', { class: 'pl-today', text: T('HEUTE', 'TODAY') }) : null,
+        e.test ? h('span', { class: 'pl-test', text: String(e.test) }) : null,
+        on ? h('span', { class: 'pl-on', text: 'ONLINE' }) : null) : null));
+  }
+  return out;
+}
 function renderLern(force) {
   if (!$('#lf-list')) return;
   ensureShared(); renderNextTests(); renderSheets();
@@ -1458,11 +1532,19 @@ function renderLern(force) {
     const has = lfHas(lf), st = lfStats(lf);
     const mastery = lf.cards.length ? pct(st.sure, st.n) : (st.rate || 0);
     const meta = !has ? 'Inhalt folgt' : lf.cards.length ? `${lf.cards.length} Karten · ${lf.quiz.length} Fragen` : lf.id === 'it' ? `${lf.quiz.length} Fragen · Gesamtprüfung ${mixStats().all}` : `${lf.quiz.length} Fragen`;
-    return h('li', {}, h('button', { class: 'lf-item' + (has ? '' : ' off'), type: 'button', 'aria-current': String(lf.id === L.lf), disabled: !has, title: has ? null : 'Inhalt folgt', onclick: () => { if (has) selectLf(lf.id); } },
+    return h('li', {}, h('button', { class: 'lf-item' + (has ? '' : ' off'), type: 'button', 'aria-current': String(!L.plan && lf.id === L.lf), disabled: !has, title: has ? null : 'Inhalt folgt', onclick: () => { if (has) selectLf(lf.id); } },
       h('span', { class: 'lf-badge', text: lf.nr }),
       h('span', { class: 'lf-t', text: lf.title }),
       h('span', { class: 'lf-m' }, h('span', { text: meta }), has ? h('span', { class: 'meter', title: `${mastery} %` }, h('i', { style: { width: mastery + '%' } })) : null), testPill(lf.id)));
   }));
+  renderPlanBtn();
+  if (L.plan) {
+    $('#lf-nr').textContent = 'PLAN'; $('#lf-title').textContent = T('Stundenplan', 'Timetable');
+    renderPod(null);
+    $('#lf-tabs').hidden = true; $('#lf-stats').hidden = true;
+    $('#lf-body').replaceChildren(...viewPlan());
+    return;
+  }
   const lf = lfById(L.lf);
   const mixView = lf.id === 'it' && L.itMode === 'mix' && L.tab === 'quiz';
   $('#lf-nr').textContent = lf.nr; $('#lf-title').textContent = mixView ? 'Gesamtprüfung · alle Lernfelder gemischt' : lf.title;
@@ -1485,6 +1567,7 @@ function renderLern(force) {
   renderLfBody(force);
 }
 function selectLf(id) {
+  if (L.plan) { L.plan = false; store.set('la-plan', ''); if (L.lf === id) { renderLern(); return; } }
   if (L.lf === id) return;
   L.lf = id; store.set('la-lf', id);
   L.search = ''; L.ktopic = ''; L.qtopic = ''; L.deck = null;
@@ -1492,7 +1575,7 @@ function selectLf(id) {
   if (RK_LF[id]) { R.mod = RK_LF[id]; R.type = ''; rkReset(); }
   renderLern();
 }
-function setLtab(t) { L.tab = t; store.set('la-ltab', t); renderLern(); }
+function setLtab(t) { if (L.plan) { L.plan = false; store.set('la-plan', ''); } L.tab = t; store.set('la-ltab', t); renderLern(); }
 function renderLfBody(force) {
   const lf = lfById(L.lf), body = $('#lf-body');
   if (L.tab === 'rechnen' && lfHas(lf) && RK_LF[lf.id]) {
@@ -1903,7 +1986,7 @@ function viewSheetTab(lf) {
     h('p', { class: 'hint sheet-tip', text: 'Auf breiten Bildschirmen stehen die Spickzettel dauerhaft links und rechts neben dem Fenster.' })];
 }
 
-const NEWS_BUILD = {"v": "2026.12.03-5", "at": "2026-12-03T20:30:00Z", "title": "Update: Suche, Prüfungsmodus und Neuigkeiten", "items": ["Globale Suche oben rechts (Taste /): findet Abkürzungen, Lernstoff, Karteikarten und Quizfragen in allen Lernfeldern.", "Prüfungsmodus im Quiz: 40 Fragen in 30 Minuten, Note nach IHK-Schlüssel.", "LF 3: jede Quizfrage erklärt jetzt, warum deine Antwort falsch ist und warum die richtige stimmt.", "Neuigkeiten wie dieses Fenster: neue Termine, Terminänderungen, neue Dokumente und Updates."], "title_en": "Update: search, exam mode and news", "items_en": ["Global search at the top right (key /): finds abbreviations, material, flashcards and quiz questions in all learning fields.", "Exam mode in the quiz: 40 questions in 30 minutes, graded on the IHK scale.", "LF 3: every quiz question now explains why your answer is wrong and why the correct one is right.", "News like this window: new dates, date changes, new documents and updates."]};
+const NEWS_BUILD = {"v": "2026.12.04-1", "at": "2026-12-04T15:30:00Z", "title": "Update: Stundenplan", "items": ["Neue Kategorie Stundenplan über den Lernfeldern: alle Unterrichtstage mit Datum und Fach.", "Online-Unterricht ist grün mit ONLINE markiert, Testtage und der heutige Tag sind hervorgehoben."], "title_en": "Update: timetable", "items_en": ["New Timetable category above the learning fields: every class day with date and subject.", "Online classes are marked green with ONLINE; test days and today are highlighted."]};
 /* ================= Gemeinsam: Overlay mit Unschärfe ================= */
 const ICO = {
   search: '<svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
@@ -2578,6 +2661,7 @@ function viewVerlauf(lf) {
 }
 function lernKeys(e) {
   if (document.documentElement.dataset.view !== 'lernen') return;
+  if (L.plan) return;
   if (!e.defaultPrevented && rkKeys(e)) return;
   const tg = e.target; if (tg && (tg.tagName === 'INPUT' || tg.tagName === 'SELECT' || tg.tagName === 'TEXTAREA' || tg.tagName === 'BUTTON' || tg.isContentEditable)) return;
   if (document.querySelector('dialog[open]')) return;
@@ -3292,7 +3376,7 @@ document.addEventListener('keydown', lernKeys);
 </script>
 <script>
 /* App-Version und Update-Hinweis */
-const APP_VERSION = '2026.12.03-5';
+const APP_VERSION = '2026.12.04-1';
 (function () {
   if ('serviceWorker' in navigator) {
     navigator.serviceWorker.register('sw.js').catch(() => {});
