@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-iSzmiv1aWldjaP9rCnfmKRIa2ncnEBolIJp8tbnF7lU=' 'sha256-B6hrTg1B8Q2Wb6wSS6IuK4o5T09rnImSjP2vHtcWhHQ='; font-src data:; img-src 'self' data: blob:; media-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-HJW3+sY4RoxDYkmQATWXCHitJFtQfeHO4jxP+ss1ArA=' 'sha256-96MZPgwnrSU0aYmDN3wtm+Czzd5XyAQ6GOGYbHj5Zvo='; font-src data:; img-src 'self' data: blob:; media-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; form-action 'none'; base-uri 'none'">
 <title>Lernfelder · FISI</title>
 <meta name="theme-color" content="#040a12">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -1151,6 +1151,25 @@ html[data-tone="light"] .vz-card{background:linear-gradient(140deg,rgb(255 255 2
   #print-root h3,#print-root h4{break-after:avoid;margin:4mm 0 1.5mm}
   #print-root tr,#print-root li{break-inside:avoid}
 }
+/* Neuigkeiten-Fenster: größer und besser lesbar */
+.nw-ov{background:rgba(var(--lo),.55)}
+.nw-card{width:min(700px,100%);max-height:min(820px,90vh);padding:26px 28px 22px;border-radius:28px;background:linear-gradient(140deg,rgba(var(--hl),.10),rgba(var(--hl),.03)),color-mix(in srgb,var(--bg) 95%,transparent)}
+.nw-head{gap:14px;margin-bottom:18px}
+.nw-ico{width:42px;height:42px;border-radius:13px}
+.nw-head h3{font-size:22px}
+.nw-n{font-size:13px;padding:6px 11px}
+.nw-list{gap:12px}
+.nw-item{padding:18px 20px;border-radius:18px;border-left-width:4px}
+.nw-meta{font-size:12.5px;margin-bottom:10px}
+.nw-kind{font-size:12px}
+.nw-item b{font-size:19px;line-height:1.35}
+.nw-item p,.nw-item ul{font-size:16px;line-height:1.6;color:var(--ink)}
+.nw-item p{margin-top:8px}
+.nw-item ul{margin-top:10px;padding-left:22px;display:grid;gap:8px}
+.nw-item li strong{color:var(--ink);font-weight:700}
+.nw-foot{margin-top:18px}
+.nw-close{min-width:180px;padding:13px 20px;font-size:15px}
+@media (max-width:720px){.nw-card{padding:20px 16px 16px;max-height:92vh}.nw-head h3{font-size:19px}.nw-item{padding:15px 15px}.nw-item b{font-size:17px}.nw-item p,.nw-item ul{font-size:15.5px}}
 </style>
 </head>
 <body>
@@ -3027,7 +3046,7 @@ function nwShow(items, lock) {
       h('div', { class: 'nw-meta' }, h('span', { class: 'nw-kind', text: NW_KIND[n.kind] || 'Info' }), n.lf && lfById(n.lf) ? h('span', { class: 'nw-lf', 'data-noi18n': '', text: lfById(n.lf).nr }) : null, h('time', { text: fmt.format(new Date(n.at)) })),
       h('b', { 'data-noi18n': '', text: n.title }),
       n.text ? h('p', { 'data-noi18n': '', text: n.text }) : null,
-      n.list ? h('ul', { 'data-noi18n': '' }, ...n.list.map(x => h('li', { text: x }))) : null))),
+      n.list ? h('ul', { 'data-noi18n': '' }, ...n.list.map(x => { const m = /^([^:]{2,40}):\s(.+)$/s.exec(x); return m ? h('li', {}, h('strong', { text: m[1] + ':' }), ' ' + m[2]) : h('li', { text: x }); })) : null))),
     h('div', { class: 'nw-foot' }, btn));
   ov.append(card);
   ov.addEventListener('pointerdown', e => { if (e.target === ov) close(); });
@@ -4047,7 +4066,7 @@ document.addEventListener('keydown', lernKeys);
 </script>
 <script>
 /* App-Version und Update-Hinweis */
-const APP_VERSION = '2026.12.08-1';
+const APP_VERSION = '2026.12.08-2';
 (function () {
   if ('serviceWorker' in navigator) {
     navigator.serviceWorker.register('sw.js').catch(() => {});
