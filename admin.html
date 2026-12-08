@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex, nofollow">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self' data:; connect-src https://api.github.com; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-SekpUU/Alfs82mzMjZ3vJGLen6blKrr/kRy+4JSSbeU='; img-src 'self' data:; connect-src https://api.github.com; form-action 'none'; base-uri 'none'">
 <meta name="theme-color" content="#040a12">
 <title>Adminzentrale · Lernfelder</title>
 <link rel="icon" type="image/png" href="icons/icon-192.png">
@@ -83,6 +83,22 @@ ul.list li.editing{border-color:rgba(90,209,230,.6);background:rgba(90,209,230,.
 .pnote{font-size:12.5px;color:var(--ink-faint);margin:10px 0 0}
 @media (max-width:820px){.prow{grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"d w x" "f f f" "o h h"}.prow .p-date{grid-area:d;width:165px}.prow .wd{grid-area:w;text-align:left}.prow .p-del{grid-area:x}.prow .p-fach{grid-area:f}.prow .onl{grid-area:o;justify-self:start}.prow .p-hint{grid-area:h}}
 @media (max-width:820px){.grid{grid-template-columns:1fr}.row,.row.three{grid-template-columns:1fr}}
+/* Upload-Prüfung */
+.chk{margin-top:12px;padding:12px 14px;border-radius:16px;border:1px solid rgba(255,255,255,.1);background:rgba(0,0,0,.22);font-size:13.5px}
+.chk[hidden]{display:none}
+.chk.ok{border-color:rgba(126,232,162,.45)}.chk.warn{border-color:rgba(255,180,84,.5)}.chk.bad{border-color:rgba(255,122,138,.6);background:rgba(255,122,138,.07)}
+.chk b.t{display:block;font-size:14px;margin-bottom:6px}
+.chk.ok b.t{color:var(--ok)}.chk.warn b.t{color:var(--warn)}.chk.bad b.t{color:var(--bad)}
+.chk ul{margin:0;padding-left:18px;color:var(--ink-dim)}
+.chk li{margin:3px 0}
+.chk li.fix{color:var(--ok)}.chk li.w{color:#ffd9a8}.chk li.b{color:#ffc2ca}
+.chk .check{margin-top:10px}
+.tokexp{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-top:12px}
+.tokexp .field{max-width:200px}
+.banner{margin:0 0 18px;padding:12px 16px;border-radius:18px;font-size:14px}
+.banner[hidden]{display:none}
+.banner.warn{border:1px solid rgba(255,180,84,.5);background:rgba(255,180,84,.1);color:#ffd9a8}
+.banner.bad{border:1px solid rgba(255,122,138,.6);background:rgba(255,122,138,.1);color:#ffc2ca}
 </style>
 </head>
 <body>
@@ -92,6 +108,7 @@ ul.list li.editing{border-color:rgba(90,209,230,.6);background:rgba(90,209,230,.
     <div><strong>Adminzentrale</strong><span>Testtermine, Stundenplan und Dokumente der Lern-App pflegen</span></div>
     <span class="pill push" id="conn">nicht verbunden</span>
   </header>
+  <div class="banner" id="tok-banner" role="status" hidden></div>
 
   <div class="grid">
     <section class="glass panel full" aria-labelledby="h-conn">
@@ -106,7 +123,11 @@ ul.list li.editing{border-color:rgba(90,209,230,.6);background:rgba(90,209,230,.
         <button class="btn" type="button" id="btn-forget">Schlüssel auf diesem Gerät löschen</button>
         <span class="status" id="st-conn"></span>
       </div>
-      <p class="hint">Der Schlüssel wird nur in diesem Browser auf diesem Gerät gespeichert, nie in der App oder im Repository. Ohne Schlüssel kann hier niemand etwas ändern.</p>
+      <div class="tokexp">
+        <div><label for="tok-exp">Schlüssel gültig bis</label><input class="field" id="tok-exp" type="date"></div>
+        <span class="pill" id="tok-exp-st">Ablaufdatum unbekannt</span>
+      </div>
+      <p class="hint">Der Schlüssel wird nur in diesem Browser auf diesem Gerät gespeichert, nie in der App oder im Repository. Ohne Schlüssel kann hier niemand etwas ändern. Das Ablaufdatum findest du auf GitHub unter Settings → Developer settings → Fine-grained tokens; 14 Tage vorher erinnert dich diese Seite.</p>
       <details>
         <summary>So erstellst du den Schlüssel (einmalig, kostenlos)</summary>
         <ol>
@@ -156,6 +177,13 @@ ul.list li.editing{border-color:rgba(90,209,230,.6);background:rgba(90,209,230,.
       </div>
       <div><label for="d-file">Datei (PDF, Bild, Word, PowerPoint, Excel, Text · max. 25 MB)</label>
         <input class="field" id="d-file" type="file" accept=".pdf,.png,.jpg,.jpeg,.webp,.gif,.docx,.pptx,.xlsx,.txt,.md"></div>
+      <div class="chk" id="d-check" hidden></div>
+      <details>
+        <summary>Eigene Warnbegriffe (nur auf diesem Gerät)</summary>
+        <p class="pnote">Namen, Benutzernamen oder Orte, die nie in einem Dokument stehen dürfen, mit Komma getrennt – z. B. Vor- und Nachname, Windows-Benutzername, Wohnort. Sie werden nur in diesem Browser gespeichert, nie im Repository.</p>
+        <div class="inl" style="margin-top:8px"><input class="field" id="d-warn" type="password" autocomplete="off" spellcheck="false" placeholder="Begriff 1, Begriff 2, …"><button class="btn" type="button" id="d-warn-save">Speichern</button></div>
+        <span class="status" id="st-warn"></span>
+      </details>
       <div class="actions">
         <button class="btn primary" type="button" id="d-upload" disabled>Hochladen</button>
         <span class="status" id="st-docs"></span>
@@ -247,6 +275,7 @@ async function gh(method, path, body) {
     method, headers: { Authorization: 'Bearer ' + c.token, Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28', ...(body ? { 'Content-Type': 'application/json' } : {}) },
     body: body ? JSON.stringify(body) : undefined, cache: 'no-store' });
   let data = null; try { data = await r.json(); } catch (e) {}
+  try { const ex = r.headers.get('github-authentication-token-expiration'); if (ex) tokExpFromHeader(ex); } catch (e) {}
   if (!r.ok) { const err = new Error((data && data.message) || ('HTTP ' + r.status)); err.status = r.status; throw err; }
   return data;
 }
@@ -269,11 +298,11 @@ async function writeNews(add, removeIds) {
   await writeJson(NEWS, { updated: new Date().toISOString(), news: list }, cur.sha, add && add.length ? 'Neuigkeit: ' + add[0].title : 'Neuigkeit entfernt');
   S.news = list; renderNews();
 }
-const errText = e => e.status === 401 ? 'Schlüssel ungültig oder abgelaufen.' : e.status === 403 ? 'Keine Schreibrechte. Prüfe beim Token „Contents: Read and write“.' : e.status === 404 ? 'Repository nicht gefunden oder Token hat keinen Zugriff darauf.' : e.status === 409 ? 'Inzwischen geändert. Bitte neu verbinden und noch einmal versuchen.' : (e.message || 'Unbekannter Fehler');
+const errText = e => e.status === 401 ? 'Schlüssel ungültig oder abgelaufen. Prüfe das Ablaufdatum.' : e.status === 403 ? 'Keine Schreibrechte. Prüfe beim Token „Contents: Read and write“.' : e.status === 404 ? 'Repository nicht gefunden oder Token hat keinen Zugriff darauf.' : e.status === 409 ? 'Inzwischen geändert. Bitte neu verbinden und noch einmal versuchen.' : (e.message || 'Unbekannter Fehler');
 
 function setConn(on) {
   S.ok = on; const p = $('#conn'); p.textContent = on ? 'verbunden' : 'nicht verbunden'; p.className = 'pill push ' + (on ? 'on' : 'off');
-  $('#t-save').disabled = !on || !S.dirty; $('#d-upload').disabled = !on; $('#n-save').disabled = !on; $('#p-save').disabled = !on || !S.planDirty;
+  $('#t-save').disabled = !on || !S.dirty; $('#d-upload').disabled = !on || !ckReady(); $('#n-save').disabled = !on; $('#p-save').disabled = !on || !S.planDirty;
 }
 async function connect() {
   const c = cfg();
@@ -293,8 +322,20 @@ async function connect() {
     status('#st-conn', 'Verbunden mit ' + c.owner + '/' + c.repo + '.', 'ok');
   } catch (e) { setConn(false); status('#st-conn', errText(e), 'bad'); }
 }
+/* ---- Ablauf des GitHub-Schlüssels ---- */
+function tokExpFromHeader(v) { const m = /^(\d{4}-\d{2}-\d{2})/.exec(String(v)); if (m && LS.get('la-admin-token-exp') !== m[1]) { LS.set('la-admin-token-exp', m[1]); $('#tok-exp').value = m[1]; tokExpPaint(); } }
+function tokExpPaint() {
+  const v = LS.get('la-admin-token-exp'), st = $('#tok-exp-st'), b = $('#tok-banner');
+  if (!v) { st.textContent = 'Ablaufdatum unbekannt'; st.className = 'pill'; b.hidden = true; return; }
+  const d = Math.round((new Date(v + 'T00:00:00') - new Date(today() + 'T00:00:00')) / 86400000);
+  const when = fmtDate(v);
+  if (d < 0) { st.textContent = 'abgelaufen'; st.className = 'pill off'; b.className = 'banner bad'; b.textContent = `Dein GitHub-Schlüssel ist seit ${when} abgelaufen. Erstelle auf GitHub einen neuen (Anleitung unten) und trag ihn hier ein.`; b.hidden = false; }
+  else if (d <= 14) { st.textContent = d === 0 ? 'läuft heute ab' : `noch ${d} Tag${d === 1 ? '' : 'e'}`; st.className = 'pill off'; b.className = 'banner warn'; b.textContent = `Dein GitHub-Schlüssel läuft am ${when} ab (${d === 0 ? 'heute' : 'in ' + d + ' Tag' + (d === 1 ? '' : 'en')}). Erneuere ihn rechtzeitig, sonst kannst du keine Termine oder Dokumente mehr veröffentlichen.`; b.hidden = false; }
+  else { st.textContent = `gültig bis ${when}`; st.className = 'pill on'; b.hidden = true; }
+}
+$('#tok-exp').addEventListener('change', () => { const v = $('#tok-exp').value; if (v) LS.set('la-admin-token-exp', v); else LS.del('la-admin-token-exp'); tokExpPaint(); });
 $('#btn-connect').addEventListener('click', connect);
-$('#btn-forget').addEventListener('click', () => { LS.del('la-admin-token'); $('#token').value = ''; setConn(false); status('#st-conn', 'Schlüssel auf diesem Gerät gelöscht.', 'ok'); });
+$('#btn-forget').addEventListener('click', () => { LS.del('la-admin-token'); LS.del('la-admin-token-exp'); $('#tok-exp').value = ''; tokExpPaint(); $('#token').value = ''; setConn(false); status('#st-conn', 'Schlüssel auf diesem Gerät gelöscht.', 'ok'); });
 
 /* ---- Testtermine ---- */
 const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
@@ -532,6 +573,164 @@ function renderDocs() {
     el('button', { class: 'btn small danger', type: 'button', text: 'Löschen', onclick: e => delDoc(x, e.currentTarget) }))) : [el('li', { class: 'empty', text: 'Noch keine Dokumente.' })]));
   if (!list.length) ul.firstChild.style.display = 'block';
 }
+/* ---- Upload-Prüfung: Metadaten entfernen bzw. warnen, alles lokal im Browser ---- */
+const CK = { file: null, blob: null, level: 'none', running: false, token: 0 };
+const warnTerms = () => (LS.get('la-admin-warn') || '').split(',').map(x => x.trim()).filter(x => x.length >= 3);
+$('#d-warn').value = LS.get('la-admin-warn') || '';
+$('#d-warn-save').addEventListener('click', () => { LS.set('la-admin-warn', $('#d-warn').value.trim()); status('#st-warn', 'Gespeichert (nur auf diesem Gerät).', 'ok'); if (CK.file) runCheck(CK.file); });
+const u8str = u8 => { let s = ''; for (let i = 0; i < u8.length; i += 0x8000) s += String.fromCharCode.apply(null, u8.subarray(i, i + 0x8000)); return s; };
+const utf8 = u8 => new TextDecoder('utf-8', { fatal: false }).decode(u8);
+const xmlUnesc = s => s.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&amp;/g, '&');
+const xmlText = x => xmlUnesc(x.replace(/<w:tab\/>|<a:br\/>|<\/w:p>|<\/a:p>/g, ' ').replace(/<[^>]+>/g, '')).replace(/\s+/g, ' ');
+const EX_OK = /(@|\.)(example\.(com|org|net)|example|muster[a-z-]*\.(de|com)|test)$/i;
+function scanText(text, out, where) {
+  const t = String(text || '');
+  for (const w of warnTerms()) { const rx = new RegExp(w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i'); if (rx.test(t)) out.push({ lvl: 'b', msg: `Warnbegriff „${w}“ gefunden${where ? ' (' + where + ')' : ''}.` }); }
+  const mails = [...new Set((t.match(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g) || []).filter(m => !EX_OK.test(m)))];
+  if (mails.length) out.push({ lvl: 'w', msg: `E-Mail-Adresse${mails.length > 1 ? 'n' : ''}${where ? ' (' + where + ')' : ''}: ${mails.slice(0, 3).join(', ')}${mails.length > 3 ? ' …' : ''}` });
+  const phones = t.match(/(?:\+49|0049)[\s/-]?\d{2,5}[\s/-]?\d{3,}[\s/-]?\d{0,6}|\b01[5-7]\d[\s/-]?\d{3,4}[\s/-]?\d{3,5}\b/g);
+  if (phones) out.push({ lvl: 'w', msg: `Mögliche Telefonnummer${where ? ' (' + where + ')' : ''}: ${phones[0]}` });
+  if (/\bDE\d{2}(?:\s?\d{4}){4}\s?\d{2}\b/.test(t)) out.push({ lvl: 'w', msg: `Mögliche IBAN${where ? ' (' + where + ')' : ''} – nur hochladen, wenn es eine Beispiel-IBAN ist.` });
+  const path = t.match(/[A-Za-z]:\\(?:Users|Benutzer)\\[^\\\s"<>]+/i) || t.match(/\/(?:Users|home)\/[A-Za-z0-9._-]+/);
+  if (path) out.push({ lvl: 'w', msg: `Dateipfad mit Benutzername${where ? ' (' + where + ')' : ''}: ${path[0]}` });
+}
+/* ZIP lesen/schreiben (für .docx/.pptx/.xlsx) */
+const CRC = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+const crc32 = u8 => { let c = 0xFFFFFFFF; for (let i = 0; i < u8.length; i++) c = CRC[(c ^ u8[i]) & 0xFF] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; };
+function zipRead(buf) {
+  const u8 = new Uint8Array(buf), dv = new DataView(buf);
+  let e = -1; for (let i = u8.length - 22; i >= Math.max(0, u8.length - 65557); i--) if (dv.getUint32(i, true) === 0x06054b50) { e = i; break; }
+  if (e < 0) throw new Error('Keine gültige Office-Datei (ZIP).');
+  const n = dv.getUint16(e + 10, true); let p = dv.getUint32(e + 16, true); const out = [];
+  for (let k = 0; k < n; k++) {
+    if (dv.getUint32(p, true) !== 0x02014b50) throw new Error('Office-Datei beschädigt.');
+    const method = dv.getUint16(p + 10, true), crc = dv.getUint32(p + 16, true), csize = dv.getUint32(p + 20, true), size = dv.getUint32(p + 24, true);
+    const nl = dv.getUint16(p + 28, true), xl = dv.getUint16(p + 30, true), cl = dv.getUint16(p + 32, true), lho = dv.getUint32(p + 42, true);
+    const nameB = u8.slice(p + 46, p + 46 + nl), name = utf8(nameB);
+    const lnl = dv.getUint16(lho + 26, true), lxl = dv.getUint16(lho + 28, true), start = lho + 30 + lnl + lxl;
+    out.push({ name, nameB, method, crc, csize, size, data: u8.subarray(start, start + csize) });
+    p += 46 + nl + xl + cl;
+  }
+  return out;
+}
+async function zipGet(ent) {
+  if (ent.method === 0) return ent.data;
+  if (ent.method !== 8) throw new Error('Unbekannte Kompression.');
+  const ds = new Blob([ent.data]).stream().pipeThrough(new DecompressionStream('deflate-raw'));
+  return new Uint8Array(await new Response(ds).arrayBuffer());
+}
+function zipWrite(ents) {
+  const parts = [], cen = []; let off = 0;
+  const le = (n, b) => { const a = new Uint8Array(b); for (let i = 0; i < b; i++) a[i] = (n >>> (8 * i)) & 0xFF; return a; };
+  for (const e of ents) {
+    const loc = [le(0x04034b50, 4), le(20, 2), le(0x0800, 2), le(e.method, 2), le(0, 2), le(0x21, 2), le(e.crc, 4), le(e.csize, 4), le(e.size, 4), le(e.nameB.length, 2), le(0, 2), e.nameB, e.data];
+    const len = loc.reduce((a, x) => a + x.length, 0); parts.push(...loc);
+    cen.push(le(0x02014b50, 4), le(20, 2), le(20, 2), le(0x0800, 2), le(e.method, 2), le(0, 2), le(0x21, 2), le(e.crc, 4), le(e.csize, 4), le(e.size, 4), le(e.nameB.length, 2), le(0, 2), le(0, 2), le(0, 2), le(0, 2), le(0, 4), le(off, 4), e.nameB);
+    off += len;
+  }
+  const cl = cen.reduce((a, x) => a + x.length, 0);
+  return new Blob([...parts, ...cen, le(0x06054b50, 4), le(0, 2), le(0, 2), le(ents.length, 2), le(ents.length, 2), le(cl, 4), le(off, 4), le(0, 2)]);
+}
+async function checkOffice(file, out) {
+  const ents = zipRead(await file.arrayBuffer()); let changed = false;
+  const get = n => ents.find(e => e.name === n);
+  const clean = async (n, rx, label) => {
+    const e = get(n); if (!e) return;
+    let x = utf8(await zipGet(e)); const found = [];
+    x = x.replace(rx, (m, open, tag, val, close) => { const v = xmlUnesc(val).trim(); if (v) found.push(v); return open + close; });
+    if (found.length) { scanText(found.join(' '), out, label); out.push({ lvl: 'fix', msg: `${label} entfernt: ${found.join(', ')}` }); const nb = new TextEncoder().encode(x); Object.assign(e, { data: nb, method: 0, size: nb.length, csize: nb.length, crc: crc32(nb) }); changed = true; }
+  };
+  await clean('docProps/core.xml', /(<(dc:creator|cp:lastModifiedBy|cp:keywords|dc:description|cp:category)\b[^>]*?(?<!\/)>)([\s\S]*?)(<\/\2>)/g, 'Autor/Bearbeiter in den Dokumenteigenschaften');
+  await clean('docProps/app.xml', /(<(Company|Manager|HyperlinkBase)\b[^>]*?(?<!\/)>)([\s\S]*?)(<\/\2>)/g, 'Firma/Manager in den Dokumenteigenschaften');
+  if (get('docProps/custom.xml')) out.push({ lvl: 'w', msg: 'Benutzerdefinierte Dokumenteigenschaften vorhanden – in Office unter Datei → Informationen prüfen.' });
+  const authors = new Set();
+  for (const e of ents) {
+    if (!/\.xml$/.test(e.name) || e.size > 15e6) continue;
+    const isBody = /^(word\/(document|footnotes|endnotes|header\d*|footer\d*)|ppt\/(slides\/slide\d+|notesSlides\/notesSlide\d+)|xl\/sharedStrings)\.xml$/.test(e.name);
+    const isMeta = /^(word\/(comments|people)|ppt\/(comments\/|commentAuthors)|xl\/(comments\d*|threadedComments\/|persons\/))/.test(e.name);
+    if (!isBody && !isMeta) continue;
+    const x = utf8(await zipGet(e));
+    for (const m of x.matchAll(/\b(?:w:author|author|w15:author|name|displayName)="([^"]+)"/g)) if (isMeta || /w:author/.test(m[0])) authors.add(xmlUnesc(m[1]));
+    if (isMeta && /comment/i.test(e.name)) out.push({ lvl: 'w', msg: 'Das Dokument enthält Kommentare – vor dem Hochladen in Office löschen.' });
+    if (isBody) { if (/<w:(ins|del) /.test(x)) out.push({ lvl: 'w', msg: 'Nachverfolgte Änderungen vorhanden – in Word „Alle annehmen“ und Nachverfolgung ausschalten.' }); scanText(xmlText(x), out, 'Text'); }
+  }
+  if (authors.size) { const a = [...authors].slice(0, 5); out.push({ lvl: 'w', msg: `Personennamen bei Kommentaren/Änderungen: ${a.join(', ')}` }); scanText(a.join(' '), out, 'Kommentar-Autoren'); }
+  return changed ? zipWrite(ents) : null;
+}
+function pdfStr(raw) {
+  if (raw[0] === '<') { const hx = raw.slice(1, -1).replace(/\s/g, ''); const b = []; for (let i = 0; i + 1 < hx.length; i += 2) b.push(parseInt(hx.substr(i, 2), 16)); return b[0] === 0xFE && b[1] === 0xFF ? new TextDecoder('utf-16be').decode(new Uint8Array(b.slice(2))) : String.fromCharCode(...b); }
+  let s = raw.slice(1, -1).replace(/\\([nrtbf()\\]|[0-7]{1,3})/g, (m, c) => ({ n: '\n', r: '\r', t: '\t', b: '\b', f: '\f', '(': '(', ')': ')', '\\': '\\' })[c] ?? String.fromCharCode(parseInt(c, 8)));
+  if (s.charCodeAt(0) === 0xFE && s.charCodeAt(1) === 0xFF) { const b = []; for (let i = 2; i < s.length; i++) b.push(s.charCodeAt(i) & 0xFF); s = new TextDecoder('utf-16be').decode(new Uint8Array(b)); }
+  return s;
+}
+async function checkPdf(file, out) {
+  const raw = u8str(new Uint8Array(await file.arrayBuffer()));
+  if (!raw.startsWith('%PDF')) { out.push({ lvl: 'b', msg: 'Die Datei ist kein gültiges PDF.' }); return null; }
+  const meta = [];
+  for (const k of ['Author', 'Title', 'Subject', 'Keywords', 'Creator']) {
+    const rx = new RegExp('/' + k + '\\s*(\\((?:\\\\.|[^\\\\)])*\\)|<[0-9A-Fa-f\\s]*>)', 'g');
+    for (const m of raw.matchAll(rx)) { const v = pdfStr(m[1]).trim(); if (v) meta.push([k, v]); }
+  }
+  for (const m of raw.matchAll(/<(dc:creator|pdf:Author|xmp:CreatorTool)>([\s\S]{0,400}?)<\/\1>/g)) { const v = xmlText(m[2]).trim(); if (v) meta.push([m[1] === 'dc:creator' || m[1] === 'pdf:Author' ? 'Author' : 'Creator', v]); }
+  const author = [...new Set(meta.filter(m => m[0] === 'Author').map(m => m[1]))];
+  if (author.length) out.push({ lvl: 'w', msg: `PDF enthält einen Autor: ${author.join(', ')}. Ein PDF kann hier nicht sicher bereinigt werden – Autor in der Quelldatei leeren und neu exportieren.` });
+  scanText(meta.map(m => m[1]).join(' '), out, 'PDF-Eigenschaften');
+  scanText(raw.replace(/[^\x20-\x7E\xA0-\xFF]+/g, ' '), out, 'PDF-Inhalt');
+  out.push({ lvl: 'i', msg: 'Komprimierter Text im PDF lässt sich hier nicht vollständig durchsuchen – kurz selbst gegenlesen.' });
+  return null;
+}
+function imgMeta(u8, ext) {
+  const found = [];
+  if (ext === 'jpg' || ext === 'jpeg') { let p = 2; while (p + 4 < u8.length && u8[p] === 0xFF) { const m = u8[p + 1], len = (u8[p + 2] << 8) | u8[p + 3]; if (m === 0xDA) break; const head = u8str(u8.subarray(p + 4, p + 4 + 30)); if (m === 0xE1 && head.startsWith('Exif')) found.push('EXIF (z. B. Kamera, Datum, ggf. GPS-Ort)'); else if (m === 0xE1 && head.includes('ns.adobe.com/xap')) found.push('XMP-Metadaten'); else if (m === 0xED) found.push('IPTC/Photoshop-Daten'); else if (m === 0xFE) found.push('Kommentar'); p += 2 + len; } }
+  else if (ext === 'png') { let p = 8; while (p + 8 < u8.length) { const len = (u8[p] << 24 | u8[p + 1] << 16 | u8[p + 2] << 8 | u8[p + 3]) >>> 0, type = u8str(u8.subarray(p + 4, p + 8)); if (/^(tEXt|iTXt|zTXt)$/.test(type)) found.push('Textangaben (' + type + ')'); if (type === 'eXIf') found.push('EXIF'); if (type === 'IEND') break; p += 12 + len; } }
+  else if (ext === 'webp') { const s = u8str(u8.subarray(0, Math.min(u8.length, 4096))); if (/EXIF/.test(s)) found.push('EXIF'); if (/XMP /.test(s)) found.push('XMP-Metadaten'); }
+  else if (ext === 'gif') { for (let i = 0; i + 1 < u8.length; i++) if (u8[i] === 0x21 && u8[i + 1] === 0xFE) { found.push('Kommentar'); break; } }
+  return [...new Set(found)];
+}
+async function checkImage(file, ext, out) {
+  const u8 = new Uint8Array(await file.arrayBuffer());
+  const found = imgMeta(u8, ext);
+  if (!found.length) { out.push({ lvl: 'ok', msg: 'Keine Metadaten im Bild gefunden.' }); return null; }
+  if (ext === 'gif') { out.push({ lvl: 'w', msg: `GIF enthält: ${found.join(', ')}. Am besten als PNG speichern und erneut wählen.` }); return null; }
+  const bmp = await createImageBitmap(file, { imageOrientation: 'from-image' });
+  const c = document.createElement('canvas'); c.width = bmp.width; c.height = bmp.height; c.getContext('2d').drawImage(bmp, 0, 0); bmp.close && bmp.close();
+  const type = ext === 'png' ? 'image/png' : ext === 'webp' ? 'image/webp' : 'image/jpeg';
+  const blob = await new Promise(r => c.toBlob(r, type, 0.92));
+  if (!blob) { out.push({ lvl: 'b', msg: 'Bild konnte nicht bereinigt werden.' }); return null; }
+  out.push({ lvl: 'fix', msg: `Entfernt: ${found.join(', ')}. Bild neu gespeichert (${fmtSize(file.size)} → ${fmtSize(blob.size)}).` });
+  return blob;
+}
+function renderCheck(out, cleaned) {
+  const box = $('#d-check'), b = out.some(x => x.lvl === 'b'), w = out.some(x => x.lvl === 'w');
+  CK.level = b ? 'bad' : w ? 'warn' : 'ok';
+  const title = b ? 'Achtung: Persönliche Daten gefunden' : w ? 'Bitte prüfen' : cleaned ? 'Bereinigt und bereit zum Hochladen' : 'Keine persönlichen Daten gefunden';
+  const seen = new Set(), items = out.filter(x => { const k = x.lvl + x.msg; if (seen.has(k)) return false; seen.add(k); return true; })
+    .sort((a, b2) => 'b w fix i ok'.indexOf(a.lvl) - 'b w fix i ok'.indexOf(b2.lvl));
+  box.className = 'chk ' + CK.level; box.hidden = false;
+  box.replaceChildren(...[el('b', { class: 't', text: title }), el('ul', {}, ...items.map(x => el('li', { class: { b: 'b', w: 'w', fix: 'fix' }[x.lvl] || null, text: (x.lvl === 'fix' ? '✓ ' : '') + x.msg }))),
+    CK.level !== 'ok' ? el('label', { class: 'check' }, el('input', { type: 'checkbox', id: 'd-override' }), b ? ' Ich habe es geprüft – die Treffer sind unbedenklich (z. B. fiktive Namen). Trotzdem hochladen.' : ' Geprüft, trotzdem hochladen.') : null].filter(Boolean));
+  const ov = $('#d-override'); if (ov) ov.addEventListener('change', () => setConn(S.ok));
+}
+async function runCheck(file) {
+  const my = ++CK.token; CK.file = file; CK.blob = null; CK.level = 'none'; CK.running = true; setConn(S.ok);
+  const box = $('#d-check'); box.className = 'chk'; box.hidden = false; box.replaceChildren(el('b', { class: 't', text: 'Prüfe die Datei auf persönliche Daten …' }));
+  const ext = (file.name.split('.').pop() || '').toLowerCase(), out = [];
+  try {
+    scanText(file.name, out, 'Dateiname');
+    let blob = null;
+    if (EXT[ext] === 'image') blob = await checkImage(file, ext, out);
+    else if (EXT[ext] === 'office') blob = await checkOffice(file, out);
+    else if (ext === 'pdf') blob = await checkPdf(file, out);
+    else if (EXT[ext] === 'text') scanText(await file.text(), out, 'Text');
+    if (my !== CK.token) return;
+    CK.blob = blob; renderCheck(out, !!blob);
+  } catch (e) {
+    if (my !== CK.token) return;
+    out.push({ lvl: 'b', msg: 'Prüfung fehlgeschlagen: ' + (e.message || e) + ' Bitte die Datei selbst kontrollieren.' }); renderCheck(out, false);
+  } finally { if (my === CK.token) { CK.running = false; setConn(S.ok); } }
+}
+$('#d-file').addEventListener('change', () => { const f = $('#d-file').files[0]; if (f) runCheck(f); else { CK.file = null; CK.blob = null; CK.level = 'none'; $('#d-check').hidden = true; setConn(S.ok); } });
+function ckReady() { return !!CK.file && !CK.running && (CK.level === 'ok' || !!($('#d-override') || {}).checked); }
 const fileB64 = f => new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(String(r.result).split(',')[1]); r.onerror = () => rej(new Error('Datei konnte nicht gelesen werden.')); r.readAsDataURL(f); });
 $('#d-upload').addEventListener('click', async () => {
   const f = $('#d-file').files[0], lf = $('#d-lf').value, title = $('#d-title').value.trim() || (f ? f.name.replace(/\.[^.]+$/, '') : '');
@@ -539,15 +738,17 @@ $('#d-upload').addEventListener('click', async () => {
   const ext = (f.name.split('.').pop() || '').toLowerCase();
   if (!EXT[ext]) { status('#st-docs', 'Dieser Dateityp wird nicht unterstützt.', 'bad'); return; }
   if (f.size > MAXB) { status('#st-docs', 'Die Datei ist größer als 25 MB.', 'bad'); return; }
+  if (CK.file !== f || !ckReady()) { status('#st-docs', CK.running ? 'Die Prüfung läuft noch …' : 'Bitte zuerst die Hinweise der Upload-Prüfung ansehen und bestätigen.', 'bad'); return; }
+  const up = CK.blob || f;
   const path = `docs/${lf}/${slug(title)}-${Date.now().toString(36)}.${ext}`;
   $('#d-upload').disabled = true; status('#st-docs', 'Lade hoch …', 'busy');
   try {
-    await gh('PUT', `/contents/${encPath(path)}`, { message: `Dokument hochgeladen: ${title}`, content: await fileB64(f), branch: BRANCH });
+    await gh('PUT', `/contents/${encPath(path)}`, { message: `Dokument hochgeladen: ${title}`, content: await fileB64(up), branch: BRANCH });
     const cur = await readJson(DOCS);
     const docs = (cur.data && Array.isArray(cur.data.docs)) ? cur.data.docs : [];
-    docs.push({ id: Date.now().toString(36), lf, title, file: path, ext, kind: EXT[ext], size: f.size, added: new Date().toISOString() });
+    docs.push({ id: Date.now().toString(36), lf, title, file: path, ext, kind: EXT[ext], size: up.size, added: new Date().toISOString() });
     S.docsSha = await writeJson(DOCS, { updated: new Date().toISOString(), docs }, cur.sha, `Dokumentenliste: ${title}`);
-    S.docs = docs; renderDocs(); $('#d-file').value = ''; $('#d-title').value = '';
+    S.docs = docs; renderDocs(); $('#d-file').value = ''; $('#d-title').value = ''; CK.file = null; CK.blob = null; CK.level = 'none'; $('#d-check').hidden = true;
     let note = '';
     if ($('#d-notify').checked) { try { await writeNews([{ id: nid(), at: new Date().toISOString(), kind: 'dokument', lf, title: `Neues Dokument in ${LFN[lf] || lf}`, text: title }]); note = ' Pop-up-Meldung verschickt.'; } catch (e) { note = ' Pop-up-Meldung fehlgeschlagen: ' + errText(e); } }
     status('#st-docs', 'Hochgeladen. In etwa 1–2 Minuten ist es in der App unter „Dokumente“ sichtbar.' + note, 'ok');
@@ -568,6 +769,7 @@ async function delDoc(x, btn) {
 }
 
 renderTests(); renderDocs(); renderNews(); renderPlan(); setConn(false);
+$('#tok-exp').value = LS.get('la-admin-token-exp') || ''; tokExpPaint();
 if (cfg().token && cfg().owner && cfg().repo) connect();
 window.addEventListener('beforeunload', e => { if (S.dirty || S.planDirty) { e.preventDefault(); e.returnValue = ''; } });
 })();

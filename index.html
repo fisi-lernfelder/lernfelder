@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'self' 'unsafe-inline'; font-src data:; img-src 'self' data: blob:; media-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-iSzmiv1aWldjaP9rCnfmKRIa2ncnEBolIJp8tbnF7lU=' 'sha256-B6hrTg1B8Q2Wb6wSS6IuK4o5T09rnImSjP2vHtcWhHQ='; font-src data:; img-src 'self' data: blob:; media-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; form-action 'none'; base-uri 'none'">
 <title>Lernfelder · FISI</title>
 <meta name="theme-color" content="#040a12">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -1115,6 +1115,42 @@ html[data-tone="light"] .vz-card{background:linear-gradient(140deg,rgb(255 255 2
   .vz-dot{width:15px}
 }
 @media (prefers-reduced-motion:reduce){.vz-root *{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+/* Lernplan bis zum Test */
+.lp{display:grid;gap:10px;padding:14px 16px;margin:0 0 14px;border-radius:20px;border:1px solid rgba(var(--glow),.35);background:linear-gradient(160deg,rgba(var(--glow),.12),rgba(var(--hl),.03))}
+.lp-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px}
+.lp-h b{font:600 15px/1.3 var(--f-display);color:var(--ink)}
+.lp-h span{font-size:12.5px;color:var(--ink-dim)}
+.lp ul{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+.lp li{display:flex;gap:10px;align-items:baseline;font-size:13.5px;color:var(--ink)}
+.lp li i{flex:none;width:8px;height:8px;border-radius:50%;background:var(--accent);transform:translateY(-1px)}
+.lp li.ok i{background:#3ee6a5}
+.lp li small{color:var(--ink-faint);font-size:12.5px}
+/* Lernstand übertragen */
+.cust-row{display:flex;flex-wrap:wrap;gap:6px}
+.cust-row button{flex:1 1 auto;padding:9px 10px;border-radius:12px;border:1px solid rgba(var(--hl),.12);background:rgba(var(--hl),.05);color:var(--ink);font:600 13px/1 var(--f-display);cursor:pointer}
+.cust-row button.go{background:var(--accent);color:var(--on-accent);border-color:transparent}
+.cust-imp{margin-top:8px;padding:10px 12px;border-radius:12px;border:1px solid rgba(255,180,84,.4);background:rgba(255,180,84,.08);font-size:12.5px;color:var(--ink)}
+.cust-imp[hidden]{display:none}
+/* Frage melden */
+.rep-box{display:grid;gap:8px}
+.rep-box textarea{width:100%;min-height:150px;padding:10px 12px;border-radius:12px;border:1px solid rgba(var(--hl),.14);background:rgba(0,0,0,.25);color:var(--ink);font:13px/1.45 var(--f-body);resize:vertical}
+/* Spickzettel drucken */
+#print-root{display:none}
+@media print{
+  @page{margin:12mm}
+  html.printing body>*:not(#print-root){display:none!important}
+  html.printing,html.printing body{background:#fff!important;color:#000!important}
+  html.printing body::before,html.printing body::after{display:none!important}
+  html.printing #print-root{display:block!important;font:10.5pt/1.4 Arial,Helvetica,sans-serif;color:#000}
+  #print-root h1{font-size:15pt;margin:0 0 2mm}
+  #print-root .pr-sub{font-size:9pt;color:#444;margin:0 0 5mm}
+  #print-root .pr-col{break-inside:auto;margin-bottom:6mm}
+  #print-root *{color:#000!important;background:transparent!important;box-shadow:none!important;text-shadow:none!important;-webkit-text-fill-color:#000!important}
+  #print-root table{border-collapse:collapse;width:100%;margin:2mm 0}
+  #print-root th,#print-root td{border:0.6pt solid #888!important;padding:1.2mm 1.8mm;text-align:left;vertical-align:top}
+  #print-root h3,#print-root h4{break-after:avoid;margin:4mm 0 1.5mm}
+  #print-root tr,#print-root li{break-inside:avoid}
+}
 </style>
 </head>
 <body>
@@ -1199,6 +1235,115 @@ function setDoc(path, data) {
   return Promise.resolve();
 }
 /* Podcasts liegen als eigene Dateien neben der App */
+/* ---------- Lernstand übertragen (Datei, bleibt komplett offline) ---------- */
+const LS_RX = /^la-[a-z0-9-]{1,48}$/;
+function lsCollect() {
+  const out = {};
+  try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (LS_RX.test(k)) out[k] = localStorage.getItem(k); } } catch (e) {}
+  return out;
+}
+async function lernExport() {
+  const data = lsCollect();
+  const json = JSON.stringify({ app: 'lernfelder-fisi', type: 'lernstand', v: 1, at: new Date().toISOString(), data }, null, 1);
+  const name = `lernstand-${shToday()}.json`;
+  const file = new File([json], name, { type: 'application/json' });
+  try {
+    if (window.matchMedia('(pointer: coarse)').matches && navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], title: 'Lernstand' }); return; }
+  } catch (e) { if (e && e.name === 'AbortError') return; }
+  const url = URL.createObjectURL(file), a = h('a', { href: url, download: name });
+  document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 4000);
+  toast(T('Lernstand gespeichert: ', 'Progress saved: ') + name);
+}
+function lernImportPick() {
+  const inp = h('input', { type: 'file', accept: '.json,application/json', style: { display: 'none' } });
+  inp.addEventListener('change', async () => {
+    const f = inp.files[0]; inp.remove(); if (!f) return;
+    const box = $('#cust-imp');
+    const fail = msg => { box.hidden = false; box.replaceChildren(h('span', { text: msg })); };
+    if (f.size > 5 * 1024 * 1024) return fail(T('Die Datei ist zu groß.', 'The file is too large.'));
+    let d; try { d = JSON.parse(await f.text()); } catch (e) { return fail(T('Das ist keine gültige Lernstand-Datei.', 'This is not a valid progress file.')); }
+    if (!d || d.type !== 'lernstand' || d.app !== 'lernfelder-fisi' || !d.data || typeof d.data !== 'object') return fail(T('Das ist keine Lernstand-Datei dieser App.', 'This is not a progress file from this app.'));
+    const ok = Object.entries(d.data).filter(([k, v]) => LS_RX.test(k) && typeof v === 'string' && v.length < 2000000);
+    if (!ok.length) return fail(T('In der Datei ist kein Lernstand enthalten.', 'The file contains no progress.'));
+    const when = d.at ? new Date(d.at).toLocaleString(LANG === 'en' ? 'en-GB' : 'de-DE', { dateStyle: 'medium', timeStyle: 'short' }) : '?';
+    box.hidden = false;
+    box.replaceChildren(
+      h('p', { style: { margin: '0 0 8px' }, text: T(`Lernstand vom ${when} gefunden. Dein aktueller Lernstand auf diesem Gerät wird dadurch ersetzt.`, `Progress from ${when} found. It replaces the current progress on this device.`) }),
+      h('div', { class: 'cust-row' },
+        h('button', { type: 'button', class: 'go', text: T('Ersetzen', 'Replace'), onclick: () => {
+          try {
+            const old = Object.keys(lsCollect());
+            old.forEach(k => localStorage.removeItem(k));
+            ok.forEach(([k, v]) => localStorage.setItem(k, v));
+          } catch (e) { return fail(T('Speichern fehlgeschlagen.', 'Saving failed.')); }
+          toast(T('Lernstand übernommen. Die App lädt neu …', 'Progress imported. Reloading …'));
+          setTimeout(() => location.reload(), 900);
+        } }),
+        h('button', { type: 'button', text: T('Abbrechen', 'Cancel'), onclick: () => { box.hidden = true; box.replaceChildren(); } })));
+  });
+  document.body.append(inp); inp.click();
+}
+
+/* ---------- Frage melden (ohne Server: Teilen bzw. Zwischenablage) ---------- */
+function reportQ(lf, cur) {
+  const right = (cur.opts || []).find(o => o.ok);
+  const src = cur.src ? lfById(cur.src) : lf, t = src && src.tmap ? src.tmap.get(cur.t) : null;
+  const text = [T('Lernfelder-App · Hinweis zu einer Frage', 'Learning app · note on a question'),
+    `${src ? src.nr : ''}${t ? ' · ' + t.title : ''}`, `ID: ${cur.id}`, `Frage: ${cur.q}`,
+    right ? `Richtig laut App: ${right.text}` : '', T('Mein Hinweis: ', 'My note: ')].filter(Boolean).join('\n');
+  const show = () => {
+    const ta = h('textarea', { readonly: true }); ta.value = text;
+    const ov = overlayOpen('rep-ov', 'rep');
+    const card = h('div', { class: 'nw-card glass rep-box', role: 'dialog', 'aria-label': T('Frage melden', 'Report question') },
+      h('b', { text: T('Frage melden', 'Report question') }),
+      h('p', { class: 'hint', text: T('Text kopieren, im Kurs-Chat einfügen und deinen Hinweis ergänzen.', 'Copy the text, paste it into the class chat and add your note.') }),
+      ta, h('div', { class: 'controls' }, h('button', { class: 'btn primary', type: 'button', text: T('Schließen', 'Close'), onclick: () => overlayClose('rep-ov') })));
+    ov.append(card); ta.focus(); ta.select();
+  };
+  if (window.matchMedia('(pointer: coarse)').matches && navigator.share) { navigator.share({ text }).catch(e => { if (!e || e.name !== 'AbortError') show(); }); return; }
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(() => toast(T('Kopiert. Füge es im Kurs-Chat ein und ergänze deinen Hinweis.', 'Copied. Paste it into the class chat and add your note.')), show);
+  else show();
+}
+
+/* ---------- Lernplan bis zum nächsten Test (nur lokal berechnet) ---------- */
+function planCard(lf) {
+  if (!lf || !lfHas(lf) || !SH.tests.length) return null;
+  const t = upcoming(x => x.lf === lf.id)[0]; if (!t) return null;
+  const n = shDays(t.date); if (n > 21) return null;
+  const st = lfStats(lf), days = Math.max(1, n);
+  const unsure = st.n - st.sure, cardsPer = st.n ? Math.ceil(unsure / days) : 0;
+  const rounds = Math.ceil(st.fresh / LF_ROUND), roundsPer = st.fresh ? Math.max(1, Math.ceil(rounds / days)) : 0;
+  const today = shToday(), dayOf = iso => { const d = new Date(iso); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+  const doneToday = lfLog(lf.id).filter(r => r.at && dayOf(r.at) === today).length;
+  const li = (txt, sub, ok) => h('li', { class: ok ? 'ok' : null }, h('i'), h('span', {}, txt, sub ? h('small', { text: ' · ' + sub }) : null));
+  const items = [];
+  if (n === 0) items.push(li(T('Heute kurz wiederholen: Spickzettel und „Fehler üben“. Viel Erfolg!', 'Quick review today: cheat sheet and “practise mistakes”. Good luck!')));
+  else {
+    if (st.n) items.push(cardsPer ? li(T(`${cardsPer} Karteikarten pro Tag`, `${cardsPer} flashcards a day`), T(`noch ${unsure} nicht sicher`, `${unsure} not yet solid`)) : li(T('Alle Karteikarten sitzen', 'All flashcards are solid'), null, true));
+    if (lf.quiz.length) items.push(roundsPer ? li(T(`${roundsPer} Quizrunde${roundsPer > 1 ? 'n' : ''} pro Tag`, `${roundsPer} quiz round${roundsPer > 1 ? 's' : ''} a day`), T(`noch ${st.fresh} neue Fragen`, `${st.fresh} new questions left`)) : li(T('Alle Fragen einmal beantwortet', 'All questions answered once'), null, true));
+  }
+  if (st.wrong) items.push(li(T(`„Fehler üben“: ${st.wrong} offen`, `“Practise mistakes”: ${st.wrong} open`)));
+  if (doneToday) items.push(li(T(`Heute schon ${doneToday} Runde${doneToday > 1 ? 'n' : ''} geschafft`, `${doneToday} round${doneToday > 1 ? 's' : ''} done today`), null, true));
+  const go = (tab, label) => h('button', { class: 'btn tiny', type: 'button', text: label, onclick: () => setLtab(tab) });
+  return h('section', { class: 'lp', 'aria-label': T('Lernplan', 'Study plan') },
+    h('div', { class: 'lp-h' }, h('b', { text: T('Lernplan · ', 'Study plan · ') + whenLong(n) }), h('span', { text: `${shFmt(t.date)}${t.title ? ' · ' + t.title : ''}` })),
+    h('ul', {}, ...items),
+    h('div', { class: 'controls' }, st.n ? go('karten', T('Karteikarten', 'Flashcards')) : null, lf.quiz.length ? go('quiz', T('Quiz', 'Quiz')) : null, SHEETS[lf.id] && !sheetSideOn() ? go('sheet', T('Spickzettel', 'Cheat sheet')) : null));
+}
+
+/* ---------- Spickzettel drucken / als PDF speichern ---------- */
+function printSheets(lf) {
+  const def = SHEETS[lf.id]; if (!def) return;
+  let root = $('#print-root'); if (root) root.remove();
+  root = h('div', { id: 'print-root', 'data-noi18n': '' },
+    h('h1', { text: `Spickzettel ${lf.nr}` }), h('p', { class: 'pr-sub', text: lf.title }),
+    h('div', { class: 'pr-col' }, ...def[0]()), h('div', { class: 'pr-col' }, ...def[1]()));
+  document.body.append(root);
+  document.documentElement.classList.add('printing');
+  const done = () => { document.documentElement.classList.remove('printing'); const r = $('#print-root'); if (r) r.remove(); window.removeEventListener('afterprint', done); };
+  window.addEventListener('afterprint', done);
+  setTimeout(() => window.print(), 50);
+}
 function podSrc(id) { return 'podcasts/' + id + '.mp3'; }
 const I18N_EN = {
   // Kopf, Liste, allgemeine Bedienung
@@ -1409,7 +1554,13 @@ function buildCust() {
     h('div', { class: 'cust-seg two' },
       h('button', { type: 'button', 'data-sheets': 'on', 'aria-pressed': String(store.get('la-sheets') !== 'off'), text: T('An', 'On'), onclick: () => setSheets('on') }),
       h('button', { type: 'button', 'data-sheets': 'off', 'aria-pressed': String(store.get('la-sheets') === 'off'), text: T('Aus', 'Off'), onclick: () => setSheets('off') })),
-    h('p', { class: 'cust-hint', text: T('Nur auf breiten Bildschirmen sichtbar (ab ca. 1.800 px Breite), passend zum gewählten Lernfeld.', 'Only visible on wide screens (from about 1,800 px), matching the selected learning field.') }));
+    h('p', { class: 'cust-hint', text: T('Nur auf breiten Bildschirmen sichtbar (ab ca. 1.800 px Breite), passend zum gewählten Lernfeld.', 'Only visible on wide screens (from about 1,800 px), matching the selected learning field.') }),
+    h('h3', { text: T('Lernstand übertragen', 'Transfer progress') }),
+    h('div', { class: 'cust-row' },
+      h('button', { type: 'button', text: T('Exportieren', 'Export'), onclick: lernExport }),
+      h('button', { type: 'button', text: T('Importieren', 'Import'), onclick: lernImportPick })),
+    h('div', { class: 'cust-imp', id: 'cust-imp', hidden: true }),
+    h('p', { class: 'cust-hint', text: T('Speichert deinen Lernstand als Datei, z. B. um ihn vom Handy auf den PC zu bringen. Die Datei bleibt bei dir, nichts wird hochgeladen.', 'Saves your progress as a file, e.g. to move it from phone to PC. The file stays with you, nothing is uploaded.') }));
   document.body.append(box);
 }
 function toggleCust(open) {
@@ -1746,11 +1897,13 @@ function renderLfBody(force) {
       h('span', { text: 'Wähle links ein anderes Lernfeld.' })));
     return;
   }
-  if (L.tab === 'stoff') body.replaceChildren(...viewStoff(lf));
-  else if (L.tab === 'karten') body.replaceChildren(...viewKarten(lf));
+  const quizBusy = (L.quiz && L.quiz.lf === lf.id && !L.quiz.done) || exRunning();
+  const pc = ['stoff', 'karten', 'quiz'].includes(L.tab) && !quizBusy ? planCard(lf) : null;
+  if (L.tab === 'stoff') body.replaceChildren(...[pc, ...viewStoff(lf)].filter(Boolean));
+  else if (L.tab === 'karten') body.replaceChildren(...[pc, ...viewKarten(lf)].filter(Boolean));
   else if (L.tab === 'docs') body.replaceChildren(...viewDocs(lf));
   else if (L.tab === 'sheet') body.replaceChildren(...viewSheetTab(lf));
-  else if (L.tab === 'quiz') body.replaceChildren(...viewQuiz(lf));
+  else if (L.tab === 'quiz') body.replaceChildren(...[pc, ...viewQuiz(lf)].filter(Boolean));
   else body.replaceChildren(...viewVerlauf(lf));
 }
 function topicSelect(lf, val, onchange, label) {
@@ -2141,10 +2294,11 @@ function viewSheetTab(lf) {
   if (!def) return [h('p', { class: 'hint', text: 'Für dieses Lernfeld gibt es noch keinen Spickzettel.' })];
   const card = fn => h('section', { class: 'sheet-card glass' }, h('div', { class: 'sh-body', 'data-noi18n': '' }, ...fn()));
   return [h('div', { class: 'sheet-grid' }, card(def[0]), card(def[1])),
+    h('div', { class: 'controls sheet-tip' }, h('button', { class: 'btn', type: 'button', text: T('Drucken / als PDF speichern', 'Print / save as PDF'), onclick: () => printSheets(lf) })),
     h('p', { class: 'hint sheet-tip', text: 'Auf breiten Bildschirmen stehen die Spickzettel dauerhaft links und rechts neben dem Fenster.' })];
 }
 
-const NEWS_BUILD = {"v": "2026.12.04-2", "at": "2026-12-04T18:00:00Z", "title": "Update: Animationen in LF 3", "items": ["Neu in LF 3 unter Lernstoff: drei Animationen zum Durchklicken – Aufbau einer IPv4-Adresse, Ethernet-Frame mit VLAN-Tag und der Datenfluss durch das OSI-Modell.", "Auch direkt im passenden Thema über den Knopf „▶ Animation“ erreichbar.", "OSI-Animation mit Tempo-Wahl, optionalem Vorlesen (offline über die Stimme deines Geräts) und Klängen."], "title_en": "Update: animations in LF 3", "items_en": ["New in LF 3 under material: three step-by-step animations – how an IPv4 address is built, the Ethernet frame with VLAN tag and the data flow through the OSI model (content in German).", "Also available inside the matching topic via the “▶ Animation” button.", "OSI animation with speed control, optional read-aloud (offline, using your device voice) and sounds."]};
+const NEWS_BUILD = {"v": "2026.12.08-1", "at": "2026-12-08T14:00:00Z", "title": "Update: Lernplan, Lernstand übertragen und mehr", "items": ["Lernplan: Steht ein Test an, zeigt dir das Lernfeld, wie viele Karten und Quizrunden du pro Tag schaffen solltest.", "Lernstand übertragen: Unter „Anpassen“ deinen Lernstand als Datei speichern und auf einem anderen Gerät wieder laden, z. B. vom Handy auf den PC. Nichts wird hochgeladen.", "Frage melden: Nach dem Beantworten eine fehlerhafte oder unklare Frage direkt in den Kurs-Chat schicken.", "Spickzettel drucken oder als PDF speichern."], "title_en": "Update: study plan, progress transfer and more", "items_en": ["Study plan: when a test is coming up, the learning field shows how many flashcards and quiz rounds to do per day.", "Transfer progress: under “Customize”, save your progress as a file and load it on another device, e.g. from phone to PC. Nothing is uploaded.", "Report question: after answering, send a wrong or unclear question straight to the class chat.", "Print the cheat sheets or save them as PDF."]};
 /* ================= Gemeinsam: Overlay mit Unschärfe ================= */
 const ICO = {
   search: '<svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
@@ -3154,7 +3308,8 @@ function viewQuiz(lf) {
       })),
       h('p', { class: 'quiz-fb' + (a ? (a.ok ? ' ok' : ' no') : ''), text: fb }),
       a && !a.ok ? quizExplain(lf, cur, a) : null,
-      a ? h('button', { class: 'btn primary', type: 'button', id: 'lf-next', text: z.i + 1 < z.qs.length ? 'Nächste Frage  (Enter)' : 'Runde abschließen  (Enter)', onclick: nextLf }) : null)];
+      a ? h('div', { class: 'controls' }, h('button', { class: 'btn primary', type: 'button', id: 'lf-next', text: z.i + 1 < z.qs.length ? 'Nächste Frage  (Enter)' : 'Runde abschließen  (Enter)', onclick: nextLf }),
+        h('button', { class: 'btn', type: 'button', text: T('Frage melden', 'Report question'), title: T('Fehler oder Unklarheit an den Kurs-Chat schicken', 'Send an error or question to the class chat'), onclick: () => reportQ(lf, cur) })) : null)];
 }
 
 /* Verlauf */
@@ -3892,7 +4047,7 @@ document.addEventListener('keydown', lernKeys);
 </script>
 <script>
 /* App-Version und Update-Hinweis */
-const APP_VERSION = '2026.12.04-2';
+const APP_VERSION = '2026.12.08-1';
 (function () {
   if ('serviceWorker' in navigator) {
     navigator.serviceWorker.register('sw.js').catch(() => {});
