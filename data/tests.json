@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10T11:38:25.016Z",
+ "updated": "2026-12-18T14:06:49.798Z",
  "tests": [
   {
    "id": "t-lf3-1207",
@@ -19,6 +19,12 @@
    "name": "Steuerung und Kontrolle",
    "date": "2027-01-26",
    "title": "Test Buchhaltung"
+  },
+  {
+   "id": "mxt2asi8quyk",
+   "lf": "lf6",
+   "date": "2027-01-15",
+   "title": "Test LF6"
   }
  ]
 }
