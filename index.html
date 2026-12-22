@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-OBpfqjlB+VhyU5IGsj4ee0lLlWJx3InSIkqTDt9RsRc=' 'sha256-BhzTvwhmHIk5fI/4O80zIGFgqOQhHUEgjRIcN7gcKvk='; font-src data:; img-src 'self' data: blob:; media-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-Cjn2+ansURh2hRX5ZK0bkDz4E/oYIWyHOqMi6WyfXOU=' 'sha256-cafTzwg+YJI2dx/SUbyBSrru4HlGu6QgTIsyzQCe6yI='; font-src data:; img-src 'self' data: blob:; media-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; form-action 'none'; base-uri 'none'">
 <title>Lernfelder · FISI</title>
 <meta name="theme-color" content="#040a12">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -1227,7 +1227,7 @@ html[data-tone="light"] .vz-card{background:linear-gradient(140deg,rgb(255 255 2
         <div class="lf-body" id="lf-body" role="tabpanel"></div>
       </section>
     </div>
-  <p class="app-foot">Lernhilfe von Schülern für Schüler · Inhalte ohne Gewähr · Podcasts mit KI-Stimmen · funktioniert nach dem ersten Öffnen auch offline · <span id="app-ver">Version 2026.12.04-2</span></p>
+  <p class="app-foot">Lernhilfe von Schülern für Schüler · Inhalte ohne Gewähr · Podcasts mit KI-Stimmen · funktioniert nach dem ersten Öffnen auch offline · <span id="app-ver">Version 2026.12.22-1</span></p>
 </div>
 <div id="toasts" aria-live="polite"></div>
 <script>
@@ -1847,8 +1847,8 @@ function viewDocs(lf) {
         d.kind === 'image' ? h('img', { src: d.file, alt: '', loading: 'lazy' }) : h('span', { class: 'doc-ic', text: ext.slice(0, 4) }),
         h('span', { class: 'doc-t' }, h('b', { text: d.title || 'Dokument' }), h('small', { text: [ext, size(d.size), d.added ? shFmt(String(d.added).slice(0, 10)) : ''].filter(Boolean).join(' · ') })))); }))];
 }
-/* Stundenplan: eigene Kategorie über den Lernfeldern, Daten aus data/plan.json. „Serviceanfragen bearbeiten“ ist immer Online-Unterricht. */
-const planOnline = e => !!e.online || /serviceanfragen/i.test(e.fach || '');
+/* Stundenplan: eigene Kategorie über den Lernfeldern, Daten aus data/plan.json. Online-Unterricht steht pro Tag im Feld „online“. */
+const planOnline = e => !!e.online;
 const planOff = e => /^urlaub$|^frei$|ferien/i.test(e.fach || '');
 const planFmt = s => { const [y, m, d] = s.split('-'); return `${d}.${m}.${y.slice(2)}`; };
 const PL_MONTHS_EN = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
@@ -1870,7 +1870,7 @@ function openPlan() {
 }
 function viewPlan() {
   if (!SH.plan.length) return [h('p', { class: 'pl-empty', text: T('Der Stundenplan wird geladen …', 'Loading timetable …') })];
-  const out = [h('p', { class: 'pl-legend' }, h('span', { class: 'pl-on', text: 'ONLINE' }), h('span', { text: T('= Online-Unterricht (Serviceanfragen bearbeiten ist immer online)', '= online class (Serviceanfragen bearbeiten is always online)') }))];
+  const out = [h('p', { class: 'pl-legend' }, h('span', { class: 'pl-on', text: 'ONLINE' }), h('span', { text: T('= Online-Unterricht, alle anderen Tage vor Ort', '= online class, all other days on site') }))];
   let month = '', list = null;
   for (const e of SH.plan) {
     const key = e.date.slice(0, 7);
@@ -4179,7 +4179,7 @@ document.addEventListener('keydown', lernKeys);
 </script>
 <script>
 /* App-Version und Update-Hinweis */
-const APP_VERSION = '2026.12.10-1';
+const APP_VERSION = '2026.12.22-1';
 (function () {
   if ('serviceWorker' in navigator) {
     navigator.serviceWorker.register('sw.js').catch(() => {});

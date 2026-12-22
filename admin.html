@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex, nofollow">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-SekpUU/Alfs82mzMjZ3vJGLen6blKrr/kRy+4JSSbeU='; img-src 'self' data:; connect-src https://api.github.com; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-8rqPl9qRo4r9QxlHGroN4JwPwWb6EIGnGGn2dKmKk8Q='; img-src 'self' data:; connect-src https://api.github.com; form-action 'none'; base-uri 'none'">
 <meta name="theme-color" content="#040a12">
 <title>Adminzentrale · Lernfelder</title>
 <link rel="icon" type="image/png" href="icons/icon-192.png">
@@ -199,7 +199,7 @@ ul.list li.editing{border-color:rgba(90,209,230,.6);background:rgba(90,209,230,.
         <div><label for="p-month">Monat bearbeiten</label><select class="field" id="p-month"></select></div>
         <div><label for="p-new">Neuen Monat anlegen</label><div class="inl"><input class="field" id="p-new" type="month"><button class="btn" type="button" id="p-create">Anlegen</button></div></div>
       </div>
-      <p class="hint">„Anlegen“ bereitet alle Werktage (Mo–Fr) des Monats vor. Trag nur noch das Fach ein. Tage ohne Fach (Feiertage, frei) werden beim Veröffentlichen weggelassen. „Serviceanfragen“ wird automatisch als ONLINE markiert.</p>
+      <p class="hint">„Anlegen“ bereitet alle Werktage (Mo–Fr) des Monats vor. Trag nur noch das Fach ein. Tage ohne Fach (Feiertage, frei) werden beim Veröffentlichen weggelassen. Online-Tage hakst du bei ONLINE an.</p>
       <datalist id="p-fachs"></datalist>
       <div class="prows" id="p-rows"></div>
       <div class="actions">
@@ -211,7 +211,7 @@ ul.list li.editing{border-color:rgba(90,209,230,.6);background:rgba(90,209,230,.
       <label class="check"><input type="checkbox" id="p-notify" checked> Mitschüler beim Veröffentlichen per Pop-up informieren (neuer Monat oder geänderte Tage)</label>
       <details>
         <summary>Schnelleingabe: mehrere Tage auf einmal einfügen</summary>
-        <p class="pnote">Eine Zeile pro Tag: <code>07.01.27 Arbeitsrecht</code>. Wochentag und Uhrzeit dürfen mit drin stehen, zum Beispiel <code>07.01.2027, Mi 08:15 - 15:15 Arbeitsrecht</code>. Ein Hinweis kommt hinter einen senkrechten Strich: <code>23.12.26 Arbeitsrecht | Test Arbeitsrecht</code>. Bitte keine Dozentennamen, der Plan ist öffentlich.</p>
+        <p class="pnote">Eine Zeile pro Tag: <code>07.01.27 Arbeitsrecht</code>. Online-Tage mit <code>- Online</code> am Ende. Wochentag und Uhrzeit dürfen mit drin stehen, zum Beispiel <code>07.01.2027, Mi 08:15 - 15:15 Arbeitsrecht</code>. Ein Hinweis kommt hinter einen senkrechten Strich: <code>23.12.26 Arbeitsrecht | Test Arbeitsrecht</code>. Bitte keine Dozentennamen, der Plan ist öffentlich.</p>
         <textarea class="field" id="p-bulk" style="margin-top:8px" placeholder="07.01.27 Arbeitsrecht&#10;08.01.27 Serviceanfragen bearbeiten&#10;09.01.27 Steuerung und Kontrolle | Test"></textarea>
         <div class="actions"><button class="btn" type="button" id="p-bulk-go">Übernehmen</button><span class="status" id="st-bulk"></span></div>
       </details>
@@ -414,13 +414,12 @@ const MONTHS = ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'A
 const WD = ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'];
 const monthName = m => `${MONTHS[Number(m.slice(5, 7)) - 1]} ${m.slice(0, 4)}`;
 const wdOf = d => d ? WD[new Date(d + 'T12:00:00').getDay()] : '';
-const isOnl = f => /serviceanfragen/i.test(f || '');
 const planClean = list => list.filter(x => /^\d{4}-\d{2}-\d{2}$/.test(x.date || '') && (x.fach || '').trim())
-  .map(x => ({ date: x.date, fach: x.fach.trim(), ...(x.online || isOnl(x.fach) ? { online: true } : {}), ...((x.test || '').trim() ? { test: x.test.trim() } : {}) }))
+  .map(x => ({ date: x.date, fach: x.fach.trim(), ...(x.online ? { online: true } : {}), ...((x.test || '').trim() ? { test: x.test.trim() } : {}) }))
   .sort((a, b) => a.date.localeCompare(b.date));
 function planLoad(r) {
   const list = (r.data && Array.isArray(r.data.plan)) ? r.data.plan : [];
-  S.plan = planClean(list).map(x => ({ ...x, online: !!x.online && !isOnl(x.fach), k: nid() })); S.planSha = r.sha;
+  S.plan = planClean(list).map(x => ({ ...x, online: !!x.online, k: nid() })); S.planSha = r.sha;
   S.planPub = planClean(list); S.planDirty = false;
   const t = today().slice(0, 7), ms = planMonths();
   S.month = ms.includes(t) ? t : (ms.find(m => m > t) || ms[ms.length - 1] || '');
@@ -442,8 +441,8 @@ function renderPlan() {
   box.replaceChildren(...rows.map(x => planRow(x)));
 }
 function planRow(x) {
-  const on = () => !!x.online || isOnl(x.fach);
-  const paint = () => { row.className = 'prow' + (on() ? ' on' : '') + ((x.fach || '').trim() ? '' : ' empty-f') + (x.date && x.date < today() ? ' past' : ''); cb.checked = on(); cb.disabled = isOnl(x.fach); };
+  const on = () => !!x.online;
+  const paint = () => { row.className = 'prow' + (on() ? ' on' : '') + ((x.fach || '').trim() ? '' : ' empty-f') + (x.date && x.date < today() ? ' past' : ''); cb.checked = on(); };
   const cb = el('input', { type: 'checkbox', 'aria-label': 'Online-Unterricht', onchange: e => { x.online = e.target.checked; paint(); planTouch(); } });
   const wd = el('span', { class: 'wd', text: wdOf(x.date) });
   const row = el('div', {},
@@ -518,7 +517,7 @@ function planNews(before, after) {
     const o = ob.get(d) || [], n = nb.get(d) || [];
     if (o.map(key).join() === n.map(key).join()) continue;
     const lbl = `${wdOf(d)} ${fmtDate(d).slice(0, 6)}`;
-    ch.push(!n.length ? `${lbl} entfällt` : `${lbl}: ${n.map(x => x.fach + (x.online || isOnl(x.fach) ? ' (online)' : '')).join(', ')}`);
+    ch.push(!n.length ? `${lbl} entfällt` : `${lbl}: ${n.map(x => x.fach + (x.online ? ' (online)' : '')).join(', ')}`);
   }
   if (ch.length) out.push({ id: nid(), at: now, kind: 'termin', title: 'Stundenplan geändert', text: ch.slice(0, 3).join(' · ') + (ch.length > 3 ? ` · und ${ch.length - 3} weitere` : '') });
   return out;
@@ -529,7 +528,7 @@ $('#p-save').addEventListener('click', async () => {
     const clean = planClean(S.plan);
     S.planSha = await writeJson(PLAN, { updated: new Date().toISOString(), plan: clean }, S.planSha, 'Stundenplan aktualisiert');
     const msgs = $('#p-notify').checked ? planNews(S.planPub, clean) : [];
-    S.planPub = clean; S.plan = clean.map(x => ({ ...x, online: !!x.online && !isOnl(x.fach), k: nid() })); S.planDirty = false; renderPlan();
+    S.planPub = clean; S.plan = clean.map(x => ({ ...x, online: !!x.online, k: nid() })); S.planDirty = false; renderPlan();
     if (msgs.length) { try { await writeNews(msgs); } catch (e) { status('#st-plan', 'Stundenplan veröffentlicht, Pop-up-Meldung fehlgeschlagen: ' + errText(e), 'bad'); setConn(S.ok); return; } }
     status('#st-plan', 'Veröffentlicht' + (msgs.length ? ' und ' + (msgs.length === 1 ? 'eine Meldung' : msgs.length + ' Meldungen') + ' verschickt' : '') + '. In etwa 1–2 Minuten sehen es alle in der App.', 'ok');
   } catch (e) { status('#st-plan', errText(e), 'bad'); }
